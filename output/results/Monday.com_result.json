@@ -1,0 +1,66 @@
+{
+  "name": "Monday.com",
+  "category": "Productivity and Project Management",
+  "description": "Connect to your monday.com data with the platform API – a GraphQL API to build apps, integrations, and AI agents.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "Personal API Token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an app in the Monday.com Developer Center to obtain a client_id and client_secret for OAuth 2.0, configure scopes, and retrieve a personal V2 API token from the Developer Center without contacting sales.",
+  "api_surface": {
+    "type": [
+      "GraphQL"
+    ],
+    "breadth": "Broad coverage of core entities (boards, items, columns, users, workspaces, docs, updates, notifications, assets, etc.) via a single endpoint.",
+    "evidence_url": "https://developer.monday.com/api-reference/docs/introduction-to-graphql"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Monday.com provides a hosted Platform MCP server (https://mcp.monday.com/mcp) maintained by the Monday.com AI team. It exposes 60+ tools that map to GraphQL operations for reading and writing Monday.com data.",
+    "evidence_url": "https://developer.monday.com/api-reference/docs/mondaycom-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Monday.com supports OAuth 2.0 authentication.",
+      "url": "https://developer.monday.com/apps/docs/oauth"
+    },
+    {
+      "claim": "Developers can create an app in the Developer Center to obtain client_id and client_secret.",
+      "url": "https://developer.monday.com/apps/docs/oauth"
+    },
+    {
+      "claim": "Monday.com provides personal V2 API tokens for authentication.",
+      "url": "https://developer.monday.com/api-reference/docs/authentication"
+    },
+    {
+      "claim": "Personal API tokens can be accessed via the Developer Center.",
+      "url": "https://developer.monday.com/api-reference/docs/authentication"
+    },
+    {
+      "claim": "Monday.com offers a GraphQL API at https://api.monday.com/v2.",
+      "url": "https://developer.monday.com/api-reference/docs/introduction-to-graphql"
+    },
+    {
+      "claim": "The GraphQL API provides broad coverage of boards, items, columns, users, workspaces, docs, updates, notifications, assets, etc.",
+      "url": "https://developer.monday.com/api-reference/docs/introduction-to-graphql"
+    },
+    {
+      "claim": "Monday.com provides an official hosted Platform MCP server.",
+      "url": "https://developer.monday.com/api-reference/docs/mondaycom-mcp"
+    },
+    {
+      "claim": "The Platform MCP exposes over 60 tools for reading and writing Monday.com data.",
+      "url": "https://developer.monday.com/api-reference/docs/platform-mcp-tools"
+    },
+    {
+      "claim": "The API and MCP are suitable for building agent toolkits with no major blockers.",
+      "url": "https://developer.monday.com/api-reference/docs/mondaycom-mcp"
+    }
+  ]
+}

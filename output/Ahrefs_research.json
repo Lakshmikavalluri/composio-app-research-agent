@@ -1,0 +1,455 @@
+{
+  "name": "Ahrefs",
+  "category": "Data, SEO and Scraping",
+  "website": "https://ahrefs.com/api",
+  "search_queries": [
+    "Ahrefs official developer documentation API authentication OAuth",
+    "Ahrefs official API documentation REST GraphQL SOAP",
+    "Ahrefs official MCP server Model Context Protocol",
+    "Ahrefs official API access developer credentials"
+  ],
+  "sources_found": 25,
+  "official_sources_fetched": 16,
+  "sources": [
+    {
+      "title": "",
+      "url": "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "2c3aa74d99e6d23389e4ea78c3c6c1a7",
+        "results": [
+          {
+            "author": null,
+            "id": "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md",
+            "text": "# OAuth guide\n\nAll API calls require authorization and are made on behalf of an authorized Ahrefs user. To do this, your app must obtain an API access token for that user.\n\nAhrefs Connect uses OAuth 2.0 Authorization Code Flow with Proof Key for Code Exchange (PKCE). The process has two main steps:\n\n## 1. Authorize the application\n\nRedirect the user to:\n\n```html\nhttps://app.ahrefs.com/web/oauth/authorize?response_type=code&client_id={client_id}&scope=apiv3-integration-apps&redirect_uri={redirect_uri}&code_challenge={code_challenge}&code_challenge_method=s256&state={state}\n\n```\n\nParameters:\n\n- `{client_id}` : URL-encoded Client ID from Ahrefs Connect section in your Account settings.\n- `{redirect_uri}` : URL-encoded Redirect URI you’ve registered in the same section.\n- `{code_challenge}` : Derived from a code verifier using the S256 method: Generate a code verifier — a random string of 43–128 characters using a cryptographically secure generator. Allowed characters: `[A-Z] [a-z] [0-9] - . _ ~` (see RFC7636 Section 4.1). Compute the SHA-256 hash of the code verifier. Base64-URL-encode the hash. Use this encoded value as the `code_challenge` (see RFC7636 Section 4.2).\n- `{state}` : Generate an opaque value to maintain state between the request and callback. The authorization server will include this value when redirecting the user back to your app. (see RFC6749 Section 4.1.1)\n\n> INFO\n> \n> ### Note for legacy app developers:\n> \n> Both the legacy integration (API v2) and the new Ahrefs Connect (API v3) share the same OAuth client. This means they also share the same Redirect URI — you can’t configure separate production Redirect URIs for the old and new versions of your app.\n> \n> We recommend updating the production Redirect URI in your Account Settings only after your new app has been reviewed and activated by Ahrefs, and you’re ready to release it.\n> \n> If you prefer to keep using the same Redirect URI for both versions, you can use the `{state}` parameter to distinguish requests. For example, attach a unique string for the legacy app and another for the new app. Since the same `{state}` value is returned by the OAuth server when redirecting users back to your app, your server can branch logic based on this value. This way, users can continue generating tokens for both versions without breaking the existing integration.\n\nUser experience:\n\n1. The user sees the Ahrefs authorization consent screen.\n2. They grant your app permission to access Ahrefs API on their behalf.\n3. Ahrefs redirects them to your Redirect URI with:`code` parameter — used in Step 2`state` parameter — verify it matches your original request.\n\n## 2. Retrieve the `access_token`\n\nExchange the `code` for an `access_token` by sending a `POST` request to `https://ahrefs.com/oauth/token` .\n\nSend the parameters in the request body using the `application/x-www-form-urlencoded` format (see RFC6749 Section 4.1.3):\n\n- `grant_type`: `authorization_code`\n- `client_id`: `{client_id}` (Must match the one in Step 1)\n- `redirect_uri`: `{redirect_uri}` (Must match the one in Step 1)\n- `code`: `{code}` (From Step 1)\n- `code_verifier`: `{original_code_verifier}` (The untransformed value from Step 1)\n- `client_secret`: `{client_secret}` (Web apps only — found in your Ahrefs Connect section in Account settings. Omit for desktop apps.)\n\nExample response:\n\n```json\n{\n    \"access_token\": \"\\<token to use in API requests>\",\n    \"expires_in\": \\<lifetime of the access token in seconds>,\n    \"token_type\": \"Bearer\",\n    \"scope\": \"apiv3-integration-apps\"\n}\n\n```\n\nToken lifetime & re-connection\n\n- No refresh tokens are issued.\n- Access tokens are valid for 1 year. After expiry, the user must reconnect (re-authorize) via OAuth.\n\n> INFO\n> Security note:\n> \n> - Never expose `access_token` to end users, either during authorization or later (in UI, logs, URLs, or client-side code).\n> - For web apps, store `client_secret` server-side only.\n> - You will need to demonstrate secure token handling as part of the Approval process.",
+            "title": "",
+            "url": "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "For legacy app developers | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/en/ahrefs-connect/docs/legacy-developers",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "d735e1ea353099e2c903725696d4c4d5",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/en/ahrefs-connect/docs/legacy-developers",
+            "image": "https://docs.ahrefs.com/images/43c11a39c81a23f0.jpg",
+            "text": "For legacy app developers | Ahrefs for Developers\n\n# For legacy app developers\n\nLegacy integrations were built on API v2, which has now been deprecated. As of November 1, 2025, API v2 and all legacy integrations no longer have access to Ahrefs data.\n\nAs a replacement, we’ve launched Ahrefs Connect — a similar integration program based on our current API v3. Legacy developers were informed about this transition in advance via email.\n\nSee How it works for an overview of the new program.\n\n## What this means for you\n\n- If your app was previously active in the legacy Integrations program, it has been automatically included in Ahrefs Connect.\n- Legacy developers do not need to purchase an Enterprise subscription to activate their app in the new system — unlike new partners, who are required to have one.\n- You should already see an Ahrefs Connect section in your Account settings, where you can continue development using API v3.\n\n## Migration steps\n\n1. Implement the new OAuth flow: see OAuth guide. The new flow uses Authorization Code with Proof Key for Code Exchange (PKCE).\n2. Update API calls to v3 endpoints: see API guide. API v3 offers more data points than v2, but some specific fields may differ. If something you use is missing, contact [email protected] to discuss alternatives.\n3. Submit for approval: follow the Approval process.\n\nRead more about the Ahrefs Connect program and the API v3 documentation.",
+            "title": "For legacy app developers | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/en/ahrefs-connect/docs/legacy-developers"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/en/ahrefs-connect/docs/legacy-developers",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "94a1608e4ff9bdbf8561eebc6d87bf4e",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/",
+            "text": "Ahrefs for Developers\n\n# Build withAhrefs data\n\nAccess Ahrefs marketing and search data through our APIs and developer tools to build custom integrations and workflows.\n\nSearch documentation...⌘K\n\nAPI Request\n\nResponse\n\n200 OK\n\nDomain / DRRef. Domains\n\n1wikipedia.org98\n\n2github.com96\n\n3medium.com94\n\n4stackoverflow.com93\n\n5producthunt.com91\n\nOutput for illustration purposes.\n\n## REST API\n\nResearch keywords, analyze backlinks, track rankings, and monitor brand visibility across traditional search and AI platforms.\n\nOverview, authentication, and rate limits\n\nTry API endpoints without an Enterprise plan\n\nBrowse all available API endpoints\n\nCreate and manage your API keys\n\nLatest API updates and changes\n\nFull machine-readable spec for every endpoint\n\nOverview, authentication, and rate limits\n\nTry API endpoints without an Enterprise plan\n\nBrowse all available API endpoints\n\nCreate and manage your API keys\n\nLatest API updates and changes\n\nFull machine-readable spec for every endpoint\n\n## MCP\n\nConnect your Ahrefs data to AI assistants and agents to enhance their answers with real marketing insights.\n\nWhat is MCP and how to get started\n\nClaude Desktop / Web\n\nConnect Ahrefs to Claude on desktop or web\n\nUse Ahrefs data in ChatGPT conversations\n\nIntegrate Ahrefs into your coding workflow\n\nWhat is MCP and how to get started\n\nClaude Desktop / Web\n\nConnect Ahrefs to Claude on desktop or web\n\nUse Ahrefs data in ChatGPT conversations\n\nIntegrate Ahrefs into your coding workflow\n\n## Data Studio\n\nBuild custom dashboards with Ahrefs data in Google Data Studio.\n\nGet started with Ahrefs connectors for Data Studio\n\nBacklinks, organic traffic, and domain metrics\n\nTrack keyword rankings over time\n\nMonitor site health and technical SEO issues\n\nTrack your brand presence in AI search\n\nGet started with Ahrefs connectors for Data Studio\n\nBacklinks, organic traffic, and domain metrics\n\nTrack keyword rankings over time\n\nMonitor site health and technical SEO issues\n\nTrack your brand presence in AI search\n\n## Bot Analytics\n\nUnderstand how bots interact with your website. Track crawl activity, identify bot types, and monitor their impact.\n\nOverview of Bot Analytics\n\nRecommended Cloudflare Enterprise setup\n\nWorker-based setup for any Cloudflare plan\n\nOverview of Bot Analytics\n\nRecommended Cloudflare Enterprise setup\n\nWorker-based setup for any Cloudflare plan\n\n## Ahrefs Connect\n\nBring Ahrefs data into third-party apps through our integration program. Built on API v3.\n\nOverview of the integration program\n\nArchitecture and data flow\n\nImplement OAuth 2.0 authorization\n\nSteps to join the program\n\nOverview of the integration program\n\nArchitecture and data flow\n\nImplement OAuth 2.0 authorization\n\nSteps to join the program",
+            "title": "Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "How it works | Ahrefs Docs",
+      "url": "https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "fe5780a25650b9c0f11cb4b27eb233b3",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works",
+            "image": "https://docs.ahrefs.com/images/b1e110e1af6616b2.jpg",
+            "text": "How it works | Ahrefs Docs\n\n# How it works\n\nAhrefs Connect lets your app access Ahrefs API data on behalf of a user who connects their Ahrefs account to your product.\n\nHere’s the basic flow:\n\n1. Your app integrates with Ahrefs API via OAuth.\n2. A mutual user with a paid Ahrefs subscription connects their account to your app.\n3. Your app requests Ahrefs data on behalf of that user.\n4. Each request consumes API units from that user’s monthly allowance.\n5. You process, store, and display that data in your app for that user.\n\n## Eligibility requirements\n\nTo join Ahrefs Connect, your app must:\n\n- Be a publicly available product with an existing user base. If you need Ahrefs data for personal or internal use, you should use the Ahrefs API directly instead.\n- Not directly compete with Ahrefs or copy our functionality.\n- Request data only on behalf of individual Ahrefs users with paid accounts. Ahrefs Connect is not designed for products that want to display Ahrefs data to a general audience without each viewer being an Ahrefs user.\n\n## Process\n\n### 1. Application\n\nSubmit the application form with:\n\n- A description of your product\n- A link to your website\n- Details on how you plan to use Ahrefs data in your app\n\nOur Enterprise team will confirm if your product is eligible, explain the process, and provide assistance.\n\n### 2. Enterprise plan\n\nIf you are building a new integration (not part of the legacy program), you will need an Ahrefs Enterprise plan to activate your integration in production.\n\n- You do not need the plan during development.\n- It is required to enable the integration for live users.\n\nOur sales team will guide you through this step.\n\n### 3. Development\n\nOnce you’re set up, you’ll find your Ahrefs Connect section in Account settings. This page provides details for the OAuth implementation:\n\n- Client IDs and secrets\n- Fields to set Redirect URIs for staging and production environments\n\nAt this stage, your app status will be Inactive, allowing you to:\n\n- Test OAuth flows in your staging environment\n- Make free test requests to API v3 endpoints\n\nResources:\n\n- API v3 documentation\n- Free test requests\n- OAuth implementation guide\n\nFor any questions during development, contact [email protected] or the sales manager you’ve been in touch with.\n\n### 4. Review\n\nWhen development is complete, notify our support or sales team. They will provide submission instructions and details on the approval requirements.\n\nMore info: Approval process\n\n### 5. Activation\n\nOnce approved, your app switches to Active. This enables:\n\n- Live OAuth connections for Ahrefs users in production\n- Full access to API requests in production\n\nOur sales team can also add your app to the Apps Gallery so users can easily find it. This requires providing additional listing details: Apps Gallery guide\n\ninfo\n\n### For legacy integration app developers\n\nIf your app already works with our legacy Integrations program:\n\n- No need to apply: You are automatically migrated into Ahrefs Connect. You should already see the new section in Account settings and can start developing with API v3.\n- No need for Enterprise subscription: As a valued long-time partner, you are not required to subscribe to Enterprise to activate your app.\n- Same remaining steps: Development, review, and activation follow the same process as for new apps.\n- Migration details: See For legacy app developers for more on moving from the old API v2 to the new API v3 system.",
+            "title": "How it works | Ahrefs Docs",
+            "url": "https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "About API v3 | Help Center - Ahrefs",
+      "url": "https://help.ahrefs.com/en/articles/6559232-about-api-v3",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "21c71367619ace133916d8f29755af9f",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://intercom.help/ahrefs/assets/favicon",
+            "id": "https://help.ahrefs.com/en/articles/6559232-about-api-v3",
+            "image": "https://downloads.intercomcdn.com/i/o/dic5omcp/902656/1a8c5e52c649c53dfac1dd0ff5ac/08c7c4c2914d1aa9597a5980106bd414.png",
+            "text": "About API v3 | Help Center - Ahrefs\n\nCopyright (c) 2023, Intercom, Inc. ([email protected]) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.Copyright (c) 2023, Intercom, Inc. ([email protected]) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.\n\n# About API v3\n\nLearn about our API v3 and the endpoints that we provide for the tools in our platform\n\nWritten by Dania\n\nJune 18, 2026\n\nTable of contents\n\nAhrefs provides data via API via 3 methods:\n\nDirect API access\n\nMCP Server\n\nAhrefs Connect\n\nUsing API v3 from any of the above methods is possible for Lite and higher subscription plans, and consume from the same API & Integrations limit.\n\n## What subscription plans can use the Ahrefs API endpoints?\n\nEach plan includes a certain number of API units and Max rows per request:\n\n| Limit | Lite | Standard | Advanced | Enterprise |\n| --- | --- | --- | --- | --- |\n| Max rows per request (For Direct API and MCP Server) | 100 | 250 | 500 | Unlimited |\n| API Integration units / month | 100,000 | 400,000 | 1,000,000 | 2,000,000 |\n\n# Ahrefs API v3 Endpoints\n\n💡 Full details and documentation about our API v3 here: https://docs.ahrefs.com/docs/api/reference/introduction\n\n## Site Explorer\n\nOverview\n\nDomain Rating\n\nBacklinks stats\n\nOutlinks stats\n\nMetrics\n\nReferring Domains History\n\nDomain Rating history\n\nURL Rating history\n\nPages History\n\nMetrics History\n\nKeywords History\n\nMetrics by Country\n\nPages by Traffic\n\nTotal Search Volume History\n\nBacklinks Profile\n\nBacklinks\n\nBroken Backlinks\n\nReferring Domains\n\nAnchors\n\nOrganic search\n\nOrganic Keywords\n\nOrganic Competitors\n\nTop Pages\n\nPaid search\n\nPaid Pages\n\nPages\n\nBest by External Links\n\nBest by Internal Links\n\nCrawled pages\n\nOutgoing links\n\nLinked Domains\n\nOutgoing External Anchors\n\nOutgoing Internal Anchors\n\n## Keywords Explorer\n\nOverview\n\nOverview: Metrics for a single keyword or a list of keywords\n\nVolume history\n\nVolume by country\n\nKeyword ideas\n\nMatching terms\n\nRelated terms\n\nSearch suggestions\n\n## Site Audit\n\nProjects\n\nPage content\n\nPage explorer\n\n## Rank Tracker\n\nOverview\n\nCompetitors Overview\n\n## SERP Overview\n\nSERP Overview\n\n## Batch Analysis\n\nBatch Analysis\n\n## Brand Radar\n\nAI Responses\n\nOverview\n\nOverview history\n\n## Subscription Information\n\nProjects\n\nKeywords\n\nCompetitors\n\nLocations and languages\n\nKeyword lists\n\nBrand Radar prompts\n\nBrand Radar reports\n\n## Brand Radar\n\nAI Visibility\n\nOverview\n\nOverview history\n\n## Web Analytics\n\nOverview\n\nTraffic Sources\n\nPages\n\nGeography\n\nUser Agents\n\n## GSC Insights\n\nOverview\n\nKeywords\n\nPages\n\nAnonymous queries\n\n## Social Media Management\n\nChannels\n\nPosts\n\n## Public\n\nCrawler IP addresses\n\nCrawler IP ranges\n\nMore supported endpoints coming soon.\n\n## How Ahrefs API usage is calculated\n\nAll requests and endpoints consume API units. The cost depends on the number of rows in the response and the fields requested. The minimum cost for any request is 50 units.\n\nSome API endpoints are free (cost 0 API units), and will be noted accordingly in the documentation:\n\nRelated guide: Limits consumption\n\n## Frequently Asked Questions\n\n### Can I still use API v2 directly or through Integrations?\n\nAPI v2 has been fully deprecated and can no longer be used, either directly or through Integrations. The new Integrations system is built entirely on API v3. More details can be found here.\n\n### I'm building an application and would like to integrate the Ahrefs API. Do I have to purchase the Ahrefs API?\n\nYes, all new applications require a Lite or higher subscription for activation. Usage of our API is subjected to our Terms of Service.\n\n### Can I request for a new API endpoint to be developed?\n\nWe welcome any feature requests for API v3 to our Canny board. You can also upvote any feature requests made by others that you would also like to see developed.\n\n---\n\nRelated Articles\n\n- How to monitor daily changes in organic keywords, pages and referring domains in Site Explorer\n- What's the difference between all Ahrefs subscription plans?\n- About Ahrefs' Starter plan\n- What can I use for free in Ahrefs?\n- Getting started with Ahrefs MCP\n\nTable of contents",
+            "title": "About API v3 | Help Center - Ahrefs",
+            "url": "https://help.ahrefs.com/en/articles/6559232-about-api-v3"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.ahrefs.com/en/articles/6559232-about-api-v3",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Public | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/api/reference/public",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "6cad740f656391efbff7a36cb3b2ead2",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/api/reference/public",
+            "text": "Public | Ahrefs for Developers\n\n# Public\n\nFree endpoints that don't require an Ahrefs subscription, or require a free/public APIv3 key\n\nBase URL`https://api.ahrefs.com/v3/public`\n\nVersion3.0.0\n\nEndpoints4\n\n## Crawler\n\nGETCrawler IP addresses/crawler-ips GETCrawler IP ranges/crawler-ip-ranges\n\n## Domain Rating\n\nGETDomain rating free/domain-rating-free GETDomain rating top domains/domain-rating-top-domains",
+            "title": "Public | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/api/reference/public"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/api/reference/public",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Approval process | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/en/ahrefs-connect/docs/approval-process",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "6211583fc672268f9bcd7e7ff1316959",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/en/ahrefs-connect/docs/approval-process",
+            "text": "Approval process | Ahrefs for Developers\n\n# Approval process\n\nWhen your integration is ready, you’ll need to submit it for verification before it can go live. As explained in How it works, this is the final step to switch your app from Inactive (development mode) to Active (production).\n\nTo start the process, contact [email protected] or the sales manager you’ve been in touch with to address the following:\n\nEnterprise subscription\n\n- If this is a new product (not part of our legacy Integrations program), you’ll need an Ahrefs Enterprise subscription before activation.\n- If you are a legacy app owner, no Enterprise subscription is required.\n\nUser connection flow\n\nA detailed description and screenshots showing:\n\n- How Ahrefs users connect their account to your app (all possible steps)\n- How a user profile looks before and after connecting an Ahrefs account\n- How Ahrefs data is displayed inside your app\n- How users can revoke access to their Ahrefs account\n\nAuthorization process video\n\n- A full, unedited recording of the OAuth flow, from starting the connection to showing a user profile with a connected Ahrefs account in your app.\n- Voiceover is encouraged to explain each step.\n- Important: Access tokens must never be exposed to users, either during authorization or afterward. This will be verified during the approval stage (see OAuth guide).\n\nAPI usage details\n\n- Which endpoints you use and what data you pull from them\n- How your integration works with this data\n- What measures you take to save users’ API units (see recommendations)\n\nOnce your app passes verification, we’ll switch it to Active status. At that point:\n\n- Users will be able to connect their Ahrefs account via your production OAuth credentials\n- Our sales team will notify you and offer to list your app in the Apps Gallery",
+            "title": "Approval process | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/en/ahrefs-connect/docs/approval-process"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/en/ahrefs-connect/docs/approval-process",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Site Explorer | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/en/api/reference/site-explorer",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "72aed3540b6940b0113aded1414c18b6",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/en/api/reference/site-explorer",
+            "text": "Site Explorer | Ahrefs for Developers\n\n# Site Explorer\n\nFetch data from Site Explorer reports\n\nBase URL`https://api.ahrefs.com/v3/site-explorer`\n\nVersion3.0.0\n\nEndpoints28\n\n## Overview\n\nData from overview\n\n## Backlinks profile\n\nBacklinks data\n\n## Organic search\n\nOrganic search data\n\n## Paid search\n\nPaid search data\n\n## Pages\n\nPages data\n\nGETBest pages by backlinks/pages-by-backlinks GETBest pages by internal links/pages-by-internal-links GETCrawled pages/crawled-pages\n\n## Outgoing links\n\nOutgoing links data\n\nGETLinked Domains/linkeddomains GETOutgoing external anchors/linked-anchors-external GETOutgoing internal anchors/linked-anchors-internal",
+            "title": "Site Explorer | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/en/api/reference/site-explorer"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/en/api/reference/site-explorer",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Public | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/en/api/reference/public",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "6658ad7b196c5417fd423b043682b5a5",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/en/api/reference/public",
+            "text": "Public | Ahrefs for Developers\n\n# Public\n\nFree endpoints that don't require an Ahrefs subscription, or require a free/public APIv3 key\n\nBase URL`https://api.ahrefs.com/v3/public`\n\nVersion3.0.0\n\nEndpoints4\n\n## Crawler\n\nGETCrawler IP addresses/crawler-ips GETCrawler IP ranges/crawler-ip-ranges\n\n## Domain Rating\n\nGETDomain rating free/domain-rating-free GETDomain rating top domains/domain-rating-top-domains",
+            "title": "Public | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/en/api/reference/public"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/en/api/reference/public",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "API | Help Center - Ahrefs",
+      "url": "https://help.ahrefs.com/en/collections/87796-api",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "0da22c9680f994769ef19a27df114782",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://intercom.help/ahrefs/assets/favicon",
+            "id": "https://help.ahrefs.com/en/collections/87796-api",
+            "image": "https://downloads.intercomcdn.com/i/o/dic5omcp/902656/1a8c5e52c649c53dfac1dd0ff5ac/08c7c4c2914d1aa9597a5980106bd414.png",
+            "text": "API | Help Center - Ahrefs\n\nCopyright (c) 2023, Intercom, Inc. ([email protected]) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.Copyright (c) 2023, Intercom, Inc. ([email protected]) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.\n\n# API\n\nFind the most commonly asked questions about Ahrefs' API\n\nBy Constance and 1 other2 authors\n\n2 articles\n\n- About API v3\n- Getting started with Ahrefs MCP",
+            "title": "API | Help Center - Ahrefs",
+            "url": "https://help.ahrefs.com/en/collections/87796-api"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.ahrefs.com/en/collections/87796-api",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Web Analytics | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/en/api/reference/web-analytics",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "b13b62939759c0e2023d4c488848ba3a",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/en/api/reference/web-analytics",
+            "text": "Web Analytics | Ahrefs for Developers\n\n# Web Analytics\n\nWeb_analytics.\n\nBase URL`https://api.ahrefs.com/v3/web-analytics`\n\nVersion3.0.0\n\nEndpoints34\n\n## Overview\n\n## Traffic Sources\n\n## Pages\n\n## Geography\n\n## User Agents\n\nWeb Analytics | Ahrefs for Developers\n[Docs](/)\nSearch docs...⌘K\n✕\nProducts\nReference\nAPI\nReference\n[Introduction](/en/api/docs/introduction)[Limits consumption](/en/api/docs/limits-consumption)[Free test queries](/en/api/docs/free-test-queries)[API keys creation and management](/en/api/docs/api-keys-creation-and-management)[Parameters](/en/api/docs/parameters)[Filter syntax](/en/api/docs/filter-syntax)[Changelog](/en/api/docs/changelog)\nAPI\n[Site Explorer](/en/api/reference/site-explorer)\n[Keywords Explorer](/en/api/reference/keywords-explorer)\n[Site Audit](/en/api/reference/site-audit)\n[Rank Tracker](/en/api/reference/rank-tracker)\n[SERP Overview](/en/api/reference/serp-overview)\n[Batch Analysis](/en/api/reference/batch-analysis)\n[Subscription Information](/en/api/reference/subscription-info)\n[Management](/en/api/reference/management)\n[Brand Radar](/en/api/reference/brand-radar)\n[Web Analytics](/en/api/reference/web-analytics)\n[GSC Insights](/en/api/reference/gsc)\n[Social Media](/en/api/reference/social-media)\n[Public](/en/api/reference/public)\n# Web Analytics\nWeb\\_analytics.\nBase URL`https://api.ahrefs.com/v3/web-analytics`\nVersion3.0.0\nEndpoints34\n## Overview\n[GETStats/stats](/en/api/reference/web-analytics/get-stats)[GETChart/chart](/en/api/reference/web-analytics/get-chart)\n## Traffic Sources\n[GETSource Channels/source-channels](/en/api/reference/web-analytics/get-source-channels)[GETSource Channels Chart/source-channels-chart](/en/api/reference/web-analytics/get-source-channels-chart)[GETSources/sources](/en/api/reference/web-analytics/get-sources)[GETSources Chart/sources-chart](/en/api/reference/web-analytics/get-sources-chart)[GETReferrers/referrers](/en/api/reference/web-analytics/get-referrers)[GETReferrers Chart/referrers-chart](/en/api/reference/web-analytics/get-referrers-chart)[GETUTM Parameters/utm-params](/en/api/reference/web-analytics/get-utm-params)[GETUTM Parameters Chart/utm-params-chart](/en/api/reference/web-analytics/get-utm-params-chart)\n## Pages\n[GETEntry Pages/entry-pages](/en/api/reference/web-analytics/get-entry-pages)[GETEntry Pages Chart/entry-pages-chart](/en/api/reference/web-analytics/get-entry-pages-chart)[GETExit Pages/exit-pages](/en/api/reference/web-analytics/get-exit-pages)[GETExit Pages Chart/exit-pages-chart](/en/api/reference/web-analytics/get-exit-pages-chart)[GETTop Pages/top-pages](/en/api/reference/web-analytics/get-top-pages)[GETTop Pages Chart/top-pages-chart](/en/api/reference/web-analytics/get-top-pages-chart)\n## Geography\n[GETCities/cities](/en/api/reference/web-analytics/get-cities)[GETCities Chart/cities-chart](/en/api/reference/web-analytics/get-cities-chart)[GETContinents/continents](/en/api/reference/web-analytics/get-continents)[GETContinents Chart/continents-chart](/en/api/reference/web-analytics/get-continents-chart)[GETCountries/countries](/en/api/reference/web-analytics/get-countries)[GETCountries Chart/countries-chart](/en/api/reference/web-analytics/get-countries-chart)[GETLanguages/languages](/en/api/reference/web-analytics/get-languages)[GETLanguages Chart/languages-chart](/en/api/reference/web-analytics/get-languages-chart)\n## User Agents\n[GETBrowsers/browsers](/en/api/reference/web-analytics/get-browsers)[GETBrowsers Chart/browsers-chart](/en/api/reference/web-analytics/get-browsers-chart)[GETBrowser Versions/browser-versions](/en/api/reference/web-analytics/get-browser-versions)[GETBrowser Versions Chart/browser-versions-chart](/en/api/reference/web-analytics/get-browser-versions-chart)[GETDevices/devices](/en/api/reference/web-analytics/get-devices)[GETDevices Chart/devices-chart](/en/api/reference/web-analytics/get-devices-chart)[GETOperating Systems/operating-systems](/en/api/reference/web-analytics/get-operating-systems)[GETOperating Systems Chart/operating-systems-chart](/en/api/reference/web-analytics/get-operating-systems-chart)[GETOperating Systems Versions/operating-systems-versions](/en/api/reference/web-analytics/get-operating-systems-versions)[GETOperating Systems Versions Chart/operating-systems-versions-chart](/en/api/reference/web-analytics/get-operating-systems-versions-chart)",
+            "title": "Web Analytics | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/en/api/reference/web-analytics"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/en/api/reference/web-analytics",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GSC Insights | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/api/reference/gsc",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "5f5ff2ac43b94c0635822e52f828531c",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/api/reference/gsc",
+            "text": "GSC Insights | Ahrefs for Developers\n\n# GSC Insights\n\nFetch data from GSC Insights reports\n\nBase URL`https://api.ahrefs.com/v3/gsc`\n\nVersion3.0.0\n\nEndpoints12\n\n## Overview\n\nGSC overview data\n\n## Keywords\n\nGSC keywords data\n\n## Pages\n\nGSC pages data\n\n## Anonymous queries\n\nGSC anonymous queries data",
+            "title": "GSC Insights | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/api/reference/gsc"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/api/reference/gsc",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Subscription Information | Ahrefs for Developers",
+      "url": "https://docs.ahrefs.com/api/reference/subscription-info",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "aa8201b2fcecbc53ca806f394b1eb0fa",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/api/reference/subscription-info",
+            "text": "Subscription Information | Ahrefs for Developers\n\n# Subscription Information\n\nSubscription information.\n\nBase URL`https://api.ahrefs.com/v3/subscription-info`\n\nVersion3.0.0\n\nEndpoints1\n\n## Limits and usage\n\nSubscription Information | Ahrefs for Developers\n[Docs](/)\nSearch docs...⌘K\n✕\nProducts\nReference\nAPI\nReference\n[Introduction](/en/api/docs/introduction)[Limits consumption](/en/api/docs/limits-consumption)[Free test queries](/en/api/docs/free-test-queries)[API keys creation and management](/en/api/docs/api-keys-creation-and-management)[Parameters](/en/api/docs/parameters)[Filter syntax](/en/api/docs/filter-syntax)[Changelog](/en/api/docs/changelog)\nAPI\n[Site Explorer](/en/api/reference/site-explorer)\n[Keywords Explorer](/en/api/reference/keywords-explorer)\n[Site Audit](/en/api/reference/site-audit)\n[Rank Tracker](/en/api/reference/rank-tracker)\n[SERP Overview](/en/api/reference/serp-overview)\n[Batch Analysis](/en/api/reference/batch-analysis)\n[Subscription Information](/en/api/reference/subscription-info)\n[Management](/en/api/reference/management)\n[Brand Radar](/en/api/reference/brand-radar)\n[Web Analytics](/en/api/reference/web-analytics)\n[GSC Insights](/en/api/reference/gsc)\n[Social Media](/en/api/reference/social-media)\n[Public](/en/api/reference/public)\n# Subscription Information\nSubscription information.\nBase URL`https://api.ahrefs.com/v3/subscription-info`\nVersion3.0.0\nEndpoints1\n## Limits and usage\n[GETLimits and usage/limits-and-usage](/en/api/reference/subscription-info/get-limits-and-usage)",
+            "title": "Subscription Information | Ahrefs for Developers",
+            "url": "https://docs.ahrefs.com/api/reference/subscription-info"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/api/reference/subscription-info",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Copilot Studio | Ahrefs Docs",
+      "url": "https://docs.ahrefs.com/mcp/docs/copilot-studio",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "35cf4cd4870b8de9245e5d2d445b37ce",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://docs.ahrefs.com/favicon.ico",
+            "id": "https://docs.ahrefs.com/mcp/docs/copilot-studio",
+            "image": "https://docs.ahrefs.com/images/962e0d9eb6c49013.jpg",
+            "text": "Copilot Studio | Ahrefs Docs\n\n# Copilot Studio\n\nFollow these steps to add Ahrefs MCP server to Copilot Studio:\n\nFill in the required information and click \"Create\"\n\n- Server URL:`https://api.ahrefs.com/mcp/mcp`\n- Authentication: \"API Key\"\n- Type: Header\n- Header name:`Authorization`",
+            "title": "Copilot Studio | Ahrefs Docs",
+            "url": "https://docs.ahrefs.com/mcp/docs/copilot-studio"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://docs.ahrefs.com/mcp/docs/copilot-studio",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "15 Ahrefs MCP Use Cases for SEOs & Digital Marketers",
+      "url": "https://ahrefs.com/blog/mcp-use-cases/",
+      "author": "Glen Allsopp",
+      "publishedDate": "2025-10-13T10:00:01.000Z",
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "082f66d8afff5b1ca887bc1e85899305",
+        "results": [
+          {
+            "author": "Glen Allsopp",
+            "favicon": "https://static.ahrefs.com/favicon-32x32.png?v=2",
+            "id": "https://ahrefs.com/blog/mcp-use-cases/",
+            "image": "https://ahrefs.com/blog/wp-content/uploads/2025/10/15-ahrefs-mcp-use-cases-for-by-glen-allsopp-ai-search-1.jpg",
+            "publishedDate": "2025-10-13T10:00:01.000Z",
+            "text": "15 Ahrefs MCP Use Cases for SEOs & Digital Marketers\n\nMarketing reports, apps, and automations, handled. Meet Letaido.\n\nMarketing reports, apps, and automations, handled. Meet Letaido.\n\nThe only AI marketing platform built on Ahrefs’ proprietary web index.\n\nThe only AI marketing platform built on Ahrefs’ proprietary web index.\n\nThe AI marketing platform we needed didn’t exist. So we built it.\n\nTim Soulo, CMO at Ahrefs\n\nThe AI marketing platform we needed didn’t exist. So we built it.\n\nTim Soulo, CMO at Ahrefs\n\nTrack brand mentions and competitor updates in real time.\n\nTrack brand mentions and competitor updates in real time.\n\nThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing pros\n\n# 15 Ahrefs MCP Use Cases for SEOs & Digital Marketers\n\nHead of Marketing Strategy & Research at Ahrefs\n\nReviewed by\n\nOctober 13, 202514 min read\n\n67 Linking websitesArticle performance data from Ahrefs\n\nContents\n\n- My best MCP advice to improve your marketing workflow\n- Simple prompts to get started (1-5)\n- Intermediate, more in-depth prompts (6-10)\n- Advanced, resource-intensive prompts (11-15)\n- MCP tips & tricks\n\nWith the recent launch of our remote MCP server, anyone can now chat directly with Ahrefs data to get actionable SEO insights.\n\nMCP, which stands for Model Context Protocol, is an open standard that companies can use to integrate their external tools and data with compatible AI assistants.\n\nImagine you’ve recently launched a new clothing brand and want to find eCommerce stores ranking well for the types of products you’ll sell— a common goal before reverse-engineering what makes them successful.\n\nThe standard Ahrefs interface enables you to look up any site to uncover things like the keywords they’re ranking for, their most linked-to content, and how overall search traffic is trending.\n\nOur new MCP server, which integrates with popular AI assistants like ChatGPT and Claude, offers the ability to automate these and countless other processes to gain insights at scale.\n\nAsk for advice as if you’re talking with a friend and, in this case, we now have a list of potential competitors to start investigating further.\n\nAvailable on Ahrefs Lite, Standard, Advanced and Enterprise plans, you’ll now be able to tap directly into our API without needing to know how to code.\n\nThe only problem you might face is, “What should I ask next?”.\n\nThis guide aims to answer that very question.\n\nDownload our Prompt Inspiration Cheat Sheet\n\n---\n\nCopy and paste the prompts from below, or grab the full-size version for inspiration.\n\n## My best advice for using the Ahrefs MCP Server to improve your daily marketing workflow\n\nWhenever I’m working on SEO projects for clients, I typically use multiple tools to perform similar tasks.\n\nFor example, I crawl websites using the Ahrefs Site Audit tool, Screaming Frog, and custom software.\n\nMy process for keyword research includes Ahrefs, Google Trends, Google Autosuggest, and manual checks of search results.\n\nI learned early on that some of my best insights come from having multiple perspectives on related data. When you’re working on sites with tens of thousands or even millions of pages, it’s possible to miss finer details in one tool that stand out in another.\n\nI view using the Ahrefs MCP server in a similar way: I gain new insights thanks to a different perspective that AI provides, and as a bonus, it enables me to scale operations that I already know how to perform.\n\nIt won't (and shouldn’t) fully replace all manual checks and human intelligence.\n\nAt times, you’ll receive recommendations you’re already aware of, and like many AI assistants, it might make things sound simpler than they are in reality.\n\nBut it can also tell you about a cluster of uncommon keywords a site is ranking for that sparks an idea of how you can compete with your own take.\n\nIt will remind you that specific rankings a competitor has picked up are seasonal, and that it might be good to prepare content for the traffic “peak” coming in a few months.\n\nIt will inform you about the small niche site you initially overlooked which has ramped up content production in recent months and, from an SEO perspective, is getting results.\n\nAnd if you’re still not convinced, chatting directly with Ahrefs data is just plain fun.\n\nA note on set-up and prompting\n\n---\n\nOur MCP help docs provide the full details on how to link your Ahrefs account to your preferred AI assistant.\n\nThere are guides to five popular AI tools including Claude, ChatGPT, and Microsoft Copilot Studio. Alternatively, you can use our remote connection URL directly:`https://api.ahrefs.com/mcp/mcp`. While you can get the same great functionality from the ChatGPT integration as Claude, MCP connectors are in beta in ChatGPT, and that’s noticeable at times. I say this as a paying ChatGPT customer for years and a Claude one for just a few weeks, I much prefer the experience in Claude. Tools don’t always know to use the Ahrefs MCP server versus searching the web, so it’s highly recommended that you’re specific about that, starting requests with “Use the Ahrefs MCP server” or “Using the Ahrefs MCP server,...”. Assume that I may have had to add that to the following prompts if they didn’t route through the Ahrefs MCP connection automatically.\n\nAs a final note, your Ahrefs account level determines how many rows you can pull back for each request.\n\n## 15 prompt ideas across three levels of insights\n\nSimple prompts can provide actionable responses in seconds, while others that require more data (such as analyzing the backlink profile of multiple sites) can take a few minutes to process.\n\nGenerally, the more in-depth your request, the more units you’ll consume and the longer it will take to finish your response.\n\n## Level one: simple prompts to get started\n\nResponse time: typically under two minutes.\n\n### 1. Identify sites growing organic search traffic in 2025\n\nThis is just one part of the answer. Specific sites in the response are hidden to be respectful.\n\nPrompt:\n\n> Using this list of 10 sites in my niche, tell me which have grown organic search traffic from January 2025 to September 2025:`[Domains 1-10]`.\n\nYour AI assistant will quickly look up the estimated organic search traffic each site received over the suggested timeframe.\n\nIt will also likely add commentary on overall growth percentages and any interesting stand-out months for a particular domain.\n\n### 2. Discover the terms competitors rank on the first page of Google for\n\nPrompt:\n\n> Tell me about the rankings`[Competitor]` has on the first page of Google that`[My Site]` doesn't have first-page rankings for.\n\nTo approach this manually, you could use Ahrefs' Competitive Analysis tool, with numerous specific filters to hone in on what you're looking for.\n\nIf a simple overview is all you need, the MCP will quickly list terms you're not ranking for compared to any competitors.\n\n### 3. Find the most linked-to content on any site or subfolder\n\nPrompt:\n\n> List the top 10 pages on`[industry blog]` ranked by how many links each has. Also include their estimated organic search traffic.\n\nI like to look up how specific directories are performing — not just domains as a whole. For instance, finding the most linked-to articles on Ahrefs.com/blog/ provides very different insights from the overall Ahrefs website.\n\n### 4. Find organic search competitors for any site\n\nPrompt:\n\n> Give me a list of the closest organic search competitors for`[My site, e.g. Docusign.com]`.\n\nThe Ahrefs API has a specific endpoint that shows organic search competitors ranked by the number of common keywords each site shares. We can use the MCP to tap into that.\n\nIn the example above, if we're researching Docusign, we'll get insights on sites like PandaDoc and SignWell.\n\nYou can perform this action manually in the Ahrefs Dashboard by going to Site Explorer > Organic Competitors.\n\n### 5. Combine keyword research with blog post headline ideas\n\nPrompt:\n\n> My business sells`[product type, e.g. coffee tables]`, and I’m looking to research more blog post ideas. Help me find keywords that people use for research before making a purchase.\n\nThis prompt will pull data directly from Ahrefs' keyword database, looking up informational, comparison, question-based, and similar query types relevant to your specific scenario.\n\n## Level two: intermediate, more in-depth prompts\n\nResponse time: typically 2-10 minutes.\n\n### 6. Uncover trending keywords (and why they're growing in popularity)\n\nPrompt:\n\n> I’ve covered`[my niche e.g. gardening]` with a lot of evergreen content angles. Are there any trending terms closely related to my industry that you could recommend considering? Preferably up to 20 terms with the potential to increase in popularity in 2026.\n\nThe MCP can utilize Ahrefs Keyword Explorer to analyse relevant insights for each keyword, such as search volume over time, traffic potential, and keyword difficulty.\n\nI specifically like the descriptions as to why a term might be increasingly popular.\n\n### 7. Batch analyze specific domain insights (like Organic Traffic and Domain Rating)\n\nPrompt:\n\n> Here’s a list of 20 sites in my niche`[attach a file or type each domain]`. Please create a table that includes their Ahrefs DR, Organic Traffic, and the number of keywords they’re ranking in the top 3 positions for in search results.\n\nIt's often the case that I'll have a list of sites to dive into, discovered through research outside of Ahrefs, on which I now want additional SEO-focused insights. The MCP helps to provide these at scale.\n\n### 8. Structure content outlines using insights from keyword research\n\nPrompt:\n\n> I’m writing a guide on`[topic, e.g. the best travel backpacks]`. Conduct keyword research to help identify key terms I should cover, then structure an example article outline using your findings. Keep it natural, rather than overly keyword-focused.\n\nCombine keyword research with an AI assistant's understanding of how articles are typically structured.\n\nOur AI Content Helper can take this to the next level, but the MCP can provide a great starting point.\n\nIf you like, you can also request an analysis of top-ranking pages for relevant queries.\n\n### 9. Discover the top-ranking sites across any group of keywords\n\nI picked a large industry here (automotive) but you can be as specific as you like\n\nPrompt:\n\n> Across this list of 20 different keyphrases relevant to my niche, tell me which sites rank for the most terms and in the best positions.`[Include your keyphrases]`\n\nThis prompt is great for quickly discovering the top sites in niches you aren't already familiar with.\n\n### 10. Find broken backlinks to any domain or URL path\n\nPrompt:\n\n> Find broken backlinks pointing to any URLs under the following subdirectory:`[e.g.nytimes.com/wirecutter/]`. I'm specifically looking for individual URLs that receive the most links from other sites but don’t exist. Focus on high DR links, and just one per domain.\n\nThis prompt provides direct insights from the Broken Backlinks report we offer in Site Explorer. If you're familiar with the filters we have in place (like only returning One link per domain), then you can easily enhance your prompts with more specifics.\n\n## Level three: advanced, resource-intensive prompts\n\nResponse time: two to 10+ minutes. The bigger the request (i.e., the more keywords, search results, or sites to analyze), the longer it will take.\n\n### 11. Research international SEO expansion opportunities\n\nPrompt:\n\n> I run a`[business type, e.g. fashion marketplace]` primarily for the US market. We're looking to expand internationally. Please find up to 10 examples of similar businesses that expanded into other countries. Outline what they were, and how their organic traffic is trending in those countries.\n\nThe goal here is to identify the countries where competitors are ranking well, and the markets they haven't targeted, to initiate the research process for future business decisions.\n\nIn this example, the MCP quickly checked international search traffic for brands such as UNIQLO, Shein, H&M, ASOS, Nike, and Mango.\n\n### 12. Insights into competitor content strategies\n\nPrompt:\n\n> Analyze the top ten organic search competitors to`[Site e.g. AllRecipes.com]`. I want to get an idea of any unique, non-standard approaches they're taking to content creation and the terms they're targeting, outside of`[common topic, e.g. recipes]`.\n\nThe aim here is first to discover the content strategies across multiple sites, then strip out the commonalities to reveal any interesting outliers.\n\n### 13. Overall site recommendations to increase organic search traffic\n\nPrompt:\n\n> You’re an SEO expert. Your job is to increase organic traffic to`[Site, e.g. Chewy.com]` in a legitimate, whitehat way. You have access to the best SEO data on the planet via the Ahrefs MCP. Research the most relevant information you can about my site and the industry in which it operates. Offer any advice you feel is appropriate.\n\nThis example was inspired by Marie Haynes, who kindly messaged me (with permission to share) to say she was gaining some great insights from prompts along this line.\n\nI think it perfectly fits into the ‘fun’ category, where it’s not super obvious what kind of response you’ll get, but potentially identifies something you might have overlooked.\n\n### 14. In-depth industry research based on specific rankings\n\nPrompt:\n\n> Provide a list of the top 20 keyphrases that`[Site e.g.GarageGymReviews.com]` is ranking first-page for, where the ‘People Also Ask’ SERP feature is present. Rank them by estimated search volume. Only include terms at least four words in length, and exclude any that are branded (i.e.,`[mention ‘Garage Gym Reviews’]`). Then tell me the top ten sites ranking overall for those terms combined.\n\nHere we start by identifying rankings that only one site has, then use those terms to gain a different perspective on organic competitors.\n\nYou can request other SERP features to be present, such as Videos or 'Discussions & Forums'.\n\nThe idea is that you can combine two (or more) separate angles into a single request.\n\n### 15. Analyze multiple backlink profiles at once\n\nYou can also request charts to be created as part of the overall response.\n\nPrompt:\n\n> Provide me a comprehensive overview of the backlink profile of these five websites I’m researching:`[Sites 1,2,3,4,5]`. Be sure to include the rate at which they’re picking up links from new domains.\n\nI specifically like knowing how quickly competitors are picking up new backlinks compared to my own brands.\n\nAnalyzing multiple sites at once helps you form a good overview as to where you stack up. You can build on this by adding more sites or requesting specific types of links (e.g., excluding those that are nofollowed).\n\nAvailable now: A bonus prompt via the page explorer endpoint\n\n---\n\nThe Ahrefs development team constantly adds new features to our API, and when they do, you can also gain additional insights via our MCP server. We’ve just released the Page Explorer endpoint in APIv3 (technical details here), which provides page-level details from any websites you’ve audited with Ahrefs. You can first use the Ahrefs MCP server to get a list of issues that apply to your most recent Site Audit crawl:\n\nFrom there, you can use the new endpoint to explore specific issues, such as which URLs redirect, or all pages that returned a 404 status code.\n\n## Tips & tricks for getting the most out of the MCP as your day-to-day marketing assistant\n\nHaving spent a lot of time with the MCP testing creative ways to improve my workflows, I've learned a few things to make the experience more valuable.\n\nOnce connected, try asking your AI assistant of choice for inspiration on what to prompt.\n\nThis sounds meta, but it works: Explain the current situation of the projects you’re working on from a marketing perspective and what you’re struggling with. You can then see some example prompts which might help with what to ask.\n\nEspecially for ChatGPT, make sure you mention the Ahrefs MCP server in your prompts.\n\nAs an example, a request for something around the top blogs in a specific niche can quickly trigger your AI assistant of choice to start searching the web.\n\nIncluding “Using the Ahrefs MCP server, please list the top blogs ranking for…” in your prompt will ensure it collects data directly from Ahrefs instead.\n\nBe specific about the number of sites you’re looking to analyse, keyword suggestions you would like, and the date range you want insights from.\n\nThis way you can avoid getting too few insights, or too many that you consume unnecessary units.\n\nWhile ChatGPT connectors are in beta, I’ve personally found Claude to be a more enjoyable experience.\n\nI prefer ChatGPT’s design, but not when it comes to calling tools (like the Ahrefs MCP server).\n\nIf you’re already familiar with a process to follow, be clear about the order of the task you want your AI assistant to follow.\n\nIf you typically look up the keywords a site is ranking for before you analyze its backlinks, prompt your assistant to do the same.\n\nIf you encounter any oddities (they’re rare), you can inspect the response to gain an idea of what might have gone wrong.\n\nChatGPT’s own documentation recommends this step to help debug any issues. It may be the case that your prompt could be improved, or you’ve asked for something we don’t have data on (like where a site ranks in DuckDuckGo).\n\nYou can easily check your current usage and limits via the Ahrefs dashboard.\n\nSimply navigate to Accounts > Limits & Usage and scroll down to the API units / mo section.\n\nDon’t expect the MCP to replace all human intelligence (or our typical interface), but see it as an addition to those.\n\nSome tasks are always going to be more enjoyable in a purpose-built UI than in a chat-like interaction.\n\nBut when scale and a new perspective are what you’re looking for, you might just wonder how you worked without the MCP before now.\n\n## Wrapping up\n\nI didn’t initially expect to enjoy using the MCP server as much as I have. Now that it’s here, I keep finding new use cases to gain insights and increase productivity.\n\nIf there's enough interest, I would love to publish a guide on different automations and how you could implement them.\n\nOn a personal note, I’m honored to be writing my first-ever blog post here after recently joining the company.\n\nI’ll be working with the Ahrefs marketing and product teams to help tools like this one (and everything else in the pipeline) be as valuable as possible.\n\nIf any additional use cases or requests come to mind, I would absolutely love to hear them. Reach out to me on LinkedIn or X, and I’ll see what we can do.\n\nPost by Glen Allsopp\n\nGlen's SEO reporting has been featured on the likes of TechCrunch and The Financial Times. He grew the Detailed SEO Extension to 450,000 weekly users before (very proudly) joining Ahrefs to work alongside the marketing and product teams.\n\nReviewed by\n\n## Keep learning\n\n---\n\nLouise Linehan November 20, 2025\n\n### How to Monitor Your YouTube Video Mentions\n\n---\n\nChris Haines February 19, 2024\n\n### A Beginner’s Guide to SEO Reporting\n\n---\n\nDespina Gavoyannis September 15, 2025\n\n### 10 Ways to Use Ahrefs’ Brand Radar to Grow AI Visibility\n\n---\n\nMateusz Makosiewicz November 11, 2021\n\n### SEO for Startups: How to Grow Search Visibility on a Budget\n\n---\n\nSi Quan Ong January 15, 2024\n\n### I Wrote 100+ Blog Posts for the Ahrefs Blog. Here’s What I Learned.\n\n### Your weekly marketing’s must-reads\n\nJoin 284K marketers for weekly news, useful reads, industry updates, and the memes you didn’t know you needed.\n\nExplore what’s inside the newsletter →\n\nSubscribe",
+            "title": "15 Ahrefs MCP Use Cases for SEOs & Digital Marketers",
+            "url": "https://ahrefs.com/blog/mcp-use-cases/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://ahrefs.com/blog/mcp-use-cases/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "What Is an MCP Server, and Why Should Marketers Care?",
+      "url": "https://ahrefs.com/blog/what-is-mcp-server/",
+      "author": "Mateusz Makosiewicz",
+      "publishedDate": "2025-11-27T09:51:01.000Z",
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "e71848437b585bc9228cd17d3663dadf",
+        "results": [
+          {
+            "author": "Mateusz Makosiewicz",
+            "favicon": "https://static.ahrefs.com/favicon-32x32.png?v=2",
+            "id": "https://ahrefs.com/blog/what-is-mcp-server/",
+            "image": "https://ahrefs.com/blog/wp-content/uploads/2025/11/what-is-an-mcp-server-and-by-mateusz-makosiewicz-marketing.jpg",
+            "publishedDate": "2025-11-27T09:51:01.000Z",
+            "text": "What Is an MCP Server, and Why Should Marketers Care?\n\nMarketing reports, apps, and automations, handled. Meet Letaido.\n\nMarketing reports, apps, and automations, handled. Meet Letaido.\n\nThe only AI marketing platform built on Ahrefs’ proprietary web index.\n\nThe only AI marketing platform built on Ahrefs’ proprietary web index.\n\nThe AI marketing platform we needed didn’t exist. So we built it.\n\nTim Soulo, CMO at Ahrefs\n\nThe AI marketing platform we needed didn’t exist. So we built it.\n\nTim Soulo, CMO at Ahrefs\n\nTrack brand mentions and competitor updates in real time.\n\nTrack brand mentions and competitor updates in real time.\n\nThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing prosThe conference for search & marketing pros\n\n# What Is an MCP Server, and Why Should Marketers Care?\n\nSEO & Marketing Educator at Ahrefs\n\nNovember 27, 202515 min read\n\n53 Linking websitesArticle performance data from Ahrefs\n\nContents\n\n- MCP explained in plain English\n- Where MCP fits in your marketing stack\n- 10 practical MCP use cases for marketers & SEOs\n- My favorite 5 Ahrefs MCP use cases\n- How to get started with MCP\n- Which LLMs support MCP today?\n- Tips on working with MCPs (and what to avoid)\n- Final thoughts\n\nMCP (Model Context Protocol) connects your AI tools directly to your marketing stack—your CMS, analytics, CRM, social platforms, and more—through one standardized connection.\n\nThis means you can ask: 'Show me which blog posts lost traffic last month, what keywords they rank for in Ahrefs, and how many support tickets mentioned those topics in Intercom'—and get one consolidated answer instead of logging into three different tools and manually connecting the dots in a spreadsheet.\n\nHere's what MCP is, how it integrates with your existing marketing tools, and practical ways to use it for tasks such as competitive intelligence, content optimization, and campaign analysis.\n\nContents\n\n- MCP explained in plain English\n- Where MCP fits in your marketing stack\n- 10 practical MCP use cases for marketers & SEOs\n- My favorite 5 Ahrefs MCP use cases\n- How to get started with MCP\n- Which LLMs support MCP today?\n- Tips on working with MCPs (and what to avoid)\n- Final thoughts\n\nTry it yourself!\n\n---\n\nAhrefs now has an official MCP server that connects directly to Claude and ChatGPT. Get started here in minutes and start pulling SEO data with simple prompts instead of clicking through dashboards.\n\nWant to see it in action first? Check out 15 real Ahrefs MCP use cases with screenshots and step-by-step examples.\n\n## MCP explained in plain English\n\nAn MCP server is a service that gives an AI access to the outside world. It connects the AI to things like databases, file systems, and APIs so it can pull in the context or tools it needs without you doing the heavy lifting.\n\nIt lets your AI safely pull data from your tools (e.g., Ahrefs, Mailchimp, Google Drive) without you exporting files or juggling different tools and dashboards.\n\nAn MCP server is like a universal adapter. Think of those travel adapters that let you plug in anywhere in the world, or a restaurant waiter who handles everything happening in the kitchen—you just place your order, and they take care of the rest.\n\nHere’s the MCP architecture in a nutshell:\n\n- MCP host. Your AI assistant (e.g., Claude Desktop, VS Code extension), where you plug your prompts.\n- MCP client. A tiny connector piece that the host creates for each server. Servers can run locally (usually included in more expensive tool plans) or remotely.\n- MCP server. A program that exposes useful stuff to the AI, such as functions the AI can call (like 'get keyword rankings' or 'create task in Asana'), data or resources the AI can read (like your Google Drive files or CRM records), and prompts to guide the AI.\"\n\n### Why this matters\n\nNormally, AI has no idea how to talk to tools. But with an MCP:\n\n- The AI no longer guesses how an API works.\n- Data comes back clean and formatted.\n- The AI pulls real data from your tools instead of hallucinating plausible-sounding answers.\n- Login issues, rate limits, and errors are handled automatically.\n- You get consistent results instead of “hope it works this time”.\n- Things that used to take hours now take seconds.\n\nIn practice, this means you can connect Claude or ChatGPT to a tool like Ahrefs and simply tell it what you need in plain language—instead of clicking around in different apps to get the job done.\n\n“Tell me about the rankings [Competitor] has on the first page of Google that [My Site] doesn’t have first-page rankings for.”\n\nThe LLM automatically fetches data from Ahrefs, analyzes it, and gives you a report you can chat with.\n\nFurther reading\n\n---\n\n10 ChatGPT SEO Tools That Help You Rank Higher\n\n---\n\n## Where MCP fits in your marketing stack\n\nMCP sits between your AI assistant, like ChatGPT or Claude, and your marketing tools. It’s the stable, secure connection layer that keeps everything working.\n\nIt handles:\n\n- Authentication and permissions, so the AI can securely access your tools without you manually logging in or sharing credentials each time.\n- Formatting requests so each tool gets what it expects.\n- API rate limits and retries, so you don't accidentally burn through your API quota or get blocked for making too many requests at once.\n- Logging every step so you can audit what happened.\n\nTip\n\n---\n\nSome marketing tools already have plug-and-play MCP connections you can turn on instantly. For tools that don’t, you don’t need anything special. As long as they have an API, you can connect them. A developer can set this up for you, or you can do it yourself if you’re comfortable with a bit of technical work (here’s a sample guide).\n\n## 10 practical MCP use cases for marketers & SEOs\n\nMCP removes the friction between where your data lives and where you need to use it. Here are a few ideas to get you started.\n\n### 1. Track AI search engine impact across HubSpot and Ahrefs\n\nPull data from multiple sources (e.g., Ahrefs, Google Analytics, Search Console, CRM) into one consolidated view without switching tools or exporting CSVs.\n\nExample prompt:\n\n```\nCount all new accounts in Hubspot from the last 6 months where the source field says 'AI' or 'ChatGPT' or similar. Then pull traffic data from Ahrefs Web Analytics for referrals from ChatGPT, Perplexity, Claude, and other AI search engines. Show me the top 50 landing pages they visited and how many of those visitors converted to signups.\n```\n\nAnd this might look something like this:\n\n### 2. Analyze traffic with Google Search Console, create tasks in Asana—no switching tabs\n\nAnalyze data with Claude, then immediately create tasks in your project management tool (Asana, Linear) or update records in your CRM—no context switching.\n\nExample prompt:\n\n```\nFind all blog posts that dropped more than 30% in traffic over the last 3 months using Google Search Console. For each one, create an Asana task with the URL, title, traffic drop percentage, and main keyword it ranks for.\n```\n\nThe output will look something like this:\n\n### 3. Group Intercom conversations into actionable themes instantly\n\nConnect support tools (Intercom, Zendesk) to automatically categorize, segment, and find patterns in customer conversations and feature requests.\n\nExample prompt:\n\n```\nGo through our Intercom conversations from the past 60 days and group them by topic—feature requests, bugs, pricing questions, and onboarding issues. Show me which topics come up most.\n```\n\nThe output will look something like this:\n\n### 4. Connect Canva to work on designs directly in ChatGPT\n\nWhen you connect ChatGPT to a design tool like Canva using an MCP, you can simply describe what you want in plain language and see the design appear on your screen.\n\nIt’s a smart way to start a project and then polish the details later in Canva if you’d like.\n\nExample prompt:\n\n```\nCreate an Instagram post announcing our new SEO toolkit launch. Make it match our brand colors and include our tagline about making SEO accessible.\n```\n\nYou can also use one prompt to handle tasks that usually require lots of clicking. For instance:\n\n\"I have a 50-slide presentation deck in Canva. Remove all the jargon and make it more conversational—I'm presenting to non-technical stakeholders tomorrow.\"\n\nI refer here to examples published by Canva on its official site— see this page for more details.\n\n### 5. Find competitor keywords you're missing with one question\n\nTrack competitor rankings, backlinks, and content changes through Ahrefs without logging into dashboards.\n\nExample prompt:\n\n```\nCheck Ahrefs for the top 3 competitors to ahrefs.com. Which new keywords are they ranking for in the top 10 that we're not tracking yet?\n```\n\nOutput:\n\n### 6. Identify underperforming content and learn exactly what to fix\n\nCombine analytics data with SEO metrics to identify underperforming content, diagnose issues, and prioritize what to update or remove.\n\nExample prompt:\n\n```\nCompare our top 10 performing email campaigns from Mailchimp in Q3 versus Q4. Show me if open rates are trending up or down, and check if the winning emails had questions in the subject line, used emojis, or mentioned specific benefits.\n```\n\nSample output:\n\n### 7. Simplify ABM enrichment with Clay and Ahrefs\n\nTake a bare-bones list (prospects, pages, keywords) and enrich it with data from multiple tools so you can see at a glance which items are worth pursuing and which aren't.\n\nExample prompt:\n\n```\nI have a spreadsheet with 200 target accounts. Using Clay and Ahrefs, for each company domain, pull their employee count, monthly web traffic estimate, tech stack if available, and whether they're currently hiring for marketing roles. Add this as new columns.\n```\n\nThe output might look like:\n\n### 8. Build targeted campaigns using real customer behavior\n\nPull together customer segments from your CRM, their behavior from analytics, and content they engaged with to inform targeting and messaging.\n\nExample prompt:\n\n```\nLook at everyone who was shown the upgrade screen 3+ times in the past two weeks but didn't upgrade. Check if they're in our CRM, what emails they've received, and if they've opened them. I want to send a personalized outreach campaign to this warm segment.\n```\n\nThe report could look like this:\n\n### 9. Create custom visualizations and dashboards\n\nPull data from your marketing tools and turn it into custom charts, dashboards, or interactive reports tailored to exactly what you need—no template limitations. You can then publish them online as a standalone, interactive dashboard.\n\nExample prompt:\n\n```\nGet our email list growth data from Mailchimp and our blog traffic from Google Analytics for the past year. Create a dual-axis line chart showing both metrics over time so I can see if content spikes correlate with list growth. Color-code the weeks where we published guest posts.\n```\n\nOur vibe-coded dashboard is a good example of this. It combines data from over 60k pages to their traffic sources and how they change in time (especially ChatGPT and Google Search).\n\n### 10. Check data without breaking your flow\n\nYou’re in your favorite AI assistant working on a post when a new keyword idea pops into your head. Instead of breaking your flow by opening Ahrefs, running a search, checking rankings, and then coming back to your document, you can just ask directly:\n\n```\nWhat are the SEO metrics for 'local SEO checklist' and do we rank for it? Pull top 5 pages ranking for with their estimated traffic and referring domains to the page.\n```\n\nNow you can decide on the spot: Is this worth targeting? What angle are competitors missing? Should you update an existing page instead?\n\n## My favorite 5 Ahrefs MCP use cases\n\nHere are some of the things that opened my eyes to this technology as an Ahrefs user. If you’re already with Ahrefs, you can set up the MCP here and try these examples yourself.\n\n### 1. Identify fast-growing competitors\n\nAsk:\n\n```\nFrom Jan–Sep 2025, which of these 10 sites grew organic traffic the most?\n```\n\nMCP cleans the data, queries Ahrefs, and returns a ranked table.\n\n### 2. Keyword hunting with context\n\nAsk:\n\n```\nGive me up to 20 related keywords likely to grow in 2026 and explain why.\n```\n\nThe server pulls related terms, checks seasonality and trends using keyword growth rate data in Ahrefs, and adds “why now” notes (news, product cycles, regulation).\n\n### 3. Find new markets by mapping competitor traffic by country\n\nAsk:\n\n```\nFor [business type], find similar businesses and show their organic traffic by country.\n```\n\nYou get competitors’ strongest markets, their top landing pages, and where your opportunities are. Output: a short, clear deck with recommended countries and missing content types.\n\n### 4. Spot unusual topics that are working for competitors\n\nAsk:\n\n```\nFor the top 10 competitors, highlight unique content approaches and uncommon themes.\n```\n\nYou’ll get a list of high-performing, low-competition angles mapped to search intent and your internal link sources.\n\n### 5. Find Keyword opportunities you’re not already targeting\n\nAsk:\n\n```\nShow keyword ideas related to [topic] in [country] with volume [min–max], excluding any keywords where we rank top 100. Focus on KD < 60.\n```\n\nOutput: a clean list of keywords with SEO data and title ideas.\n\nFurther reading\n\n---\n\n15 Ahrefs MCP Use Cases for SEOs & Digital Marketers\n\n---\n\n## How to get started with MCP\n\nThere are three scenarios here.\n\n### Your tool already has an official connection\n\nSome tools—like Google Drive, Slack, Ahrefs, HubSpot, and a few others—have built-in connections you can turn on with a couple of clicks. Just follow a short setup guide and you’re done. When it’s available, this is by far the easiest path.\n\nSome of them may already be on the developer-reviewed list of connectors.\n\nFor reference, you can check out how easy it is to connect Ahrefs to the web version of ChatGPT here. No coding skills required.\n\n### Someone else already built it\n\nIf there's no official connection, check if someone in the community made one. Search for \"[your tool name] MCP server\" and you'll often find something ready to use. Just plug in your API credentials and customize what you need.\n\nFor reference, here are the MCP servers for some popular marketing tools:\n\n### You'll need to build it yourself\n\nNo official connection and nothing from the community? You'll need to build your own.\n\nThe good news: if the tool has an API, it’s just a bit of technical work to connect it. You define the actions you want—like “pull rankings” or “create draft”—and wire them up. You can skim a guide like this one from Datacamp to see if it’s something you’d enjoy tackling.\n\nNo API means no connection. If a tool doesn't offer an API, there's no way to automate it.\n\n## Which LLMs support MCP today?\n\nYou don’t need a special model, just an AI assistant that speaks MCP.\n\nSupported today:\n\n- Claude (web & desktop).\n- ChatGPT (web & desktop).\n- Perplexity (Mac app).\n- Gemini (CLI).\n- Copilot Studio.\n\nIf you’re already using Claude or ChatGPT, you can start now. And if you switch models later, your workflows stay the same because the logic lives in the MCP server—not in the model.\n\n## Tips on working with MCPs (and what to avoid)\n\nBefore you dive in, there are a few best practices that make working with MCPs a whole lot smoother. These will help you get cleaner results, avoid common pitfalls, and save yourself from some very preventable frustrations.\n\n### Don't cram too many actions into one prompt\n\nThis is like asking someone to \"make dinner, fix the car, paint the fence, and do taxes\" all in one breath. It's overwhelming (even for AI), and mistakes happen.\n\nBreaking tasks into steps makes everything clearer and easier to fix if something goes wrong.\n\nFor example, a prompt like \"Check my rankings, find competitors, analyze their backlinks, create a report, send it by email, and update my spreadsheet.\" can be broken down into:\n\n- First prompt: \"Check my rankings for these 5 keywords\".\n- Second prompt: \"Now analyze the top 3 competitors you found\".\n- Third prompt: \"Create a simple comparison report\".\n\n### Be as specific as possible\n\nVague instructions lead to unpredictable results. Compare these:\n\nVague: \"Get some keyword data\". Some could mean 5 or 500. Which keywords? What kind of data?\n\nSpecific: \"Get the search volume and keyword difficulty for these 10 keywords: [list] in the United States\". Exact number: 10 keywords. Exact data: search volume and difficulty. Exact location: United States.\n\nThe more specific you are, the more likely you are to get exactly what you need.\n\n### Safeguard against hallucinations\n\nAI sometimes \"makes things up\" when it doesn't have real data—this is called hallucination. It's like when someone doesn't know an answer but gives you one anyway instead of saying \"I don't know.\"\n\nTo prevent this, you can tell the AI explicitly:\n\n\"Only use data from the Ahrefs results. If you don't find something in the Ahrefs data, say 'Data not available' instead of guessing.\"\n\n### Watch for API limits\n\nImagine a restaurant that says \"maximum 5 orders per person\". APIs work the same way—they limit how many times you can ask for data.\n\nRegularly check how many API units you've consumed in your dashboard. Different tasks use different amounts. For example, checking basic keyword data costs less than analyzing detailed backlink profiles for multiple competitors.\"\n\nFor example, in Ahrefs, you can do that in the Account Settings, Limit and usage.\n\n### Set permissions carefully\n\nThis is more of a tip for those of you who decide to build an MCP yourselves.\n\nWhen you build an MCP server, you need to define what actions it can perform. This happens in your server's code and tool definitions.\n\nOnly give tools the minimum permissions they need to work, because AI could accidentally delete things, or a confused prompt could update settings you didn't want changed.\n\nIf you're just pulling SEO data to analyze, your automation only needs \"read\" access. It shouldn't have permission to change your project settings or delete projects.\n\n### Ask AI how to frame the prompt\n\nLast but not least, before jumping into specific tasks, you can have a conversation about how to phrase your prompt. The AI can suggest which questions to ask and in what order.\n\nSo, for example, you can say something like, \"I run a small gardening blog with 50 articles. I want more organic traffic, but I don't know where to start. What should I ask using Ahrefs MCP?\"\n\nThe AI might suggest checking competitor keywords first, then finding trending topics in your niche, or analyzing which of your existing articles perform best - things you might not have thought to investigate.\n\nIt's like asking a consultant, \"What should we look at first?\" before diving into the data. The AI knows what questions typically lead to useful insights and can tailor suggestions to your specific situation.\n\n## Final thoughts\n\nMCP is about removing the friction that slows you down, not replacing your current workflow.\n\nThe copy-paste between tools, the \"let me pull that report real quick,\" the context you lose switching between tabs—MCP handles all of that in the background so you can stay focused on the actual work.\n\nStart small. Pick one repetitive task that eats up 30 minutes of your day—maybe it's checking competitor rankings, or pulling together a weekly report, or enriching a prospect list. Set up an MCP connection for that one thing and see how it feels.\n\nGot questions or comments? Let me know on LinkedIn.\n\nPost by Mateusz Makosiewicz\n\n## Keep learning\n\n---\n\nDespina Gavoyannis October 3, 2025\n\n### How to Audit Brand Mentions for Modern SEO\n\n---\n\nSi Quan Ong March 10, 2025\n\n### We Spent >$1 Million Sponsoring Creators. Here’s What We Learned About B2B Influencer Marketing\n\n---\n\nPatrick Stox June 11, 2025\n\n### The 10 Most Mentioned Domains for ChatGPT, Perplexity, and AI Overviews Across 78.6M Searches\n\n---\n\nDespina Gavoyannis September 15, 2025\n\n### 10 Ways to Use Ahrefs’ Brand Radar to Grow AI Visibility\n\n---\n\nRyan Law September 22, 2025\n\n### I Wouldn’t Hire a Content Engineer, and You Shouldn’t Either\n\n### Your weekly marketing’s must-reads\n\nJoin 284K marketers for weekly news, useful reads, industry updates, and the memes you didn’t know you needed.\n\nExplore what’s inside the newsletter →\n\nSubscribe",
+            "title": "What Is an MCP Server, and Why Should Marketers Care?",
+            "url": "https://ahrefs.com/blog/what-is-mcp-server/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://ahrefs.com/blog/what-is-mcp-server/",
+            "source": "crawled",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

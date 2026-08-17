@@ -1,0 +1,55 @@
+{
+  "name": "Ramp",
+  "category": "Finance and Fintech",
+  "description": "Use Ramp at your company, or build for others.",
+  "auth_methods": [
+    "OAuth 2.0 (Client Credentials)",
+    "OAuth 2.0 (Authorization Code)",
+    "HTTP Basic Auth for token request"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a developer app in the Ramp dashboard (Company → Developer), obtain a client ID and client secret, select grant types (e.g., client credentials) and configure scopes, then request access tokens via the OAuth token endpoint.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Full",
+    "evidence_url": "https://docs.ramp.com/developer-api/v1/ai-index"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Ramp provides Model Context Protocol (MCP) servers that let AI assistants interact with Ramp data. Three MCP servers are offered (Ramp MCP, Ramp Data MCP, Developer MCP) with the production server at https://mcp.ramp.com/mcp.",
+    "evidence_url": "https://docs.ramp.com/llms-guides/mcp.txt"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Ramp uses OAuth 2.0 for API authentication, supporting client credentials and authorization code flows; token requests use HTTP Basic Auth.",
+      "url": "https://docs.ramp.com/llms-guides/authorization.txt"
+    },
+    {
+      "claim": "Developers can obtain API credentials by creating a developer app in the Ramp dashboard, selecting grant types and scopes.",
+      "url": "https://docs.ramp.com/llms-guides/getting-started.txt"
+    },
+    {
+      "claim": "Ramp offers a full REST API with an OpenAPI specification covering the entire data model.",
+      "url": "https://docs.ramp.com/developer-api/v1/ai-index"
+    },
+    {
+      "claim": "Ramp provides Model Context Protocol (MCP) servers for AI assistants, with three official MCP servers.",
+      "url": "https://docs.ramp.com/llms-guides/mcp.txt"
+    },
+    {
+      "claim": "The MCP implementation is described in official Ramp documentation, indicating it is an official feature.",
+      "url": "https://docs.ramp.com/llms-guides/mcp.txt"
+    },
+    {
+      "claim": "Ramp offers multiple integration surfaces (Developer API, MCP, CLI, Webhooks) suitable for building agent toolkits.",
+      "url": "https://docs.ramp.com/llms-guides/build-for-ai-agents.txt"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "WhatsApp Business",
+  "category": "Communications and Messaging",
+  "description": "The WhatsApp Business Platform enables businesses to communicate with customers at scale via the Cloud API, Business Management API, and Marketing Messages API, supporting messaging, calls, groups, templates, and analytics.",
+  "auth_methods": [
+    "Bearer token (OAuth)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can register on Meta, create a WhatsApp app in the Meta App Dashboard, generate temporary and permanent access tokens, create system users, assign assets, and start using the Cloud API without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "Webhooks",
+      "OpenAPI Spec",
+      "Postman collection"
+    ],
+    "breadth": "Extensive (messaging, calls, groups, business management, templates, analytics)",
+    "evidence_url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No documentation mentions support for a Model Context Protocol (MCP) server.",
+    "evidence_url": "https://developers.facebook.com/docs/whatsapp/overview/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "The WhatsApp Business Platform enables businesses to communicate with customers at scale.",
+      "url": "https://developers.facebook.com/docs/whatsapp/overview/"
+    },
+    {
+      "claim": "Authentication uses a Bearer token obtained through the appropriate OAuth flow.",
+      "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/reference/"
+    },
+    {
+      "claim": "Developers can create a Meta app, generate temporary access tokens, create system users, assign assets and generate permanent tokens via the dashboard.",
+      "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started"
+    },
+    {
+      "claim": "The API is a RESTful Graph API (cURL examples shown).",
+      "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started"
+    },
+    {
+      "claim": "Webhooks deliver JSON payloads for message status updates and incoming messages.",
+      "url": "https://developers.facebook.com/docs/whatsapp/overview/"
+    },
+    {
+      "claim": "An OpenAPI specification can be downloaded from the Business Management API reference page.",
+      "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/reference/"
+    },
+    {
+      "claim": "Meta provides an official Postman collection for the platform.",
+      "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/"
+    },
+    {
+      "claim": "No documentation mentions an MCP (Model Context Protocol) server or support.",
+      "url": "https://developers.facebook.com/docs/whatsapp/overview/"
+    }
+  ]
+}

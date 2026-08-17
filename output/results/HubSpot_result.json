@@ -1,0 +1,56 @@
+{
+  "name": "HubSpot",
+  "category": "CRM and Sales",
+  "description": "HubSpot provides a unified CRM platform with sales, marketing, service, and CMS capabilities, exposing a wide range of APIs for data access and manipulation.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "Service Key (static token)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an app in the HubSpot UI to obtain a client ID and client secret for OAuth, and can also generate Service Keys directly in Settings without contacting HubSpot sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "Bulk"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.hubspot.com/move-data"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "HubSpot offers two Model Context Protocol (MCP) servers – a remote server for AI tools to access CRM data and a developer server for local development – documented on the HubSpot MCP Server pages.",
+    "evidence_url": "https://developers.hubspot.com/ai-tools/mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "OAuth authentication flow is documented and can be set up by developers.",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth"
+    },
+    {
+      "claim": "Service Keys can be created in the HubSpot UI for scoped API access.",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys"
+    },
+    {
+      "claim": "Developers can create apps and obtain client credentials via the HubSpot UI/CLI.",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app"
+    },
+    {
+      "claim": "HubSpot exposes REST, GraphQL, and bulk import/export capabilities.",
+      "url": "https://developers.hubspot.com/move-data"
+    },
+    {
+      "claim": "HubSpot provides an official MCP server (remote and developer) for AI integrations.",
+      "url": "https://developers.hubspot.com/ai-tools/mcp"
+    },
+    {
+      "claim": "Integration with the remote HubSpot MCP server is described, showing how to obtain OAuth credentials and connect.",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/integrate-with-the-remote-hubspot-mcp-server"
+    }
+  ]
+}

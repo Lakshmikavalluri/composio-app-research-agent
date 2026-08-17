@@ -1,0 +1,71 @@
+{
+  "name": "ClickUp",
+  "category": "Productivity and Project Management",
+  "description": "ClickUp offers a public REST API for managing tasks, docs, comments, attachments, chat, and more. Authentication is via personal API tokens or OAuth 2.0. The platform also provides an official Model Context Protocol (MCP) server that AI assistants can use to perform actions in ClickUp.",
+  "auth_methods": [
+    "Personal API Token",
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate a personal API token in the ClickUp UI (Settings → Apps → Generate token) and can create an OAuth app (Workspace owners/admins go to Settings → Apps → Create new app to obtain client_id and client_secret). No sales or partnership contact is required.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "Webhooks"
+    ],
+    "breadth": "Extensive",
+    "evidence_url": "https://clickup.com/blog/clickup-api/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "ClickUp provides an official MCP (Model Context Protocol) server that exposes many of the same capabilities as the REST API as tools for AI assistants. Documentation includes a description of the MCP, a list of supported tools, and step‑by‑step setup instructions for various AI clients.",
+    "evidence_url": "https://help.clickup.com/hc/en-us/articles/33335772678423-What-is-ClickUp-MCP"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "ClickUp API supports authentication via personal token and OAuth 2.0",
+      "url": "https://developer.clickup.com/docs/authentication"
+    },
+    {
+      "claim": "Personal API tokens can be generated in Settings → Apps → Generate token",
+      "url": "https://developer.clickup.com/docs/authentication"
+    },
+    {
+      "claim": "OAuth apps can be created by Workspace owners/admins to obtain client_id and client_secret",
+      "url": "https://developer.clickup.com/docs/authentication"
+    },
+    {
+      "claim": "The public API provides REST endpoints for tasks, docs, comments, attachments, chat, etc.",
+      "url": "https://clickup.com/blog/clickup-api/"
+    },
+    {
+      "claim": "Webhooks are supported for event‑driven integrations",
+      "url": "https://clickup.com/blog/clickup-api/"
+    },
+    {
+      "claim": "OpenAPI specifications for the API are publicly available",
+      "url": "https://developer.clickup.com/docs/open-api-spec"
+    },
+    {
+      "claim": "ClickUp offers an official MCP server for AI assistants",
+      "url": "https://help.clickup.com/hc/en-us/articles/33335772678423-What-is-ClickUp-MCP"
+    },
+    {
+      "claim": "MCP tools list includes search, task management, time tracking, docs, chat, etc.",
+      "url": "https://developer.clickup.com/docs/mcp-tools"
+    },
+    {
+      "claim": "MCP server setup instructions are provided for multiple AI clients",
+      "url": "https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1"
+    },
+    {
+      "claim": "The API is available on all ClickUp plans (some endpoints limited to Enterprise)",
+      "url": "https://developer.clickup.com/docs/apis-available-by-plan"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Threads",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "Threads API enables creating, publishing, retrieving, and managing Threads posts, profiles, replies, insights, and related media.",
+  "auth_methods": [
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a Meta app with the Threads use case in the Meta Developer Dashboard to obtain a Threads App ID and App Secret, then use the Authorization Window to obtain user access tokens.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.facebook.com/docs/threads/overview/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": "https://developers.facebook.com/docs/threads/overview/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Threads API authentication uses OAuth 2.0 user access tokens.",
+      "url": "https://developers.facebook.com/docs/threads/get-started/"
+    },
+    {
+      "claim": "Developers can create a Meta app with the Threads use case to obtain app credentials.",
+      "url": "https://developers.facebook.com/docs/threads/get-started/"
+    },
+    {
+      "claim": "Threads API provides a wide range of REST endpoints for posting, retrieving media, managing replies, insights, and profile discovery.",
+      "url": "https://developers.facebook.com/docs/threads/overview/"
+    },
+    {
+      "claim": "Endpoints include POST /{threads-user-id}/threads, POST /{threads-user-id}/threads_publish, GET /{threads-user-id}/threads, and many others covering posts, profiles, and insights.",
+      "url": "https://developers.facebook.com/docs/threads/posts/"
+    },
+    {
+      "claim": "The API is fully documented and usable without additional gating beyond standard app review for permissions.",
+      "url": "https://developers.facebook.com/docs/threads/get-started/"
+    },
+    {
+      "claim": "No Model Context Protocol (MCP) server or support is mentioned in the official Threads documentation.",
+      "url": "https://developers.facebook.com/docs/threads/overview/"
+    }
+  ]
+}

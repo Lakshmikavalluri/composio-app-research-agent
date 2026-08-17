@@ -1,0 +1,52 @@
+{
+  "name": "Vercel",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Vercel provides a cloud platform for building, deploying, and scaling modern web applications with a focus on developer experience and performance. It offers a comprehensive REST API, SDKs, access tokens, OAuth/OIDC authentication, and an official Model Context Protocol (MCP) server for AI tool integration.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "OpenID Connect (OIDC)",
+    "Bearer access token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Access tokens can be created via the Vercel dashboard or programmatically through the REST API without contacting sales. OAuth flows (Sign in with Vercel) are user‑driven and can be initiated from any application, providing a fully self‑service credential acquisition process.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDK"
+    ],
+    "breadth": "Extensive",
+    "evidence_url": "https://vercel.com/docs/rest-api"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Vercel hosts an official Model Context Protocol (MCP) server at https://mcp.vercel.com that exposes tools for documentation search, project and deployment management, and web analytics, with OAuth‑based authentication.",
+    "evidence_url": "https://vercel.com/docs/agent-resources/vercel-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Vercel provides a comprehensive REST API for programmatic access to projects, deployments, domains, and more.",
+      "url": "https://vercel.com/docs/rest-api"
+    },
+    {
+      "claim": "Access tokens can be created and scoped to accounts, teams, or projects and are used as Bearer tokens to authenticate API requests.",
+      "url": "https://vercel.com/docs/accounts/access-tokens"
+    },
+    {
+      "claim": "Sign in with Vercel uses OAuth 2.0 and OpenID Connect for user authentication and token issuance.",
+      "url": "https://vercel.com/docs/sign-in-with-vercel"
+    },
+    {
+      "claim": "Vercel offers an official MCP server that provides AI‑compatible tools and uses OAuth for secure access.",
+      "url": "https://vercel.com/docs/agent-resources/vercel-mcp"
+    },
+    {
+      "claim": "A typed TypeScript SDK is available for the Vercel REST API, simplifying integration.",
+      "url": "https://vercel.com/docs/rest-api/sdk"
+    }
+  ]
+}

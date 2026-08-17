@@ -1,0 +1,66 @@
+{
+  "name": "Lark",
+  "category": "Communications and Messaging",
+  "description": "Lark provides an open platform with RESTful APIs for messaging, contacts, documents, calendar, and many other enterprise collaboration capabilities. Developers can create custom apps, obtain credentials, and call the APIs to build bots, webapps, and AI‑agent integrations.",
+  "auth_methods": [
+    "OAuth 2.0 Authorization Code flow",
+    "App credentials (client_id / client_secret) for token exchange"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers create a custom app in the Lark Developer Console, obtain the App ID and App Secret, configure redirect URLs, and then use the OAuth 2.0 endpoints (e.g., /oauth/authorize and /oauth/token) to obtain access tokens without contacting sales or support.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://open.larksuite.com/api-explorer"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "The OpenAPI MCP Tool (Model Context Protocol) is an official Lark offering that provides a CLI, automatic credential handling, and integration with AI agents (e.g., Trae, Claude, Cursor). It supports a wide range of Lark OpenAPI endpoints.",
+    "evidence_url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_introduction"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "OAuth 2.0 Authorization Code flow for obtaining access_token",
+      "url": "https://open.larksuite.com/document/common-capabilities/sso/api/get-access_token"
+    },
+    {
+      "claim": "OAuth 2.0 authorization endpoint and parameters (client_id, redirect_uri, scope, etc.)",
+      "url": "https://open.larksuite.com/document/common-capabilities/sso/api/obtain-oauth-code"
+    },
+    {
+      "claim": "App credentials (App ID / App Secret) are obtained from the Developer Console",
+      "url": "https://open.larksuite.com/document/server-docs/getting-started/api-access-token/app-access-token-development-guide"
+    },
+    {
+      "claim": "Developers can create a custom app themselves in the Developer Console",
+      "url": "https://open.larksuite.com/document/home/quickly-develop-three-party-approvals/creating-applications-and-requesting-permissions"
+    },
+    {
+      "claim": "Lark APIs follow RESTful style",
+      "url": "https://open.larksuite.com/document/ukTMukTMukTM/uITNz4iM1MjLyUzM"
+    },
+    {
+      "claim": "API Explorer shows many API categories (messaging, contacts, docs, calendar, etc.) indicating broad coverage",
+      "url": "https://open.larksuite.com/api-explorer"
+    },
+    {
+      "claim": "MCP tool is officially documented and provides CLI, token handling, and AI‑agent integration",
+      "url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_introduction"
+    },
+    {
+      "claim": "MCP tool is an official Lark offering (hosted on open.larksuite.com)",
+      "url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_introduction"
+    },
+    {
+      "claim": "Overall API access is usable for building agents (no major blockers reported)",
+      "url": "https://open.larksuite.com/document/tools-and-resources/api-explorer-guide"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Help Scout",
+  "category": "Support and Helpdesk",
+  "description": "Help Scout provides a suite of developer APIs (Inbox API, Docs API, Chat API) with OAuth 2.0 and API‑key authentication, webhooks, SDKs, and an Apps platform for building sidebar integrations.",
+  "auth_methods": [
+    "OAuth 2.0 (Authorization Code flow)",
+    "OAuth 2.0 (Client Credentials flow)",
+    "API Key via HTTP Basic Auth (Docs API)",
+    "HMAC signature for Apps platform"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an OAuth2 application in the Help Scout UI (Your Profile > My apps) to obtain a client ID and secret, and can generate a Docs API key from their profile settings. No payment or admin approval is required to obtain these credentials.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.helpscout.com/llms.txt"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Help Scout offers a Model Context Protocol (MCP) server that provides read‑only AI access to customer conversations and data. The MCP server is generally available and respects existing user permissions.",
+    "evidence_url": "https://articles.helpscout.com/blog/introducing-help-scout-mcp/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Help Scout API uses OAuth 2.0 (Authorization Code and Client Credentials flows)",
+      "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+    },
+    {
+      "claim": "OAuth2 applications are created via \"Your Profile > My apps\" in the UI",
+      "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/"
+    },
+    {
+      "claim": "Docs API authenticates with API key via HTTP Basic Auth",
+      "url": "https://developer.helpscout.com/docs-api/"
+    },
+    {
+      "claim": "Developers can generate Docs API key from their profile settings",
+      "url": "https://developer.helpscout.com/docs-api/"
+    },
+    {
+      "claim": "Help Scout provides extensive REST endpoints for Inbox, Docs, Chat, Webhooks, and Apps",
+      "url": "https://developer.helpscout.com/llms.txt"
+    },
+    {
+      "claim": "Help Scout's MCP server is generally available and read‑only",
+      "url": "https://articles.helpscout.com/blog/introducing-help-scout-mcp/"
+    }
+  ]
+}

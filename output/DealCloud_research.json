@@ -1,0 +1,459 @@
+{
+  "name": "DealCloud",
+  "category": "CRM and Sales",
+  "website": "https://api.docs.dealcloud.com/",
+  "search_queries": [
+    "DealCloud official developer documentation API authentication OAuth",
+    "DealCloud official API documentation REST GraphQL SOAP",
+    "DealCloud official MCP server Model Context Protocol",
+    "DealCloud official API access developer credentials"
+  ],
+  "sources_found": 18,
+  "official_sources_fetched": 16,
+  "sources": [
+    {
+      "title": "Requesting an OAuth2 Bearer Token - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/token",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "f29305ab9d53c845df677761345410ec",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/docs/token",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Requesting an OAuth2 Bearer Token - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nAuthorization Token\n\n# Requesting an OAuth2 Bearer Token\n\nDealCloud uses the OAuth2 Client Credentials flow to generate a bearer token, which is then used in the HTTP Authentication header for API requests.\n\nHow the OAuth2 Client Credentials Flow Works:\n\n1. The client application sends a POST request to the token endpoint, providing its`client_id`,`apiKey`, and the required`scope(s)`.\n2. The authorization server validates the credentials and scopes.\n3. If valid, the server responds with an`access_token`(bearer token), its type, and expiration time.\n4. The client includes this token in the`Authorization` header for subsequent API requests`Authorization: Bearer {{token}}`.\n5. Tokens expire after 900 seconds (15 minutes) and must be refreshed by repeating the flow.\n\nSecurity Best Practices\n\n- Avoid exposing your`apiKey` in client-side code or public repositories.\n- Only request the scopes necessary for your use case to minimize risk of interruptions.\n\n## Scopes\n\nWhen generating a token, use one or more scopes listed below, separated by a space. It is recommended to include only the scopes needed. If you receive a`403 Forbidden` response, the most likely cause is due to a missing scope or user group permissions.\n\n| Scope | Description |\n| --- | --- |\n| user_management | Required when accessing the User Management API endpoints (api/rest/v1/management) |\n| data | Required when accessing the Data or Schema API endpoints (api/rest/v4/data or api/rest/v4/schema). |\n| publish | Required when accessing the Publications API endpoints (api/rest/v1/publication). |\n| ri_import | Required when accessing the Relationship Intelligence Import API endpoints (api/rest/v1/ri/import). |\n| backup | Required when accessing the Site Backup API endpoints (api/rest/v4/backups). |\n\n- Scopes not included here but listed in swagger: provider_sync, api, data_provider, and exchange are either deprecated or specialized and are not required for any of the APIs documented here.\n\n## Examples\n\n### HTTP\n\nRequestResponse\n\n```\nPOST {baseUrl}/api/rest/v1/oauth/token\nContent-Type: application/x-www-form-urlencoded\n \nscope=data user_management\n&grant_type=client_credentials\n&client_id=106\n&client_secret=1356GYNU\n```",
+            "title": "Requesting an OAuth2 Bearer Token - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/token"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/token",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Making Requests on Behalf of Users - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/guides/making_requests_on_behalf_of_users",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "5f6bbd1c89e5d1bb2fe55ff252a15fe9",
+        "results": [
+          {
+            "author": null,
+            "id": "https://api.docs.dealcloud.com/guides/making_requests_on_behalf_of_users",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Making Requests on Behalf of Users - DealCloud API Docs\n\n# Making Requests on Behalf of Users\n\nThe DealCloud API requires user-specific credentials and authentication tokens for access. In most cases, integrations authenticate using a dedicated API service account, and all subsequent API requests are made using that account’s credentials. However, some workflows need to make API calls on behalf of another “principal” user instead of the API service user. Common reasons include reflecting the principal user's data permissions, preserving correct audit trails, and performing user-scoped updates without the user's API credentials being actively used in the integration. This can be achieved through user proxying.\n\n## Use Cases\n\n- Honoring individual user's capability & data access permissions at the API integration level.\n- Enforce the principal user's permissions for reads and writes\n- Make modifications that must appear under the principal user's identity (audit history).\n- Enable support & service teams performing actions for a user (impersonation) while still applying the user's permission rules.\n- Third-party integrations that must operate within the bounds of a specific user's view.\n\n## User Proxying via the API\n\nSimilar to the web application, you are able to proxy as another user to indicate which (principal) user the action should executed on behalf of.\n\n## How it Works\n\n- User Proxy assignments must be created within the DealCloud application to authorize making proxied API calls. This can be setup in Admin > User Management > under the User Proxy Assignments tab.\n- You may also use the GET Proxy Assignments API and Create Proxy Assignments API endpoints to manage this programmatically.\n- Once completed, proxy requests are serviced as if they were made by the principal user, consequently respecting their capabilities, permissions, data access, and auditability.\n\n## Request\n\nUse the `AS-USER` header parameter to specify the user ID of the principal user you want to act on behalf of (after ensuring a valid proxy assignment exists).\n\n```\nGET {host}/api/rest/v4/data/entrydata/rows/Deals\nAuthorization: Bearer {{token}}\nAS-USER: 6045\n```",
+            "title": "Making Requests on Behalf of Users - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/guides/making_requests_on_behalf_of_users"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/guides/making_requests_on_behalf_of_users",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Data APIs - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/data",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "dfaac115ae2d18fc8dde91f8b7214d29",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/docs/data",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Data APIs - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nData\n\n# Data APIs\n\nThe Data APIs allow you to work with the core data within your DealCloud site, enabling you to create, retrieve, update, and delete records across various objects (or entryLists) such as deals, contacts, companies, etc. These APIs are essential for integrating with external systems, automating workflows, and building applications that interact with your site's structured data.\n\n## Cells\n\nThe Cells APIs provides a columnar view of your data, presenting it as key-value pairs. Each cell represents a single value, making this API highly performant for retrieving or updating specific fields.\n\n## Rows\n\nThe Rows API presents data as complete records, similar to rows in a SQL database. This is useful when you need to work with full objects or retrieve multiple fields at once.\n\n## Additional Features of Cells and Rows API\n\n### Time Zone Handling\n\nTime Zone Support is controlled by an API parameter:`dateTimeBehavior`.\n\n- By default, all date-time values are returned in UTC.\n- To return date-times in the user's local time zone, add the`dateTimeBehavior=1` query parameter to your request. The default value is`0`(UTC).\n- When writing data:\n- - If the date-time string ends with a \"Z\", it is treated as UTC.\n- If there is no \"Z\", the API applies the user's local time zone.\n\n### User Proxying with As-User Header\n\n- Add the`As-User` header with the proxy user's ID to perform requests on behalf of the principal user.\n- Only user IDs are supported as values.\n\nSee more on the guide: making requests on behalf of users\n\nImportant Notes:\n\n1. You can only proxy requests to users for whom you have been granted proxy access.\n2. You must know the unique user ID of the principal user.\n3. When not authorized, a`401 Unauthorized` error will be returned.\n4. Proxying as a principal user will reflect the principal (`As-User`'s) data access permissions.\n\nAS-User Example\n\n```\nGET {baseUrl}/api/rest/v4/data/entrydata/rows/{{entryTypeId}}\nAuthorization: Bearer {{token}}\nAS-USER: 6045\n```",
+            "title": "Data APIs - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/data"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/data",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Obtaining an API Key - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/apikeys",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "4c9962437152ab20d8054fcb4e87f9cf",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/docs/apikeys",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Obtaining an API Key - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nAPI Keys\n\n# Obtaining an API Key\n\n## User Groups and Permissions\n\nTo enable API access, ensure the intended user is assigned to a user group with the appropriate permissions. Navigate to Admin > User Management, select the relevant user group, go to Capabilities > Site Areas, and enable \"API\". If you do not see the Admin section, contact your organization's admin or DealCloud Customer Success Manager (CSM) for assistance.\n\nTip: User group permissions control which endpoints and data the user can access via the API. Review and assign permissions carefully to follow the principle of least privilege.\n\n## Obtaining an API Key\n\nOnce user permissions are set, click the User icon at the top-right of your DealCloud screen and select Profile. Scroll down to the API Key section and click Enable. Then click Copy API Key to Clipboard to copy your API key for use in integrations or API requests.\n\nSecurity Best Practices:\n\n- Treat your API key like a password: do not share it or expose it in public code repositories.\n- Rotate your API key periodically and immediately if you suspect it has been compromised.\n- Disable API access for users who no longer require it.\n\nTroubleshooting:\n\n- If you cannot enable or copy your API key, verify your user group permissions and contact your admin or DealCloud support.\n\nAPI Reference Authorization Token",
+            "title": "Obtaining an API Key - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/apikeys"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/apikeys",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dealcloud Developer Documentation - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "46683faba37e86e8d10e8668ef41613a",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Dealcloud Developer Documentation - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\n# Dealcloud Developer Documentation\n\n## Quick Start\n\n## SDK Documentation",
+            "title": "Dealcloud Developer Documentation - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/sdk/python/authentication",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "ee2ad5e70bb9072fc5b12c40ea6ce048",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/sdk/python/authentication",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Authentication - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nAuthentication\n\n## Creating a client and authenticating\n\n`dealcloud_sdk`'s main entrypoint is the`DealCloud` class. When it is instantiated, the object is scoped to a given DealCloud environment, by passing the site URL and API credentials as arguments:\n\n```\nfrom dealcloud_sdk import DealCloud\n \ndc = DealCloud(\n    site_url=\"client.dealcloud.com\",\n    client_id=\"12345\",\n    client_secret=\"your_client_secret\",\n)\n```\n\n⚠️\n\nWhilst suitable for local development, the above implementation is insecure if you keep code in online repositories such as GitHub. Please see the below examples for more secure implementations.\n\n## Securely loading credentials\n\n### Using Environment Variables\n\nWhere the environment variables contain the relevant values. These can be loaded from a .env file using the`python-dotenv` PyPi package (opens in a new tab).\n\nThe default environment variable names are, these can be overridden if desired:\n\n```\nDC_SDK_SITE_URL\nDC_SDK_CLIENT_ID\nDC_SDK_CLIENT_SECRET\n```\n\n```\nfrom dealcloud_sdk import DealCloud\n \ndc = DealCloud().from_env()\n```\n\nTo override the default environment variable names:\n\n```\nfrom dealcloud_sdk import DealCloud\n \ndc = DealCloud().from_env(\n  site_url_env_name=\"OVERRIDDEN_SITE_KEY\",\n  client_id_env_name=\"OVERRIDDEN_CLIENT_ID_KEY\",\n  client_secret_env_name=\"OVERRIDDEN_CLIENT_SECRET_KEY\",\n)\n```\n\n### Using JSON Config File\n\nGiven a JSON file in the below format:\n\n```\n{\n  \"site_url\": \"client.dealcloud.com\",\n  \"client_id\": 12345,\n  \"client_secret\": \"your_client_secret\"\n}\n```\n\nThe DealCloud object can be created as below:\n\n```\nfrom dealcloud_sdk import DealCloud\n \ndc = DealCloud.from_json(\"path/to/json_config_file.json\")\n```\n\nSimilarly, if the credentials are stored as part of a larger JSON config file, a key path can be passed as the second argument, directing`DealCloud` to the path of the credentials in the wider JSON. For example:\n\n```\n{\n  \"other\": [1, 2, 3],\n  \"creds\": {\n    \"dc\": {\n      \"site_url\": \"client.dealcloud.com\",\n      \"client_id\": 12345,\n      \"client_secret\": \"your_client_secret\"\n    }\n  }\n}\n```\n\n```\nfrom dealcloud_sdk import DealCloud\n \ndc = DealCloud.from_json(\"path/to/json_config_file.json\", \"creds.dc\")\n```\n\n### Using YAML Config File\n\nGiven a YAML file in the below format:\n\n```\nsite_url: \"client.dealcloud.com\"\nclient_id: 12345\nclient_secret: \"your_client_secret\"\n```\n\nThe DealCloud object can be created as below:\n\n```\nfrom dealcloud_sdk import DealCloud\n \ndc = DealCloud.from_yaml(\"path/to/yaml_config_file.json\")\n```\n\nSimilarly, if the credentials are stored as part of a larger YAML config file, a key path can be passed as the second argument, directing`DealCloud` to the path of the credentials in the wider YAML. For example:\n\n```\nother:\n  - 1\n  - 2\n  - 3\ncreds:\n  dc:\n    site_url: \"client.dealcloud.com\"\n    client_id: 12345\n    client_secret: \"your_client_secret\"\n```\n\n```\nfrom dealcloud_sdk import DealCloud\n \ndc = DealCloud.from_yaml(\"path/to/yaml_config_file.json\", \"creds.dc\")\n```",
+            "title": "Authentication - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/sdk/python/authentication"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/sdk/python/authentication",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Getting Started - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/publications/getting_started",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "8a3a677cacf7d92790c0eb6cc4da21f1",
+        "results": [
+          {
+            "author": null,
+            "id": "https://api.docs.dealcloud.com/docs/publications/getting_started",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Getting Started - DealCloud API Docs\n\n# Getting Started\n\n## Enabling Publications\n\nGet in touch with your account manager to have Publications enabled on your site.\n\nOnced enabled, you will have a new capability under User Management > Capabilities. Users accessing Publications will need to belong to a user group where the Publications and API capabilities are enabled.\n\n## Configuring Publications\n\nOnce the above steps are completed, navigate to Tools > Publications from the menu bar. From here, you can configure, view, and modify your Publication topics. You can also access your Publications Swagger by clicking the Open Swagger link.\n\n### Default Publication Topics\n\nYou will see 3 default topics automatically available to you. These are available out of the box.\n\n- default-data - all data updates from the system (i.e. creating records, modifying records, deleting records)\n- default-schema - all system/schema updates made to Object Management of the site\n- default-users - all user/user-group updates made to User Management of the site\n\nDefault topics cannot be modified or deleted. You can consume from these topics if you're interested in consuming all data from DealCloud relevant to that event type. See more about event types here.\n\n### Custom Publication Topics\n\nYou also have the ability to create custom Publication topics. Custom topics allow you to select which objects and field updates you care about versus consuming all updates from the `default-data` topic. Only messages relevant to the selected objects & fields will get sent to your custom topic.\n\nClick \"Create Publication\" and start choosing the objects. By default, all fields will be selected once you enable an object. Optionally, you can filter by fields and only include the fields you care about to recieve updates from.\n\n## Making Publication API Requests\n\nHere's a sample workflow of calling the Publication APIs.\n\nReminder: All Publication API calls happen based on the Publications URLs and not site-specific endpoints like the standard REST APIs.\n\n### Retrieve Token\n\nFirst, call the token endpoint to retrieve an OAuth token. Note, the Publication APIs uses the same token as all other APIs. You must provide the scope `publish` when calling the token endpoint to generate a token that is authorized to call the Publication APIs.\n\nRequest Sample\n\n```\nPOST {baseUrl}/api/rest/v1/oauth/token\nContent-Type: application/x-www-form-urlencoded\n \nscope=publish\n&grant_type=client_credentials\n&client_id=106\n&client_secret=1356GYNU\n```\n\n### Call GET /topics\n\nCall the Topics endpoint to see a list of available topics. Replae `{pubUrl}` with your Publications URLs\n\n```\nGET {pubUrl}/api/rest/v1/publication/topics\nAuthorization: Bearer {{token}}\n```\n\n### Poll a Topic\n\nStart a connection with a topic to begin receiving the events. Continue to poll this endpoint at the frequency and volume you may need.\n\n```\nPOST {pubUrl}/api/rest/v1/publication/topics\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n \n{\n  \"Topics\": [\n  \"my-topic\"\n],\n  \"TimeOut\": 30000,\n  \"Count\": 1\n}\n```\n\n### Acknowledge Messages (Optional)\n\nYou may acknowledge messages once you've processed them. At the start of a new session, the messages will start from the last acknowledged message.\n\n```\nPOST {pubUrl}/api/rest/v1/publication/acknowledge\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n \n[\n  {\n    \"Name\": \"data\",\n    \"Offset\": 3\n  }\n]\n```",
+            "title": "Getting Started - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/publications/getting_started"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/publications/getting_started",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/sdk/csharp/authentication",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "e179079a93072f9a43fc6e63f9ed7452",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/sdk/csharp/authentication",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Authentication - DealCloud API Docs\n\n📊 Feb 2026 Release: Template Report APIs & Publication API Endpoint Updates\n\nAuthentication\n\n### Authentication\n\n`DealCloudSDK`'s main entrypoint is the`Client` class. When it is instantiated, the object is scoped to a given DealCloud environment, by passing the site URL and API credentials as arguments:\n\n```\nusing DealCloudSDK;\n \nvar dc = new Client(\n    \"client.dealcloud.com\",\n    12345,\n    \"secret\"\n);\n```\n\n⚠️\n\nWhilst suitable for local development, the above implementation is insecure if you keep code in online repositories such as GitHub. Please see the below examples for more secure implementations.\n\n### Securely loading credentials using the IConfiguration interface\n\nThe`IConfiguration` interface can be used to load configuration values for the DealCloudSDK, where the following parameters are available:\n\n```\nsiteUrl\nclientId\nclientSecret\n```\n\nFor example, using a JSON configuration file.\n\n```\nusing DealCloudSDK;\nusing Microsoft.Extensions.Configuration;\n \n// initialise Ivar configuration object\nconfig = new ConfigurationBuilder()\n    .AddJsonFile(\"environment_config.json\")\n    .Build();\n    \n// initialise Client, using the IConfiguration object as an argument.\nvar dc = new Client(config);\n```",
+            "title": "Authentication - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/sdk/csharp/authentication"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/sdk/csharp/authentication",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rows API - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/data/rows",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "67b95a241e614358901ff3d376cbc5f1",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/docs/data/rows",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Rows API - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nRows\n\n# Rows API\n\nThe Rows APIs allow you to create, retrieve, update, and delete records. Data is represented as rows, similar to records in a SQL database.\n\n## Endpoints\n\nQuery- Get data using a POST method\n\nGet- Get data using GET method\n\nCreate- Create data as an entire row\n\nUpdate- Update data using both PUT and PATCH methods\n\nViews- List views\n\nGet Data from View- Get Data from a view\n\nCreate, Update or Upsert Query",
+            "title": "Rows API - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/data/rows"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/data/rows",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MCP Tools - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/mcp/tools",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "4f5468b8fab362aebe50f417d3cbdd2e",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/mcp/tools",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "MCP Tools - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nAvailable Tools\n\n# MCP Tools\n\nThe DealCloud MCP Server exposes the following set of tools, allowing an AI assistant to explore and retrieve data from your site. These tools allow AI assistants to do things like identify the DealCloud schema, lookup or search for records, compose queries to grab relevant data, and more.\n\nAll DealCloud MCP tools are currently read-only and do not create, update, or delete data.\n\n## Tools List\n\n| Tool Name | Description |\n| --- | --- |\n| `name_lookup` | Look up a DealCloud record by name |\n| `search` | Search DealCloud records |\n| `entry_details` | Get DealCloud entry details |\n| `get_current_user` | Current user and tenant profile |\n| `search_schema` | Search the DealCloud GraphQL schema |\n| `introspect` | Inspect a DealCloud GraphQL type |\n| `execute_query` | Run a GraphQL query |\n| `get_query_instructions` | GraphQL query-composition rules |",
+            "title": "MCP Tools - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/mcp/tools"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/mcp/tools",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Schema APIs - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/schema",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "d8f54e154afbcc3061095be605be3c5c",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/docs/schema",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Schema APIs - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nAPI Reference\n\nSchema\n\n# Schema APIs\n\nDealCloud is a flexible system of record used by many industries. Because each industry may use different object models and terminology, DealCloud does not use a fixed schema. Instead, every DealCloud site can have its own unique schema, with custom objects, fields, names, and relationships.\n\n## Overview\n\nThe Schema APIs allow you to retrieve detailed information about the structure of a DealCloud site and the relationship between different entities. Each site is made up of EntryTypes (also called Objects), which are like tables in a database or spreadsheet. Each EntryType contains one or more fields, which are like columns in a table.\n\nAdditionally, the APIs provide endpoints for other site-level metadata, such as timezones, currencies, units, system fields, filter operations — helpful for building robust API integrations.\n\nThese APIs do not modify the schema of the site itself — structural changes to the site's schema must be made through Object Management on the DealCloud app.\n\n## EntryTypes\n\nhttps://api.docs.dealcloud.com/docs/schema/entrytypes\n\nRepresent objects such as`Company` or`Contact` or`Deal`. Objects or EntryTypes are composed of one or more fields. Note, the following phrases may be used interchangably for entryType throughout the docs or API:\n\n- EntryType\n- Object\n- EntryList\n- List\n\n## Fields\n\nhttps://api.docs.dealcloud.com/docs/schema/fields\n\nFields represent the individual data points within an object or EntryType, such as`Name`,`URL`, or`Revenue`. Each object can have multiple fields of various Field Types, allowing you to customize the schema as needed. When using the API, it’s important to handle data serialization and deserialization according to each field’s type.\n\n## Limits\n\nRequests to the Schema APIs are limited to 5 calls per second.\n\nStatus Codes and Handling EntryTypes",
+            "title": "Schema APIs - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/schema"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/schema",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "DealCloud MCP Server - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/mcp",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "cd5bb8156096292e8b8d944c71dae735",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/mcp",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "DealCloud MCP Server - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nMCP\n\n# DealCloud MCP Server\n\nThe DealCloud MCP Server helps teams turn their DealCloud data into faster, higher-quality outcomes, from sharper relationship and pipeline insights to stronger diligence and meeting preparation. It gives AI assistants a secure, consistent surface to retrieve context from DealCloud and answer questions across workflows.\n\n## How It Works\n\n1. A compatible AI assistant connects to the DealCloud MCP Server.\n2. The AI assistant discovers available tools and capabilities.\n3. The AI assistant calls DealCloud MCP tools to retrieve context and surface relevant data.\n4. Responses are returned in a predictable format, scoped to the requesting user's permission context.\n5. Teams accelerate research and decision-making, reducing manual work and improving business outcomes.\n\n## Jump In\n\nSchema Contracts Getting Started",
+            "title": "DealCloud MCP Server - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/mcp"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/mcp",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Query Data - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/data/rows/query",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "fc15b18fec4cd96155cab68be8ca28a2",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/docs/data/rows/query",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Query Data - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nQuery\n\n# Query Data\n\n```\nPOST {{host}}/api/rest/v4/data/entrydata/rows/query/{{entryTypeId}}\nAuthorization: Bearer {{token}}\nContent-Type: application/json\n```\n\nThe key differences between this endpoint and the GET endpoint are:\n\n- With this POST endpoint, parameters are sent in the request body.\n- With the GET endpoint, parameters are included in the URL path and sent using the GET method.\n\nTip: The endpoint uses the HTTP POST method.\n\n## Params\n\n| Name | Parameter Type | Data Type | Values | Description |\n| --- | --- | --- | --- | --- |\n| entryTypeId | Path | string/int | `company` or`2011` | Unique identifier of the object or its name |\n| query | Body | string | FilterOperations | Filter query syntax |\n| fields | Body | array | `[\"firstName\", \"lastName\"]` | Specify a subset of fields to return |\n| limit | Body | int | `1000` | See Pagination for details |\n| skip | Body | int | `0` | See Pagination for details |\n| resolveReferenceUrls | Body | boolean | `false` | If true, returns URL of entry for reference fields |\n| wrapIntoArrays | Body | boolean | `true` | Improves consistency for multi-value fields |\n| dateTimeBehavior | Body | int | `0` or`1` | Default setting of 0 returns date-time in UTC. 1 returns date-time values localized to user/client's time-zone settings |\n\nNote: When skip and limit are not included as parameters, default values of 0 and 1000 are applied respectively.\n\n## Samples\n\n### Sample Requests\n\nBasicMultiple FieldsPagination\n\nUsing proper pagination, returns all fields for a given entry type.\n\nBody\n\n```\n{\n  \"limit\": 1000,\n  \"skip\": 0,\n  \"wrapIntoArrays\": true\n}\n```\n\nResponse\n\n```\n{\n  \"totalRecords\": 1,\n  \"rows\": [\n    {\n      \"EntryId\": 2772624,\n      \"Subject\": {\n        \"type\": 0,\n        \"id\": 2772624,\n        \"name\": \"Test Interactions\",\n        \"entryListId\": 2013\n      },\n      \"Attachments\": {\n        \"type\": 0,\n        \"id\": 3043023,\n        \"name\": \"REST API Guide_20201009.docx\",\n        \"entryListId\": 2010\n      },\n      \"Date\": \"2020-12-30T05:00:00Z\",\n      \"EnteredBy\": {\n        \"url\": \"mailto:noreply@dealcloud.com\",\n        \"type\": 0,\n        \"id\": 8278,\n        \"name\": \"FirstName LastName\",\n        \"entryListId\": -1\n      },\n      \"NotesAdded\": {\n        \"seqNumber\": 2,\n        \"isAutoPdf\": false,\n        \"id\": 1186,\n        \"name\": \"Missing Notes\",\n        \"entryListId\": -6\n      },\n      \"CreatedBy\": {\n        \"url\": \"mailto:noreply@dealcloud.com\",\n        \"type\": 0,\n        \"id\": 8278,\n        \"name\": \"FirstName LastName\",\n        \"entryListId\": -1\n      },\n      \"ModifiedBy\": {\n        \"url\": \"mailto:noreply@dealcloud.com\",\n        \"type\": 0,\n        \"id\": 8278,\n        \"name\": \"FirstName LastName\",\n        \"entryListId\": -1\n      },\n      \"CreatedDate\": \"2020-12-31T01:18:13.517Z\",\n      \"ModifiedDate\": \"2021-04-26T13:27:34.263Z\"\n    }\n  ]\n}\n```\n\n### Sample Filtering\n\nFor a full guide on filtering, see Filter Operations.\n\nBasic FilterReference value FilterOr FilterDateTime Filter\n\nFilter on EntryId\n\n```\n{\n  \"query\": \"{entryid: 2553146}\",\n  \"limit\": 1,\n  \"skip\": 0,\n  \"wrapIntoArrays\": true\n}\n```",
+            "title": "Query Data - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/data/rows/query"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/data/rows/query",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Getting Started - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/mcp/getting-started",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "1f5c632a5935404e84cfd98579b16b48",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://api.docs.dealcloud.com/favicon.ico",
+            "id": "https://api.docs.dealcloud.com/mcp/getting-started",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Getting Started - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nGetting Started\n\n# Getting Started\n\n## Prerequisites\n\n| Requirement | Details |\n| --- | --- |\n| Licensing | DealCloud with Celeste license. |\n| User Permissions | `Manage MCP Servers` for admins to configure.`MCP Access` for end users to connect. |\n\n### Default MCP Server\n\nA default DealCloud MCP Server is available out-of-the-box, tied to the site's default schema (all objects and fields). It's the fastest way to get started (no schema scoping or server config required).\n\n### Custom MCP Servers\n\nAdmins can create custom MCP servers to separate access and control data exposure by team, workflow, or client application. Each server pairs with a Schema Contract, exposing only the objects and fields available in the contract. This lets you scope data exposure, isolate teams, experiment, and give each client a defined server/contract pairing.\n\n## Configuring Custom MCP Servers\n\n### Create a Schema Contract\n\nCreate and publish a contract under Tools > Schema Contracts. See Schema Contracts for details.\n\n### Create MCP Server\n\nFrom Tools > MCP Servers, click New MCP Server. Give it a name and description, select a Schema Contract, and enable the Status toggle.\n\n### Publish Server\n\nClick Save and Publish to deploy the server, scoped to your selected Schema Contract. Once it's running, connect it to your AI assistant.\n\n## Setup & Connection\n\n1. Copy the MCP endpoint URL from your DealCloud MCP server.\n2. In your AI assistant, add a new MCP connection and paste the relevant MCP endpoint. No Client ID or Client Secret required.\n3. On first connect, sign in to DealCloud and authorize access. Authentication uses an OAuth sign-in flow to establish a per-user connection.\n\nThe assistant then operates within your DealCloud permissions and can start using the available tools. For details, see Authentication.",
+            "title": "Getting Started - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/mcp/getting-started"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/mcp/getting-started",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/mcp/authentication",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "f5e1e883a7a437b3e5ecc56fd600c528",
+        "results": [
+          {
+            "author": null,
+            "id": "https://api.docs.dealcloud.com/mcp/authentication",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Authentication - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nAuthentication\n\n# Authentication\n\n## OAuth\n\nDealCloud MCP uses OAuth to authenticate, letting AI assistants connect on behalf of an individual user. The user signs in through DealCloud to authorize the assistant, and the MCP server then responds in the context of that signed-in user. This keeps access scoped to each user's permissions and attributable for auditing.\n\n## User Data Access Permissions\n\nThe MCP layer applies the DealCloud user permission model. A user can access only the data they are permissioned for, the same as through the web portal or the API. If a user lacks access to specific objects, fields, or records, those restrictions apply to their MCP connection as well.\n\nGetting Started Available Tools",
+            "title": "Authentication - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/mcp/authentication"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/mcp/authentication",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Schema Contracts - DealCloud API Docs",
+      "url": "https://api.docs.dealcloud.com/docs/schema_contracts",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "50a2cf7fce8986cf39850d4f5e676f52",
+        "results": [
+          {
+            "author": null,
+            "id": "https://api.docs.dealcloud.com/docs/schema_contracts",
+            "image": "https://api.docs.dealcloud.com/_next/static/media/Intapp%20DealCloud-Full%20Color.23d084fd.svg",
+            "text": "Schema Contracts - DealCloud API Docs\n\n🚀 New: DealCloud MCP Server — client preview starting July 2026\n\nSchema Contracts\n\n# Schema Contracts\n\n## Overview\n\nSchema Contracts let you define and publish a curated subset of your DealCloud data model: a named, scoped selection of objects and fields that both internal and external systems can reliably reference. This paradigm allows for controlled data exposure, thoughtful data mapping, and seamless interoperability of a site's data. Once published, a schema contract can be used by apps/systems (AI agents, API integrations, industry blueprints, 3rd party integrations, etc.) to speak a common language.\n\nThis matters because DealCloud's data model is fully customizable: every site defines its own objects and fields, meaning different sites may have different naming, structure, APINames, etc. That flexibility is a core strength of the platform, but it means external systems can't assume a common schema. A Schema Contract is the handshake that closes that gap, enabling a common language & awareness of the objects/data on a DealCloud site against what is necessary in its application.\n\n## Use Cases\n\n- AI Agents & MCP Servers — Give AI Agents and MCP Servers a scoped, reliable selection of your DealCloud schema so it can reason over your data accurately with contextually relevant objects/fields.\n- API Integrations — Provide third-party systems with a stable, mapped schema reference for reading from or writing to DealCloud.\n- Schema Mapping — Map your site's objects and fields to a pre-defined contract, such as a partner-provided or industry-standard blueprint.\n\n---\n\n## Setting Up a Schema Contract\n\nSchema Contracts are found in the left navigation under Tools > Schema Contracts.\n\n### Create a New Contract\n\nClick New Contract, give it a name and an optional description, then click Continue. Use a name that reflects the integration or application it's intended for.\n\n### Set Up the Contract\n\nYou'll see a list of all objects in your DealCloud instance. Check the object and fields you want to include. Clicking on an Object or Field will allow you to edit the Name and APIName. This is the magic of Schema Contracts, allowing you to thoughtfully expose, rename, and translate aspects of your site schema for a given application without needing to change the actual underlying site structure. You can also choose to add additional metadata using the Description and Internal Note fields.\n\nWhen you're done selecting, click Save and Continue.\n\n### Review and Publish.\n\nA review screen shows each selected object alongside all of its fields, with metadata like APINames, field types, and whether fields are required or read-only. This is what an external consumer will see.\n\nWhen satisfied, click Save and Publish. The contract's status will update to Published and it's immediately available for use.",
+            "title": "Schema Contracts - DealCloud API Docs",
+            "url": "https://api.docs.dealcloud.com/docs/schema_contracts"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://api.docs.dealcloud.com/docs/schema_contracts",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

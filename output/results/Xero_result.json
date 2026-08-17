@@ -1,0 +1,68 @@
+{
+  "name": "Xero",
+  "category": "Finance and Fintech",
+  "description": "Xero provides a suite of accounting‑related REST APIs (Accounting, Payroll, Fixed Assets, Projects, Files, Bank Feeds, WorkflowMax) and an Agentic Toolkit that includes an MCP (Model Context Protocol) server for connecting LLMs to Xero data. It supports OAuth 2.0 (with PKCE), OAuth 1.0a (deprecated), and client‑credentials grant types via Custom Connections.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "OAuth 1.0a",
+    "Client Credentials",
+    "PKCE"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can sign up on developer.xero.com, create an app to obtain a client ID and client secret, use the demo company for free testing, and configure Custom Connections without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad (multiple domain‑specific APIs covering Accounting, Payroll, Fixed Assets, Projects, Files, Bank Feeds, and WorkflowMax)",
+    "evidence_url": "https://developer.xero.com/faq/permissions"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Xero offers an MCP (Model Context Protocol) server that works with any MCP client, enabling AI agents to access Xero data.",
+    "evidence_url": "https://developer.xero.com/faq/AI-Toolkit"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Xero is a finance and fintech platform with developer documentation.",
+      "url": "https://developer.xero.com/faq"
+    },
+    {
+      "claim": "Xero supports OAuth 2.0 and OAuth 1.0a (deprecated).",
+      "url": "https://developer.xero.com/faq/getting-started"
+    },
+    {
+      "claim": "OAuth 2.0 supports PKCE for native apps.",
+      "url": "https://developer.xero.com/faq/oauth2"
+    },
+    {
+      "claim": "Client Credentials grant type is available via Custom Connections.",
+      "url": "https://developer.xero.com/faq/custom-integration"
+    },
+    {
+      "claim": "Developers can register an app to obtain client ID and secret (self‑serve).",
+      "url": "https://developer.xero.com/faq/getting-started"
+    },
+    {
+      "claim": "Demo company can be used for free testing of APIs.",
+      "url": "https://developer.xero.com/faq/getting-started"
+    },
+    {
+      "claim": "Custom Connections can be created and tested without charge using the demo company.",
+      "url": "https://developer.xero.com/custom-development"
+    },
+    {
+      "claim": "Xero provides multiple REST APIs (Accounting, Payroll, Fixed Assets, Projects, Files, Bank Feeds, WorkflowMax).",
+      "url": "https://developer.xero.com/faq/permissions"
+    },
+    {
+      "claim": "Xero offers an MCP server for AI agents.",
+      "url": "https://developer.xero.com/faq/AI-Toolkit"
+    }
+  ]
+}

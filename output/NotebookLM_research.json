@@ -1,0 +1,14 @@
+{
+  "name": "NotebookLM",
+  "category": "AI, Research and Media-native",
+  "website": "https://cloud.google.com/gemini",
+  "search_queries": [
+    "NotebookLM official developer documentation API authentication OAuth",
+    "NotebookLM official API documentation REST GraphQL SOAP",
+    "NotebookLM official MCP server Model Context Protocol",
+    "NotebookLM official API access developer credentials"
+  ],
+  "sources_found": 26,
+  "official_sources_fetched": 0,
+  "sources": []
+}

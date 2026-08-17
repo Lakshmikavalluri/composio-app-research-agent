@@ -1,0 +1,58 @@
+{
+  "name": "Gladly",
+  "category": "Support and Helpdesk",
+  "description": "Gladly API provides REST endpoints for managing customer profiles, conversations, agents, answers, and many other support‑related resources, enabling integration with external systems.",
+  "auth_methods": [
+    "BasicAuth",
+    "OAuth"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Users with the API User permission can create API tokens themselves via Settings → Users → enable \"API User\" permission, then generate a token on the API Tokens page. No admin approval or payment is required.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.gladly.com/rest/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No documentation or reference to a Model Context Protocol (MCP) server was found in the provided sources.",
+    "evidence_url": "https://developer.gladly.com/rest/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Gladly API provides REST endpoints for managing support resources",
+      "url": "https://developer.gladly.com/rest/"
+    },
+    {
+      "claim": "Authentication uses token‑based Basic Authentication",
+      "url": "https://developer.gladly.com/rest/"
+    },
+    {
+      "claim": "OAuth flows (authorization_code, client_credentials, password) are supported for authentication",
+      "url": "https://help.gladly.com/developer-tutorials/docs/app-platform-apps-developement"
+    },
+    {
+      "claim": "Developers can create API tokens themselves via the UI",
+      "url": "https://help.gladly.com/developer-tutorials/docs/setup-and-testing"
+    },
+    {
+      "claim": "API surface includes a large set of resources (agents, answers, customers, conversations, etc.) indicating broad coverage",
+      "url": "https://developer.gladly.com/rest/"
+    },
+    {
+      "claim": "No MCP (Model Context Protocol) documentation found",
+      "url": "https://developer.gladly.com/rest/"
+    },
+    {
+      "claim": "API is usable for building agent toolkits without major blockers",
+      "url": "https://developer.gladly.com/rest/"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "BigCommerce",
+  "category": "Ecommerce",
+  "website": "https://developer.bigcommerce.com/",
+  "search_queries": [
+    "BigCommerce official developer documentation API authentication OAuth",
+    "BigCommerce official API documentation REST GraphQL SOAP",
+    "BigCommerce official MCP server Model Context Protocol",
+    "BigCommerce official API access developer credentials"
+  ],
+  "sources_found": 25,
+  "official_sources_fetched": 0,
+  "sources": []
+}

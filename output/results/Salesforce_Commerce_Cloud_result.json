@@ -1,0 +1,72 @@
+{
+  "name": "Salesforce Commerce Cloud",
+  "category": "Ecommerce",
+  "description": "Salesforce Commerce Cloud offers distinct solutions for B2B/D2C (business‑to‑business and direct‑to‑consumer) and B2C (business‑to‑consumer) commerce. B2B and D2C focus on complex order and account management, advanced personalization, and enterprise integration, while B2C emphasizes high‑volume transactions, seamless mobile checkout, and real‑time inventory management.",
+  "auth_methods": [
+    "OAuth 2.1 (Shopper Login and API Access Service – SLAS) for Shopper APIs",
+    "OAuth 2.0 (Account Manager) for SCAPI Admin APIs"
+  ],
+  "self_serve": "Self‑serve",
+  "self_serve_details": "Developers can create API clients themselves via the Account Manager UI or the SLAS Admin UI, or automate client creation with the B2C CLI. Tokens are obtained through standard OAuth token endpoints (client_credentials grant) without needing Salesforce sales or support contact.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "SOAP"
+    ],
+    "breadth": "Broad – dozens of API families covering shopper, catalog, order, inventory, promotions, custom objects, SEO, payments, etc.",
+    "evidence_url": "https://developer.salesforce.com/docs/apis"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "The B2C DX Model Context Protocol (MCP) server provides AI‑assisted tooling (e.g., schema discovery, custom API status, cartridge deployment, Storefront Next and PWA Kit assistance). It is documented and shipped by Salesforce as part of the B2C Developer Toolkit.",
+    "evidence_url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/mcp-dx-intro.html"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Product name and category",
+      "url": "https://developer.salesforce.com/developer-centers/commerce-cloud"
+    },
+    {
+      "claim": "Description of Commerce Cloud offerings",
+      "url": "https://developer.salesforce.com/developer-centers/commerce-cloud"
+    },
+    {
+      "claim": "Shopper APIs use OAuth 2.1 (SLAS) for authentication",
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization.html"
+    },
+    {
+      "claim": "SCAPI Admin APIs use OAuth 2.0 (Account Manager) for authentication",
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-admin-apis.html"
+    },
+    {
+      "claim": "Developers can create API clients via Account Manager UI or SLAS Admin UI (self‑service)",
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-admin-apis.html"
+    },
+    {
+      "claim": "CLI commands exist to create SLAS clients and obtain tokens, enabling self‑service provisioning",
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/authorization-for-shopper-apis.html"
+    },
+    {
+      "claim": "API surface includes REST, GraphQL, and SOAP endpoints",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "Broad set of API families (Assignments, Catalogs, Orders, Products, Promotions, etc.)",
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/references"
+    },
+    {
+      "claim": "MCP server documentation showing official support and features",
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/mcp-dx-intro.html"
+    },
+    {
+      "claim": "Quick Start and SDK examples demonstrate end‑to‑end development without external blockers",
+      "url": "https://developer.salesforce.com/docs/commerce/commerce-api/guide/api-and-sdk-demo.html"
+    }
+  ]
+}

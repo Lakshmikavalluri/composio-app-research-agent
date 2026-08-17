@@ -1,0 +1,58 @@
+{
+  "name": "Waterfall.io",
+  "category": "Data, SEO and Scraping",
+  "description": "Waterfall.io offers a REST API for B2B data operations including prospecting contacts, contact and company enrichment, phone enrichment, email verification, job change detection, and account usage reporting. The API is accessed via https://api.waterfall.io/v1/ and supports webhooks for asynchronous results.",
+  "auth_methods": [
+    "API Key (x-api-key header)"
+  ],
+  "self_serve": "Gated",
+  "self_serve_details": "API key management is an enterprise feature. Developers must contact their account manager to obtain a master API key and enable sub‑key creation. The create‑key endpoint returns 404 with a message to contact the account manager if no master key exists.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "Webhook"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.waterfall.io/v1/introduction"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No evidence of a Model Context Protocol (MCP) server or support in the supplied documentation.",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "All requests are authenticated using `x-api-key` header.",
+      "url": "https://docs.waterfall.io/v1/authentication"
+    },
+    {
+      "claim": "API provides endpoints for Prospector, Search Contact, Search Company, Contact Enrichment, Phone Enrichment, Company Enrichment, Job Change, Email Verification, Account Reporter, and API Keys Management.",
+      "url": "https://docs.waterfall.io/v1/introduction"
+    },
+    {
+      "claim": "API key management is an enterprise feature; contact account manager to get access.",
+      "url": "https://docs.waterfall.io/v1/api-keys-overview"
+    },
+    {
+      "claim": "Creating a sub‑key requires a master API key; if none exists the endpoint returns 404 with instruction to contact account manager.",
+      "url": "https://docs.waterfall.io/v1/api-keys-create"
+    },
+    {
+      "claim": "Rate limit of 50 requests per minute; higher limits require contacting account manager.",
+      "url": "https://docs.waterfall.io/v1/introduction"
+    },
+    {
+      "claim": "Webhook support with signed deliveries and JWKS endpoint.",
+      "url": "https://docs.waterfall.io/v1/prospector-finder"
+    },
+    {
+      "claim": "OpenAPI 3.1 specification is downloadable for client generation.",
+      "url": "https://docs.waterfall.io/v1/openapi-spec"
+    }
+  ]
+}

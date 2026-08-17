@@ -1,0 +1,70 @@
+{
+  "name": "Sentry",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Sentry provides a web API for programmatic access to its error monitoring platform, supporting authentication via tokens, OAuth2, DSN and API keys, and offers an official MCP server for Model Context Protocol integrations.",
+  "auth_methods": [
+    "Bearer Auth Token (internal integration)",
+    "User Personal Token (Bearer)",
+    "OAuth2 Authorization Code Grant",
+    "OAuth2 Device Authorization Flow",
+    "DSN Bearer Token",
+    "Legacy API Key (Basic Auth)"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can create authentication tokens via the Sentry UI (internal integration tokens and personal tokens) without contacting Sentry. However, OAuth integration for third‑party applications requires partner registration with Sentry’s partnership team.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.sentry.io/api/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Sentry provides an official MCP server (https://mcp.sentry.dev) that implements the Model Context Protocol for agentic workflows and snapshot inspection.",
+    "evidence_url": "https://docs.sentry.io/product/snapshots/agentic-workflow.md"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Authentication tokens can be created via internal integration and user settings",
+      "url": "https://docs.sentry.io/api/auth/"
+    },
+    {
+      "claim": "OAuth2 authorization code grant flow is supported",
+      "url": "https://docs.sentry.io/api/auth/"
+    },
+    {
+      "claim": "Device authorization flow (RFC 8628) is supported for headless environments",
+      "url": "https://docs.sentry.io/api/auth/"
+    },
+    {
+      "claim": "DSN based authentication is available for limited endpoints",
+      "url": "https://docs.sentry.io/api/auth/"
+    },
+    {
+      "claim": "Legacy API keys are supported via HTTP Basic auth",
+      "url": "https://docs.sentry.io/api/auth/"
+    },
+    {
+      "claim": "OAuth integration for third‑party platforms requires partner registration",
+      "url": "https://docs.sentry.io/product/partnership-platform/oauth-integration/"
+    },
+    {
+      "claim": "Sentry web API is a REST API with many resource endpoints (organizations, projects, events, releases, etc.)",
+      "url": "https://docs.sentry.io/api/"
+    },
+    {
+      "claim": "API reference lists numerous endpoints covering a wide range of functionality",
+      "url": "https://docs.sentry.io/api.md"
+    },
+    {
+      "claim": "Sentry MCP server exists at https://mcp.sentry.dev and is used for agentic workflows",
+      "url": "https://docs.sentry.io/product/snapshots/agentic-workflow.md"
+    }
+  ]
+}

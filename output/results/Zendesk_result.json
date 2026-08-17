@@ -1,0 +1,43 @@
+{
+  "name": "Zendesk",
+  "category": "Support and Helpdesk",
+  "description": "Zendesk is a customer service platform that provides tools for managing customer support interactions.",
+  "auth_methods": [
+    "OAuth access tokens",
+    "API tokens",
+    "Basic authentication"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can create OAuth clients and obtain API tokens or access tokens through the Admin Center or API requests, but some features may require admin approval.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Wide",
+    "evidence_url": "https://developer.zendesk.com/api-reference/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Zendesk supports the Model Context Protocol (MCP) for connecting to external MCP servers.",
+    "evidence_url": "https://support.zendesk.com/hc/en-us/articles/10497779528730-Connecting-to-MCP-servers-and-using-MCP-tools-in-action-flows-EAP"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Zendesk provides official developer documentation and API references.",
+      "url": "https://developer.zendesk.com/api-reference/"
+    },
+    {
+      "claim": "Zendesk supports OAuth access tokens and API tokens for authentication.",
+      "url": "https://developer.zendesk.com/documentation/authentication/oauth-vs-api-tokens/"
+    },
+    {
+      "claim": "Zendesk provides a Model Context Protocol (MCP) for connecting to external MCP servers.",
+      "url": "https://support.zendesk.com/hc/en-us/articles/10497779528730-Connecting-to-MCP-servers-and-using-MCP-tools-in-action-flows-EAP"
+    }
+  ]
+}

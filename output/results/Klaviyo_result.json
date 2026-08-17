@@ -1,0 +1,55 @@
+{
+  "name": "Klaviyo",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "Klaviyo is a powerful email and SMS marketing platform that provides a robust API for building personalized experiences at scale.",
+  "auth_methods": [
+    "Private Key",
+    "OAuth",
+    "Public Key"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate API credentials directly from the Klaviyo account Settings > API Keys page. Private API keys (prefixed with pk_) can be created, named, scoped, and copied to a secure location. Public keys (site IDs) are visible and can be used for client‑side tracking. Access to create keys requires an Owner, Admin, or Manager role, but no external approval is needed.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.klaviyo.com/en/reference/api_overview"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Klaviyo provides a Model Context Protocol (MCP) server that integrates with its APIs, enabling AI clients (e.g., Claude, ChatGPT, Cursor, VS Code) to query and act on Klaviyo data. Both remote‑hosted and local MCP server configurations are documented.",
+    "evidence_url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Klaviyo is a powerful email and SMS marketing tool.",
+      "url": "https://developers.klaviyo.com/en/docs/get_started"
+    },
+    {
+      "claim": "Three authentication methods are supported: private key, OAuth, and public key.",
+      "url": "https://developers.klaviyo.com/en/docs/authenticate_"
+    },
+    {
+      "claim": "Developers can create and retrieve API keys (private and public) from the Settings > API Keys page; requires Owner/Admin/Manager role.",
+      "url": "https://developers.klaviyo.com/en/v2024-02-15/docs/retrieve_api_credentials"
+    },
+    {
+      "claim": "Klaviyo offers an extensive REST API covering accounts, campaigns, catalogs, events, flows, groups, images, profiles, reporting, templates, tags, webhooks, and more.",
+      "url": "https://developers.klaviyo.com/en/reference/api_overview"
+    },
+    {
+      "claim": "Klaviyo provides an official MCP server for AI integration with remote and local deployment options.",
+      "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+    },
+    {
+      "claim": "No major technical blockers are mentioned; the documentation provides full API reference, authentication guides, rate‑limit info, and MCP tooling.",
+      "url": "https://developers.klaviyo.com/en/reference/api_overview"
+    }
+  ]
+}

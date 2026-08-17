@@ -1,0 +1,44 @@
+{
+  "name": "Fathom",
+  "category": "AI, Research and Media-native",
+  "description": "Fathom offers a public API that gives developer‑friendly access to meeting summaries, transcripts, and action items, enabling custom workflows and integrations.",
+  "auth_methods": [
+    "API Key",
+    "OAuth"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can obtain API keys at the user level directly from the platform, and partners can register an OAuth app for integration.",
+  "api_surface": {
+    "type": [],
+    "breadth": "Unknown",
+    "evidence_url": "https://help.fathom.video/en/articles/8368641"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Fathom provides a public API for accessing meeting insights.",
+      "url": "https://help.fathom.video/en/articles/8368641"
+    },
+    {
+      "claim": "API keys are created at the user level and can be used to access meetings recorded by the user or shared to the team.",
+      "url": "https://help.fathom.video/en/articles/8368641"
+    },
+    {
+      "claim": "Partners can register an OAuth app to be eligible for a marketplace listing as a Fathom‑approved integration.",
+      "url": "https://help.fathom.video/en/articles/8368641"
+    },
+    {
+      "claim": "Anyone can browse the API docs and start building, indicating self‑serve access.",
+      "url": "https://help.fathom.video/en/articles/8368641"
+    }
+  ]
+}

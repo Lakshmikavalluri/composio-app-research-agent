@@ -1,0 +1,57 @@
+{
+  "name": "Otter AI",
+  "category": "AI, Research and Media-native",
+  "description": "Otter.ai’s Public API provides programmatic access to retrieve channels, conversations, transcripts, audio, action items, insights, outlines, and workspace details from your Otter account.",
+  "auth_methods": [
+    "Bearer token (API key)"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can create API keys via the Integrations → Developer tab after signing in, but the API is only available for Enterprise workspaces and may require contacting an Otter account manager to enable access.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Endpoints for channels, conversations (create, list, retrieve, audio), workspace details, and webhook notifications, with cursor‑based pagination and rate limiting.",
+    "evidence_url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No information about a Model Context Protocol (MCP) server or support was found in the provided sources.",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Public API provides access to channels, conversations, transcripts, audio, action items, insights, outlines, and workspace details.",
+      "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+    },
+    {
+      "claim": "Authentication uses Bearer token with an API key created in the Integrations > Developer tab.",
+      "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+    },
+    {
+      "claim": "API keys can be created by users, but the API is only available for Enterprise workspaces and may require contacting an account manager.",
+      "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+    },
+    {
+      "claim": "Endpoints include GET /channels, GET /channels/{id}/members, POST /conversations, GET /conversations, GET /conversations/{id}, GET /conversations/{id}/audio, GET /workspace.",
+      "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+    },
+    {
+      "claim": "Rate limit of 10 requests per second for Enterprise plan users.",
+      "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+    },
+    {
+      "claim": "Webhooks are recommended for real‑time notifications.",
+      "url": "https://help.otter.ai/hc/en-us/articles/36130822688279-Otter-ai-Public-API"
+    },
+    {
+      "claim": "Otter offers a public API for Enterprise customers; access must be enabled by contacting an account manager.",
+      "url": "https://help.otter.ai/hc/en-us/articles/4412365535895-Does-Otter-offer-an-open-API"
+    }
+  ]
+}

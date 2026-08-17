@@ -1,0 +1,14 @@
+{
+  "name": "Podio",
+  "category": "CRM and Sales",
+  "website": "https://podio.com/",
+  "search_queries": [
+    "Podio official developer documentation API authentication OAuth",
+    "Podio official API documentation REST GraphQL SOAP",
+    "Podio official MCP server Model Context Protocol",
+    "Podio official API access developer credentials"
+  ],
+  "sources_found": 24,
+  "official_sources_fetched": 0,
+  "sources": []
+}

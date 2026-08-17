@@ -1,0 +1,58 @@
+{
+  "name": "Stripe",
+  "category": "Finance and Fintech",
+  "description": "Stripe provides a unified set of REST APIs for accepting payments, managing billing and subscriptions, sending payouts, and building financial workflows.",
+  "auth_methods": [
+    "API keys (HTTP Basic Auth)",
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create API keys and restricted keys directly in the Stripe Dashboard and can register OAuth apps (client_id) via the Dashboard without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad coverage of payments, billing, payouts, and many other Stripe resources via a single unified API.",
+    "evidence_url": "https://docs.stripe.com/apis"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Stripe offers a Model Context Protocol (MCP) server at https://mcp.stripe.com that provides tools for AI agents to read/write any Stripe API method, search documentation, and perform account actions.",
+    "evidence_url": "https://docs.stripe.com/mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Stripe provides a unified set of REST APIs for payments and financial workflows.",
+      "url": "https://docs.stripe.com/apis"
+    },
+    {
+      "claim": "Authentication uses API keys with HTTP Basic Auth.",
+      "url": "https://docs.stripe.com/api/authentication"
+    },
+    {
+      "claim": "OAuth 2.0 is supported for authenticating on behalf of users.",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "claim": "Developers can create and manage API keys (including restricted keys) via the Dashboard.",
+      "url": "https://docs.stripe.com/keys"
+    },
+    {
+      "claim": "Developers can create OAuth apps and obtain client_id/client secret via the Dashboard.",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "claim": "Stripe offers an official MCP server for AI agents.",
+      "url": "https://docs.stripe.com/mcp"
+    },
+    {
+      "claim": "MCP server provides tools to read/write Stripe API methods and search documentation.",
+      "url": "https://docs.stripe.com/mcp"
+    }
+  ]
+}

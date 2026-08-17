@@ -1,0 +1,45 @@
+{
+  "name": "DataForSEO",
+  "category": "Data, SEO and Scraping",
+  "description": "DataForSEO provides a RESTful API for SEO data such as SERP, keyword, and other marketing information. Authentication is performed via Basic Authentication using login and password credentials obtained from the user dashboard.",
+  "auth_methods": [
+    "Basic Authentication (login:password in Authorization header)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a free account and retrieve API login and password from the API Access tab in the dashboard (https://app.dataforseo.com/api-access).",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad (covers many SEO data endpoints including SERP, keyword, rankings, reviews, shopping, etc.)",
+    "evidence_url": "https://docs.dataforseo.com/v3/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Authentication uses Basic Authentication with login and password passed in the Authorization header.",
+      "url": "https://docs.dataforseo.com/v3/auth/"
+    },
+    {
+      "claim": "Developers can obtain API credentials by creating a free account and accessing the API Access tab in the dashboard.",
+      "url": "https://docs.dataforseo.com/v3/auth/"
+    },
+    {
+      "claim": "DataForSEO API is a REST API using HTTP protocol and supports JSON, XML, and HTML response formats.",
+      "url": "https://docs.dataforseo.com/v3/"
+    },
+    {
+      "claim": "The API provides a wide range of SEO data endpoints (SERP, keyword, reviews, shopping, etc.).",
+      "url": "https://docs.dataforseo.com/v3/"
+    }
+  ]
+}

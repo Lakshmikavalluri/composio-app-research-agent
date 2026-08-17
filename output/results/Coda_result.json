@@ -1,0 +1,56 @@
+{
+  "name": "Coda",
+  "category": "Productivity and Project Management",
+  "description": "Coda API is a RESTful API that lets you programmatically interact with Coda Docs.",
+  "auth_methods": [
+    "API Key",
+    "OAuth2",
+    "Personal Access Token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate an API key in their Coda account settings and use it to access the REST API. Users can also connect AI clients via OAuth 2 or Personal Access Tokens through the Coda MCP flow.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDK"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://help.coda.io/hc/en-us/articles/39555941038349-Does-Coda-have-an-API"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Coda MCP provides a connection layer for AI clients to read and write to Coda docs using plain‑language prompts. Supported authentication methods are OAuth 2 and Personal Access Tokens.",
+    "evidence_url": "https://help.coda.io/hc/en-us/articles/44722661982989-Connect-to-the-Coda-MCP"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Coda API is a RESTful API that lets you programmatically interact with Coda Docs.",
+      "url": "https://help.coda.io/hc/en-us/articles/39555941038349-Does-Coda-have-an-API"
+    },
+    {
+      "claim": "Developers can generate an API key in their Coda account settings.",
+      "url": "https://coda.io/@oleg/getting-started-guide-coda-api/start-here-5"
+    },
+    {
+      "claim": "Coda provides an SDK library for Google Apps Script (library ID 15IQuWOk8MqT50FDWomh57UqWGH23gjsWVWYFms3ton6L-UHmefYHS9Vl).",
+      "url": "https://coda.io/@oleg/getting-started-guide-coda-api/start-here-5"
+    },
+    {
+      "claim": "Coda MCP exists as a connection layer for AI clients to read/write docs via plain‑language prompts.",
+      "url": "https://help.coda.io/hc/en-us/articles/44722661982989-Connect-to-the-Coda-MCP"
+    },
+    {
+      "claim": "MCP supports OAuth 2 and Personal Access Tokens authentication methods.",
+      "url": "https://help.coda.io/hc/en-us/articles/44722661982989-Connect-to-the-Coda-MCP"
+    },
+    {
+      "claim": "OpenAPI specification for the Coda API is available at https://coda.io/apis/v1/openapi.yaml.",
+      "url": "https://coda.io/apis/v1/openapi.yaml"
+    }
+  ]
+}

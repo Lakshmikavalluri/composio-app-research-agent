@@ -1,0 +1,66 @@
+{
+  "name": "LinkedIn Ads",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "The Advertising API enables developers to manage LinkedIn's campaign management platform on behalf of clients, providing full access to ad accounts, campaign groups, campaigns, creatives, targeting, budgeting, and analytics.",
+  "auth_methods": [
+    "OAuth 2.0 (3‑legged Member Authorization)",
+    "OAuth 2.0 (2‑legged Application Authorization – not supported for Marketing APIs)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a LinkedIn application in the Developer Portal, add the Advertising API product, and request access through the portal without contacting LinkedIn sales. The process is documented in the Quick Start guide and the Getting Access page.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Full campaign‑management capabilities including ad accounts, campaign groups, campaigns, ad creatives, targeting facets & entities, audience counts, budget pricing, and reporting/analytics.",
+    "evidence_url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/ads-overview?view=li-lms-2026-03"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No documentation references a Model Context Protocol (MCP) server for LinkedIn Ads.",
+    "evidence_url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/ads-overview?view=li-lms-2026-03"
+  },
+  "buildability": {
+    "verdict": "Partially",
+    "main_blocker": "Access requires API‑access approval and tier upgrades (development → standard) which involve partner vetting and may limit immediate use of full functionality."
+  },
+  "evidence": [
+    {
+      "claim": "LinkedIn API uses OAuth 2.0 for authentication (3‑legged member flow).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication"
+    },
+    {
+      "claim": "2‑legged OAuth (client‑credentials flow) is not available for Marketing APIs.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow"
+    },
+    {
+      "claim": "Developers can create an app and request API access via the LinkedIn Developer Portal (self‑serve).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start?view=li-lms-2026-03"
+    },
+    {
+      "claim": "Developers must apply for API access through the Developer Portal (Getting Access page).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "claim": "LinkedIn APIs are RESTful and support standard HTTP methods (GET, POST, PATCH, DELETE, batch operations).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/methods"
+    },
+    {
+      "claim": "Ad Accounts reference lists supported REST methods (CREATE, GET, SEARCH FINDER, UPDATE).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/ads/adaccounts"
+    },
+    {
+      "claim": "Advertising API provides full campaign management features (ad accounts, campaign groups, campaigns, creatives, targeting, analytics).",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/ads-overview?view=li-lms-2026-03"
+    },
+    {
+      "claim": "Advertising API access tiers (Development vs Standard) and requirements are documented.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-tiers?view=li-lms-2026-04"
+    },
+    {
+      "claim": "Increasing Access page describes permissions, tier upgrades, and vetting requirements.",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access?view=li-lms-2026-05"
+    }
+  ]
+}

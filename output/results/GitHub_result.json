@@ -1,0 +1,66 @@
+{
+  "name": "GitHub",
+  "category": "Developer, Infra and Data platforms",
+  "description": "GitHub provides REST and GraphQL APIs to create integrations, retrieve data, and automate workflows.",
+  "auth_methods": [
+    "Personal Access Token (fine-grained)",
+    "Personal Access Token (classic)",
+    "GitHub App token",
+    "OAuth App token",
+    "GitHub Actions GITHUB_TOKEN",
+    "Basic authentication (client ID and secret)",
+    "JSON Web Token (JWT)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create personal access tokens, fine‑grained tokens, OAuth apps, and GitHub Apps through the GitHub UI, and GitHub Actions provides an automatic GITHUB_TOKEN for workflows.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "CLI (GitHub CLI)",
+      "SDKs (Octokit)"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.github.com/en/rest"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "GitHub publishes OAuth 2.0 Authorization Server Metadata and OpenID Connect Discovery documents for its Model Context Protocol (MCP) server.",
+    "evidence_url": "https://docs.github.com/en/apps/github-authentication-discovery-endpoints"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "GitHub supports authentication via personal access tokens, GitHub Apps, OAuth apps, GITHUB_TOKEN, basic auth, and JWT",
+      "url": "https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api"
+    },
+    {
+      "claim": "Developers can create personal access tokens through the Settings UI",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+    },
+    {
+      "claim": "Developers can register OAuth apps via the developer settings UI",
+      "url": "https://docs.github.com/en/developers/apps/creating-an-oauth-app"
+    },
+    {
+      "claim": "GitHub provides a comprehensive REST API documentation",
+      "url": "https://docs.github.com/en/rest"
+    },
+    {
+      "claim": "GitHub provides a GraphQL API documentation",
+      "url": "https://docs.github.com/en/graphql"
+    },
+    {
+      "claim": "GitHub publishes OAuth 2.0 and OpenID Connect metadata for MCP clients",
+      "url": "https://docs.github.com/en/apps/github-authentication-discovery-endpoints"
+    },
+    {
+      "claim": "GitHub offers quickstart guides and examples for using the APIs, indicating they are usable for building tools",
+      "url": "https://docs.github.com/en/rest/quickstart"
+    }
+  ]
+}

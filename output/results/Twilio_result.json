@@ -1,0 +1,76 @@
+{
+  "name": "Twilio",
+  "category": "Communications and Messaging",
+  "description": "Twilio's REST API allows you to query metadata about your account, make phone calls, send text messages, and monitor usage.",
+  "auth_methods": [
+    "OAuth 2.0 (Client Credentials, Authorization Code)",
+    "HTTP Basic (API Key + Secret, Account SID + Auth Token)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create OAuth apps (account‑level or organization‑level) and API keys directly in the Twilio Console without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDKs",
+      "CLI"
+    ],
+    "breadth": "Extensive (over 1,800 endpoints across 30+ products)",
+    "evidence_url": "https://www.twilio.com/docs/usage/requests-to-twilio"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Twilio MCP server (hosted at https://mcp.twilio.com/docs) provides two tools – twilio__search and twilio__retrieve – for semantic search and retrieval of full parameter schemas across the entire Twilio API surface. No authentication is required.",
+    "evidence_url": "https://www.twilio.com/docs/ai/mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Overview of OAuth apps and supported grant types",
+      "url": "https://www.twilio.com/docs/iam/oauth-apps/overview"
+    },
+    {
+      "claim": "Creating account‑level OAuth apps in the Twilio Console",
+      "url": "https://www.twilio.com/docs/iam/oauth-apps/account-oauth-apps"
+    },
+    {
+      "claim": "Creating organization‑level OAuth apps and both grant types",
+      "url": "https://www.twilio.com/docs/iam/oauth-apps/org-oauth-apps"
+    },
+    {
+      "claim": "OAuth Token API for obtaining access tokens",
+      "url": "https://www.twilio.com/docs/iam/oauth-apps/oauth-access-token"
+    },
+    {
+      "claim": "HTTP Basic authentication using API keys or Account SID/Auth Token",
+      "url": "https://www.twilio.com/docs/usage/requests-to-twilio"
+    },
+    {
+      "claim": "API keys creation and management in the Twilio Console",
+      "url": "https://www.twilio.com/docs/iam/api-keys"
+    },
+    {
+      "claim": "REST API basics, base URL, and authentication details",
+      "url": "https://www.twilio.com/docs/iam/api"
+    },
+    {
+      "claim": "Supported ways to make requests: raw HTTP, SDKs, and Twilio CLI",
+      "url": "https://www.twilio.com/docs/usage/requests-to-twilio"
+    },
+    {
+      "claim": "Scope of Twilio API surface (over 1,800 endpoints, 30+ products) indexed by MCP",
+      "url": "https://www.twilio.com/docs/ai/mcp"
+    },
+    {
+      "claim": "MCP server description, tools, no auth required, hosted URL",
+      "url": "https://www.twilio.com/docs/ai/mcp"
+    },
+    {
+      "claim": "Twilio's REST API provides extensive programmatic access for building applications",
+      "url": "https://www.twilio.com/docs/iam/api"
+    }
+  ]
+}

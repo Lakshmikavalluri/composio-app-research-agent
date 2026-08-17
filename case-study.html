@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Product Ops — 100-App Research Agent</title>
+<style>
+:root{--bg:#09111f;--panel:#111c30;--panel2:#17243d;--text:#f5f7fb;--muted:#aab7cf;--line:#2a3a59;--accent:#67d5ff;--green:#7ee2a8;--yellow:#f8d477}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#08101d,#0d1729);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+main{max-width:1200px;margin:auto;padding:30px 22px 70px} section{margin-top:28px}
+.hero,.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.hero{padding:32px;background:linear-gradient(135deg,#12213b,#10192b)} .eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:42px;line-height:1.08;margin:10px 0} h2{font-size:26px;margin:38px 0 14px} h3{margin-top:0}
+p{color:#d0d9e9} .muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.metric{padding:18px} .num{font-size:31px;font-weight:850} .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px} .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.panel{padding:19px} .callout{border-left:4px solid var(--accent);background:#102039;padding:15px 18px;border-radius:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px} .step{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.step b{display:block;color:var(--accent);margin-bottom:5px} table{width:100%;border-collapse:collapse} th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--panel2);color:#dce7fa} .scroll{max-height:500px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.pill{display:inline-block;background:#1b2c48;padding:3px 8px;border-radius:999px;font-size:12px}
+code,pre{color:#d9e8ff} pre{background:#08111f;padding:15px;border-radius:10px;overflow:auto}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.grid,.three,.two,.steps{grid-template-columns:1fr 1fr}} @media(max-width:600px){.grid,.three,.two,.steps{grid-template-columns:1fr} h1{font-size:32px}}
+</style>
+</head>
+<body><main>
+
+<section class="hero">
+<div class="eyebrow">AI Product Ops · Research & Automation Case Study</div>
+<h1>100-app research & verification agent</h1>
+<p>I built an evidence-driven research pipeline using Composio search/fetch tools and an LLM classifier. It researches application APIs, authentication, self-serve access, MCP availability and buildability, stores evidence-backed JSON, aggregates patterns, and verifies a random sample against the cited documentation.</p>
+<div class="grid">
+<div class="metric"><div class="label">Apps researched</div><div class="num">100</div></div>
+<div class="metric"><div class="label">Buildable: Yes</div><div class="num">85</div></div>
+<div class="metric"><div class="label">Self-serve</div><div class="num">72</div></div>
+<div class="metric"><div class="label">MCP available</div><div class="num">64</div></div>
+</div>
+</section>
+
+<section>
+<h2>Headline findings</h2>
+<div class="three">
+<div class="panel"><h3>Self-serve is the dominant path</h3><p><b>72</b> apps were classified Self-serve, <b>11</b> Mixed, <b>3</b> Gated and <b>11</b> Unknown.</p></div>
+<div class="panel"><h3>Most candidates are buildable</h3><p><b>85</b> received a Yes buildability verdict, <b>4</b> Partially, <b>0</b> No and <b>11</b> Unknown.</p></div>
+<div class="panel"><h3>REST dominates the API surface</h3><p>REST appears in <b>84</b> results, followed by GraphQL in <b>17</b>. SDKs and webhooks also appear in the research.</p></div>
+</div>
+<div class="callout" style="margin-top:14px"><b>Prioritization signal:</b> the analyzer flags <b>80</b> apps as potential “easy wins” because they are buildability=Yes and self-serve/mixed. This is an agent-derived prioritization signal, not a manual approval.</div>
+</section>
+
+<section>
+<h2>Agent workflow</h2>
+<div class="steps">
+<div class="step"><b>1 · Input</b>100-app catalog with name, category and website.</div>
+<div class="step"><b>2 · Search</b>Queries target API/authentication, API surface and MCP.</div>
+<div class="step"><b>3 · Fetch</b>Readable documentation is collected and stored as evidence.</div>
+<div class="step"><b>4 · Classify</b>Evidence-constrained LLM produces structured JSON.</div>
+<div class="step"><b>5 · Verify</b>Random sample is cross-checked against fetched docs.</div>
+</div>
+</section>
+
+<section>
+<h2>What is automated vs human</h2>
+<div class="two">
+<div class="panel"><h3>Automated</h3><ul>
+<li>Web research and source collection across all 100 apps.</li>
+<li>URL fetching and evidence packaging.</li>
+<li>Evidence-only classification with JSON validation.</li>
+<li>Retry handling for failed classifications.</li>
+<li>Aggregation of authentication, API, MCP and buildability patterns.</li>
+<li>Random-sample verification against evidence URLs.</li>
+</ul></div>
+<div class="panel"><h3>Human boundary</h3><ul>
+<li>Review ambiguous or inaccessible documentation.</li>
+<li>Inspect unknown/partial verification cases.</li>
+<li>Decide product prioritization from the aggregate findings.</li>
+<li>Final quality and honesty review before submission.</li>
+</ul><p class="muted">The classifier was explicitly instructed to return Unknown rather than guess when evidence did not establish a fact.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Verification proof</h2>
+<div class="grid">
+<div class="metric"><div class="label">Random sample</div><div class="num">10 apps</div></div>
+<div class="metric"><div class="label">Evidence claims checked</div><div class="num">36</div></div>
+<div class="metric"><div class="label">Contradictions found</div><div class="num">0</div></div>
+<div class="metric"><div class="label">Unknown apps</div><div class="num">2</div></div>
+</div>
+<p>The verifier initially produced 0% because its URL-fetching path failed. I replaced that verification path with a robust fetch/response handling loop and re-ran it. The final run checked 36 claims: <b>36 supported, 0 contradicted</b>. Four sampled apps were partially verified and two remained unknown because the available evidence did not establish every claim.</p>
+<div class="callout"><b>Accuracy wording:</b> this does not mean “100% accuracy across all 100 apps.” It means <b>100% support among the 36 claims that were decidable in the verification run</b>, with unknown/partial cases reported instead of hidden.</div>
+</section>
+
+<section>
+<h2>Authentication pattern</h2>
+<div class="panel">
+<table><tr><th>Observed label/family</th><th>Occurrences</th></tr>
+<tr><td>OAuth 2.0</td><td><b>22</b></td></tr>
+<tr><td>OAuth</td><td><b>10</b></td></tr>
+<tr><td>API Key</td><td><b>8</b></td></tr>
+<tr><td>Personal Access Token</td><td><b>8</b></td></tr>
+<tr><td>OAuth2</td><td><b>6</b></td></tr>
+</table>
+<p class="muted">The raw classifier labels are intentionally shown here because the pipeline preserves the evidence-derived terminology. OAuth naming variants can be grouped for a future normalization pass.</p>
+</div>
+</section>
+
+<section>
+<h2>API & MCP patterns</h2>
+<div class="two">
+<div class="panel"><h3>API surface</h3>
+<table><tr><th>Type</th><th>Apps</th></tr>
+<tr><td>REST</td><td><b>84</b></td></tr>
+<tr><td>GraphQL</td><td><b>17</b></td></tr>
+<tr><td>SDKs</td><td><b>7</b></td></tr>
+<tr><td>SDK</td><td><b>6</b></td></tr>
+<tr><td>Webhooks</td><td><b>4</b></td></tr>
+<tr><td>CLI</td><td><b>4</b></td></tr>
+<tr><td>Bulk</td><td><b>4</b></td></tr>
+<tr><td>SOAP</td><td><b>3</b></td></tr>
+</table></div>
+<div class="panel"><h3>MCP status</h3>
+<table><tr><th>Status</th><th>Apps</th></tr>
+<tr><td>Available</td><td><b>64</b></td></tr>
+<tr><td>Not found</td><td><b>25</b></td></tr>
+<tr><td>Unknown</td><td><b>11</b></td></tr>
+</table>
+<p>For MCP, the classifier was instructed to distinguish Official vs Community and never infer official status solely from an MCP existing.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Self-serve & buildability</h2>
+<div class="two">
+<div class="panel"><h3>Self-serve status</h3>
+<table><tr><th>Status</th><th>Apps</th></tr>
+<tr><td>Self-serve</td><td>72</td></tr><tr><td>Mixed</td><td>11</td></tr><tr><td>Gated</td><td>3</td></tr><tr><td>Unknown</td><td>11</td></tr>
+</table></div>
+<div class="panel"><h3>Buildability verdict</h3>
+<table><tr><th>Verdict</th><th>Apps</th></tr>
+<tr><td>Yes</td><td>85</td></tr><tr><td>Partially</td><td>4</td></tr><tr><td>No</td><td>0</td></tr><tr><td>Unknown</td><td>11</td></tr>
+</table></div>
+</div>
+</section>
+
+<section>
+<h2>100-app research set</h2>
+<p class="muted">The full classification JSONs contain the evidence URLs and detailed fields for each app. This page shows the complete research set and aggregate findings so the reviewer can understand the scope immediately.</p>
+<div class="scroll"><table><tr><th>#</th><th>App</th><th>Category</th></tr><tr><td>1</td><td>Salesforce</td><td>CRM and Sales</td></tr><tr><td>2</td><td>HubSpot</td><td>CRM and Sales</td></tr><tr><td>3</td><td>Pipedrive</td><td>CRM and Sales</td></tr><tr><td>4</td><td>Attio</td><td>CRM and Sales</td></tr><tr><td>5</td><td>Twenty</td><td>CRM and Sales</td></tr><tr><td>6</td><td>Podio</td><td>CRM and Sales</td></tr><tr><td>7</td><td>Zoho CRM</td><td>CRM and Sales</td></tr><tr><td>8</td><td>Close</td><td>CRM and Sales</td></tr><tr><td>9</td><td>Copper</td><td>CRM and Sales</td></tr><tr><td>10</td><td>DealCloud</td><td>CRM and Sales</td></tr><tr><td>11</td><td>Zendesk</td><td>Support and Helpdesk</td></tr><tr><td>12</td><td>Intercom</td><td>Support and Helpdesk</td></tr><tr><td>13</td><td>Freshdesk</td><td>Support and Helpdesk</td></tr><tr><td>14</td><td>Front</td><td>Support and Helpdesk</td></tr><tr><td>15</td><td>Pylon</td><td>Support and Helpdesk</td></tr><tr><td>16</td><td>LiveAgent</td><td>Support and Helpdesk</td></tr><tr><td>17</td><td>Plain</td><td>Support and Helpdesk</td></tr><tr><td>18</td><td>Help Scout</td><td>Support and Helpdesk</td></tr><tr><td>19</td><td>Gorgias</td><td>Support and Helpdesk</td></tr><tr><td>20</td><td>Gladly</td><td>Support and Helpdesk</td></tr><tr><td>21</td><td>Slack</td><td>Communications and Messaging</td></tr><tr><td>22</td><td>Twilio</td><td>Communications and Messaging</td></tr><tr><td>23</td><td>Zoho Cliq</td><td>Communications and Messaging</td></tr><tr><td>24</td><td>Lark (Larksuite)</td><td>Communications and Messaging</td></tr><tr><td>25</td><td>Pumble</td><td>Communications and Messaging</td></tr><tr><td>26</td><td>Discord</td><td>Communications and Messaging</td></tr><tr><td>27</td><td>Telegram</td><td>Communications and Messaging</td></tr><tr><td>28</td><td>WhatsApp Business</td><td>Communications and Messaging</td></tr><tr><td>29</td><td>Aircall</td><td>Communications and Messaging</td></tr><tr><td>30</td><td>Vonage</td><td>Communications and Messaging</td></tr><tr><td>31</td><td>Google Ads</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>32</td><td>Meta Ads</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>33</td><td>LinkedIn Ads</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>34</td><td>GoHighLevel</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>35</td><td>Mailchimp</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>36</td><td>Klaviyo</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>37</td><td>systeme.io</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>38</td><td>Pinterest</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>39</td><td>Threads (Meta)</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>40</td><td>SendGrid</td><td>Marketing, Ads, Email and Social</td></tr><tr><td>41</td><td>Shopify</td><td>Ecommerce</td></tr><tr><td>42</td><td>WooCommerce</td><td>Ecommerce</td></tr><tr><td>43</td><td>BigCommerce</td><td>Ecommerce</td></tr><tr><td>44</td><td>Salesforce Commerce Cloud</td><td>Ecommerce</td></tr><tr><td>45</td><td>Magento (Adobe Commerce)</td><td>Ecommerce</td></tr><tr><td>46</td><td>Squarespace</td><td>Ecommerce</td></tr><tr><td>47</td><td>Ecwid</td><td>Ecommerce</td></tr><tr><td>48</td><td>Gumroad</td><td>Ecommerce</td></tr><tr><td>49</td><td>Amazon Selling Partner</td><td>Ecommerce</td></tr><tr><td>50</td><td>fanbasis</td><td>Ecommerce</td></tr><tr><td>51</td><td>DataForSEO</td><td>Data, SEO and Scraping</td></tr><tr><td>52</td><td>SE Ranking</td><td>Data, SEO and Scraping</td></tr><tr><td>53</td><td>Ahrefs</td><td>Data, SEO and Scraping</td></tr><tr><td>54</td><td>MrScraper</td><td>Data, SEO and Scraping</td></tr><tr><td>55</td><td>Apify</td><td>Data, SEO and Scraping</td></tr><tr><td>56</td><td>Firecrawl</td><td>Data, SEO and Scraping</td></tr><tr><td>57</td><td>Bright Data</td><td>Data, SEO and Scraping</td></tr><tr><td>58</td><td>Sherlock</td><td>Data, SEO and Scraping</td></tr><tr><td>59</td><td>Waterfall.io</td><td>Data, SEO and Scraping</td></tr><tr><td>60</td><td>Clay</td><td>Data, SEO and Scraping</td></tr><tr><td>61</td><td>GitHub</td><td>Developer, Infra and Data platforms</td></tr><tr><td>62</td><td>Vercel</td><td>Developer, Infra and Data platforms</td></tr><tr><td>63</td><td>Netlify</td><td>Developer, Infra and Data platforms</td></tr><tr><td>64</td><td>Cloudflare</td><td>Developer, Infra and Data platforms</td></tr><tr><td>65</td><td>Supabase</td><td>Developer, Infra and Data platforms</td></tr><tr><td>66</td><td>Neo4j</td><td>Developer, Infra and Data platforms</td></tr><tr><td>67</td><td>Snowflake</td><td>Developer, Infra and Data platforms</td></tr><tr><td>68</td><td>MongoDB Atlas</td><td>Developer, Infra and Data platforms</td></tr><tr><td>69</td><td>Datadog</td><td>Developer, Infra and Data platforms</td></tr><tr><td>70</td><td>Sentry</td><td>Developer, Infra and Data platforms</td></tr><tr><td>71</td><td>Notion</td><td>Productivity and Project Management</td></tr><tr><td>72</td><td>Airtable</td><td>Productivity and Project Management</td></tr><tr><td>73</td><td>Linear</td><td>Productivity and Project Management</td></tr><tr><td>74</td><td>Jira</td><td>Productivity and Project Management</td></tr><tr><td>75</td><td>Asana</td><td>Productivity and Project Management</td></tr><tr><td>76</td><td>Monday.com</td><td>Productivity and Project Management</td></tr><tr><td>77</td><td>ClickUp</td><td>Productivity and Project Management</td></tr><tr><td>78</td><td>Coda</td><td>Productivity and Project Management</td></tr><tr><td>79</td><td>Smartsheet</td><td>Productivity and Project Management</td></tr><tr><td>80</td><td>Harvest</td><td>Productivity and Project Management</td></tr><tr><td>81</td><td>Stripe</td><td>Finance and Fintech</td></tr><tr><td>82</td><td>Plaid</td><td>Finance and Fintech</td></tr><tr><td>83</td><td>Binance</td><td>Finance and Fintech</td></tr><tr><td>84</td><td>Paygent Connect</td><td>Finance and Fintech</td></tr><tr><td>85</td><td>iPayX</td><td>Finance and Fintech</td></tr><tr><td>86</td><td>QuickBooks</td><td>Finance and Fintech</td></tr><tr><td>87</td><td>Xero</td><td>Finance and Fintech</td></tr><tr><td>88</td><td>Brex</td><td>Finance and Fintech</td></tr><tr><td>89</td><td>Ramp</td><td>Finance and Fintech</td></tr><tr><td>90</td><td>PitchBook</td><td>Finance and Fintech</td></tr><tr><td>91</td><td>NotebookLM</td><td>AI, Research and Media-native</td></tr><tr><td>92</td><td>Otter AI</td><td>AI, Research and Media-native</td></tr><tr><td>93</td><td>Fathom</td><td>AI, Research and Media-native</td></tr><tr><td>94</td><td>Consensus</td><td>AI, Research and Media-native</td></tr><tr><td>95</td><td>Reducto</td><td>AI, Research and Media-native</td></tr><tr><td>96</td><td>Devin</td><td>AI, Research and Media-native</td></tr><tr><td>97</td><td>higgsfield</td><td>AI, Research and Media-native</td></tr><tr><td>98</td><td>Mermaid CLI</td><td>AI, Research and Media-native</td></tr><tr><td>99</td><td>YouTube Transcript</td><td>AI, Research and Media-native</td></tr><tr><td>100</td><td>Grain</td><td>AI, Research and Media-native</td></tr></table></div>
+</section>
+
+<section>
+<h2>Limitations & honesty</h2>
+<div class="callout">
+The pipeline is evidence-driven, but web documentation can be inaccessible, incomplete or ambiguous. Unknown values are therefore preserved. The aggregate results describe what the research evidence established; they are not claims that every app's entire commercial or technical surface was exhaustively proven.
+</div>
+</section>
+
+<section>
+<h2>How to run</h2>
+<div class="panel"><pre>python src/researcher.py
+python src/classifier.py
+python src/verifier.py
+python src/analyzer.py</pre>
+<p class="muted">Research output: <code>output/*.json</code> · Classification: <code>output/results/*.json</code> · Verification: <code>output/verification_report.json</code> · Analysis: <code>output/analysis_summary.json</code></p></div>
+</section>
+
+<footer>AI Product Ops · Evidence-driven 100-app research pipeline · Built with Composio search/fetch + LLM classification + verification</footer>
+</main></body></html>

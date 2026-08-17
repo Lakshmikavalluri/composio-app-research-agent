@@ -1,0 +1,54 @@
+{
+  "name": "Netlify",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Netlify provides a REST API for managing sites, deployments, files, forms, hooks, environment variables, and more. Authentication is via OAuth2 access tokens or personal access tokens (PAT). Netlify also offers an official Model Context Protocol (MCP) server for AI agents.",
+  "auth_methods": [
+    "OAuth2",
+    "Personal Access Token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate a personal access token (PAT) in the Netlify UI under Applications > Personal access tokens, or obtain an access token via the CLI with `netlify login`, which opens a browser for OAuth2 authorization.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Netlify offers an official MCP server (https://netlify-mcp.netlify.app/mcp) that agents can connect to via the `npx add-mcp` command or editor integrations.",
+    "evidence_url": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Netlify uses OAuth2 for authentication; requests must include `Authorization: Bearer <TOKEN>`.",
+      "url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/"
+    },
+    {
+      "claim": "Developers can generate a personal access token (PAT) in the Netlify UI under Applications > Personal access tokens.",
+      "url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/"
+    },
+    {
+      "claim": "The Netlify API is a REST API with an OpenAPI reference at https://open-api.netlify.com.",
+      "url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/"
+    },
+    {
+      "claim": "The API provides endpoints for sites, deploys, files, snippets, forms, hooks, environment variables, etc.",
+      "url": "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/"
+    },
+    {
+      "claim": "Netlify offers an official MCP server that agents can connect to via `npx -y add-mcp https://netlify-mcp.netlify.app/mcp`.",
+      "url": "https://docs.netlify.com/build/build-with-ai/netlify-mcp-server/"
+    },
+    {
+      "claim": "Developers can obtain an access token via the CLI with `netlify login`, which performs OAuth2 flow.",
+      "url": "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Fathom",
+  "category": "AI, Research and Media-native",
+  "website": "https://fathom.video/",
+  "search_queries": [
+    "Fathom official developer documentation API authentication OAuth",
+    "Fathom official API documentation REST GraphQL SOAP",
+    "Fathom official MCP server Model Context Protocol",
+    "Fathom official API access developer credentials"
+  ],
+  "sources_found": 23,
+  "official_sources_fetched": 1,
+  "sources": [
+    {
+      "title": "Public API",
+      "url": "https://help.fathom.video/en/articles/8368641",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "ece837d4605c74d9b7b7a476b8b15ade",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.fathom.video/attachments/358af097-a3fa-417c-9b4d-ab59d9ada098.png",
+            "id": "https://help.fathom.video/en/articles/8368641",
+            "image": "https://usw2.frontkb-cdn.com/attachments/5508513/20480/cea49eea-3567-47f0-9ab8-b62acf14d982.png",
+            "text": "Public API\n\n# Public API\n\nEdited\n\nFathom now has a public API that gives you developer‑friendly access to meeting insights so you can build workflows and integrations that connect Fathom with the rest of your tools.\n\nBuild exactly what you need - bring meeting summaries, transcripts, and action items right into your own tools and workflows for a tailored experience.\n\nSave time with automation - automate repetitive post‑meeting tasks and cut out manual copy‑paste so work moves faster.\n\nUnlock more use cases - extend Fathom with third‑party apps and integrations, opening the door to new org‑wide use cases.\n\n### Who this is for\n\nAnyone can browse the API docs and start building!\n\nPartners can register an OAuth app to be eligible for a future marketplace listing as a Fathom‑approved integration.\n\n### How to get started\n\nLooking for plug‑and‑play integrations? Visit the Integration Hub.\n\nBuilding internal workflows? Start with the Quickstart Guide.\n\nPublishing an integration for customers? Create an OAuth app here.\n\n### Keep in mind\n\nAPI keys and access: API keys are created at the user level. Your key can access meetings recorded by you or shared to your Team. Admin API keys do not grant access to other users’ unshared meetings.\n\nRate Limiting: users can make 60 calls per minute across all of their API keys; this ensures system stability and reliability. With that in mind, we do not offer higher rate limits at this time.\n\nIf you have any questions, reach out to help@fathom.video. We’re happy to assist!",
+            "title": "Public API",
+            "url": "https://help.fathom.video/en/articles/8368641"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.fathom.video/en/articles/8368641",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

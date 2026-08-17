@@ -1,0 +1,65 @@
+{
+  "name": "Zoho CRM",
+  "category": "CRM and Sales",
+  "description": "Zoho CRM provides a developer platform with RESTful core APIs, Bulk APIs, GraphQL APIs, and SDKs for multiple languages, enabling CRUD operations, automation, and integration with third‑party services.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "Client Credentials"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can register their application in the Zoho Developer Console, obtain a Client ID and Client Secret, and generate OAuth access/refresh tokens (including self‑client and client‑credentials flows) without contacting sales or admin approval.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "Bulk",
+      "SDKs"
+    ],
+    "breadth": "Extensive",
+    "evidence_url": "https://www.zoho.com/crm/developer/docs/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Zoho CRM offers four pre‑built MCP servers (Data Insights, Data Operations, Module Customization, Workflow & Automation) that expose CRM capabilities as tools for AI agents via the Model Context Protocol.",
+    "evidence_url": "https://www.zoho.com/crm/developer/docs/mcp/overview.html"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Zoho CRM uses OAuth 2.0 for authentication.",
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html"
+    },
+    {
+      "claim": "Client Credentials flow can be used to obtain access tokens for one‑time tasks.",
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/client-credentials.html"
+    },
+    {
+      "claim": "Developers register their application in the Zoho Developer Console to obtain Client ID and Client Secret.",
+      "url": "https://www.zoho.com/crm/developer/docs/api/v8/register-client.html"
+    },
+    {
+      "claim": "Self‑client OAuth flow allows apps to access a Zoho account without user interaction.",
+      "url": "https://www.zoho.com/developer/oauth/self-client/overview.html"
+    },
+    {
+      "claim": "Zoho CRM provides RESTful core APIs, Bulk APIs, GraphQL APIs, and language SDKs (Java, Python, PHP, Node.js, C#, Ruby, JavaScript, Android, iOS).",
+      "url": "https://www.zoho.com/crm/developer/docs/"
+    },
+    {
+      "claim": "GraphQL API enables flexible queries over CRM data and metadata.",
+      "url": "https://www.zoho.com/crm/developer/docs/api/graphql/graphql-overview.html"
+    },
+    {
+      "claim": "Zoho CRM offers pre‑built MCP servers that let AI agents securely perform CRM operations.",
+      "url": "https://www.zoho.com/crm/developer/mcp.html"
+    },
+    {
+      "claim": "MCP overview describes four servers (Data Insights, Data Operations, Module Customization, Workflow & Automation) exposing tools for AI agents.",
+      "url": "https://www.zoho.com/crm/developer/docs/mcp/overview.html"
+    }
+  ]
+}

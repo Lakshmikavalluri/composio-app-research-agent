@@ -1,0 +1,59 @@
+{
+  "name": "SendGrid",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "SendGrid provides a RESTful email sending API, webhook management, sender identity management, and account provisioning capabilities.",
+  "auth_methods": [
+    "API Key",
+    "OAuth"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can sign up for a SendGrid account at https://signup.sendgrid.com/, enable two‑factor authentication, and create API keys with required scopes directly in the SendGrid app without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDKs"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.sendgrid.com/api-reference/webhooks/test-event-notification-settings"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "SendGrid offers a Web API (REST) for sending email and other operations.",
+      "url": "https://docs.sendgrid.com/for-developers/sending-email/web-api-vs-smtp"
+    },
+    {
+      "claim": "Authentication for the API uses API Keys passed as Bearer tokens in the Authorization header.",
+      "url": "https://docs.sendgrid.com/api-reference/api-keys/retrieve-an-existing-api-key"
+    },
+    {
+      "claim": "OAuth properties can be used to configure and test webhook OAuth credentials.",
+      "url": "https://docs.sendgrid.com/api-reference/webhooks/test-event-notification-settings"
+    },
+    {
+      "claim": "Developers can sign up for a SendGrid account, enable 2FA, and create API keys via the SendGrid app without sales involvement.",
+      "url": "https://docs.sendgrid.com/for-developers/sending-email/email-quickstart-for-java"
+    },
+    {
+      "claim": "SendGrid provides a wide range of REST endpoints (e.g., webhooks, senders, account provisioning, API keys).",
+      "url": "https://docs.sendgrid.com/api-reference/account-provisioning-api/account-provisioning-api-overview"
+    },
+    {
+      "claim": "Official SDKs are available for multiple languages (Node, Python, C#, Java, Go, PHP, Ruby) to interact with the API.",
+      "url": "https://docs.sendgrid.com/api-reference/webhooks/test-event-notification-settings"
+    },
+    {
+      "claim": "No evidence of a Model Context Protocol (MCP) server or official MCP support was found in the supplied documentation.",
+      "url": ""
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "MongoDB Atlas",
+  "category": "Developer, Infra and Data platforms",
+  "description": "MongoDB Atlas provides programmatic access to manage all components in the platform via the Atlas Administration API and related tools, allowing developers to perform administrative tasks, manage deployments, users, clusters, and retrieve performance recommendations.",
+  "auth_methods": [
+    "Digest auth (HTTP)",
+    "OAuth2 Service Accounts"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create Service Accounts and API keys directly through the Atlas UI or Atlas CLI without contacting MongoDB support. Service Accounts are generated via the UI (Create Application → Service Account) and API keys via the UI (Create API Key) or CLI, providing immediate credential access.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad (covers organizations, projects, clusters, users, alerts, performance advisor, and many other resources)",
+    "evidence_url": "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "MongoDB MCP Server implements the Model Context Protocol (MCP) to let AI agents interact with MongoDB deployments via natural‑language queries, providing tools for Atlas administration, database operations, and data exploration.",
+    "evidence_url": "https://www.mongodb.com/docs/mcp-server/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Programmatic access description",
+      "url": "https://www.mongodb.com/docs/atlas/api"
+    },
+    {
+      "claim": "Supported authentication methods (Digest auth and Service Accounts)",
+      "url": "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/authentication"
+    },
+    {
+      "claim": "Developers can create Service Accounts via UI/CLI (self‑serve)",
+      "url": "https://www.mongodb.com/docs/atlas/configure-api-access"
+    },
+    {
+      "claim": "REST API surface for Atlas Administration",
+      "url": "https://www.mongodb.com/docs/api/doc/atlas-admin-api-v2/"
+    },
+    {
+      "claim": "MCP Server official documentation confirming availability",
+      "url": "https://www.mongodb.com/docs/mcp-server/"
+    },
+    {
+      "claim": "MCP Server tools enable AI agents to explore, query, and manage MongoDB",
+      "url": "https://www.mongodb.com/docs/mcp-server/tools/"
+    }
+  ]
+}

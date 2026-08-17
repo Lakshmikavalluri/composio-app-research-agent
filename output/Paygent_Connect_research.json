@@ -1,0 +1,14 @@
+{
+  "name": "Paygent Connect",
+  "category": "Finance and Fintech",
+  "website": "https://paygent.co.jp/",
+  "search_queries": [
+    "Paygent Connect official developer documentation API authentication OAuth",
+    "Paygent Connect official API documentation REST GraphQL SOAP",
+    "Paygent Connect official MCP server Model Context Protocol",
+    "Paygent Connect official API access developer credentials"
+  ],
+  "sources_found": 22,
+  "official_sources_fetched": 0,
+  "sources": []
+}

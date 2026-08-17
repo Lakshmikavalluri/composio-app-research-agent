@@ -1,0 +1,63 @@
+{
+  "name": "Clay",
+  "category": "Data, SEO and Scraping",
+  "description": "Clay provides a developer platform to programmatically search its GTM dataset, run reusable Clay logic (routines, workflows), and read table data via a public REST API, CLI, and MCP server.",
+  "auth_methods": [
+    "API key (clay-api-key header)",
+    "OAuth 2.0 authorization code flow with PKCE (browser or device flow)",
+    "Dynamic client registration for MCP (OAuth client credentials)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an API key themselves in Settings → Account → API keys (beta) and can register an OAuth client for MCP via the open Dynamic Client Registration endpoint without any manual approval.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.clay.com/routines/api"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Clay exposes a Model Context Protocol (MCP) server at https://api.clay.com/v3/mcp. Platforms can discover OAuth metadata, register a client via open DCR, obtain tokens, and call the MCP server to run searches, routines, and tools on behalf of a signed‑in Clay user.",
+    "evidence_url": "https://university.clay.com/docs/connect-to-clay-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Requests to the Clay Public API must include a Clay API key in the `clay-api-key` header.",
+      "url": "https://developers.clay.com/public-api/authentication"
+    },
+    {
+      "claim": "API keys are created by users under Settings → Account → API keys (beta).",
+      "url": "https://developers.clay.com/quickstart"
+    },
+    {
+      "claim": "CLI authentication uses browser‑based OAuth (or device flow) via `clay login`.",
+      "url": "https://developers.clay.com/concepts/cli-basics"
+    },
+    {
+      "claim": "Clay’s MCP server is reachable at https://api.clay.com/v3/mcp and uses the Model Context Protocol.",
+      "url": "https://university.clay.com/docs/connect-to-clay-mcp"
+    },
+    {
+      "claim": "Dynamic Client Registration (DCR) for MCP is open and requires no manual approval.",
+      "url": "https://university.clay.com/docs/connect-to-clay-mcp"
+    },
+    {
+      "claim": "The Public API provides endpoints for searches, routines, and (read‑only) tables.",
+      "url": "https://developers.clay.com/routines/api"
+    },
+    {
+      "claim": "Developers can run Clay‑managed functions and custom functions via POST /routines/{routine_id}/run.",
+      "url": "https://developers.clay.com/routines/api"
+    },
+    {
+      "claim": "CLI outputs JSON and exit codes suitable for agent tooling.",
+      "url": "https://developers.clay.com/concepts/cli-basics"
+    }
+  ]
+}

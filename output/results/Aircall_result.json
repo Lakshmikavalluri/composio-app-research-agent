@@ -1,0 +1,68 @@
+{
+  "name": "Aircall",
+  "category": "Communications and Messaging",
+  "description": "Aircall provides a REST API with Basic Authentication (API ID & token) and OAuth 2.0, webhooks for real‑time events, and an Everywhere SDK for embedding the workspace.",
+  "auth_methods": [
+    "Basic Authentication",
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate API ID and token directly from the Aircall Dashboard for private integrations (Basic Auth) without any review or partner approval. Private apps are created instantly via the dashboard. Public apps require the partner program, but a self‑serve path exists for private use.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "Webhooks",
+      "SDK"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.aircall.io/docs/introduction"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "The documentation includes a “Build for AI (MCP)” section with guidelines for creating MCP‑compliant tools for Aircall's AI Virtual Agent.",
+    "evidence_url": "https://developer.aircall.io/docs/best-practices"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Aircall supports Basic Authentication and OAuth for the REST API",
+      "url": "https://developer.aircall.io/docs/authentication"
+    },
+    {
+      "claim": "API credentials (API ID and token) are generated from the Aircall Dashboard",
+      "url": "https://developer.aircall.io/docs/your-first-api-call"
+    },
+    {
+      "claim": "Basic Authentication uses API ID and token (API keys)",
+      "url": "https://developer.aircall.io/docs/basic-authentication"
+    },
+    {
+      "claim": "Private apps use API keys and require no review or partner program",
+      "url": "https://developer.aircall.io/docs/public-vs-private-app"
+    },
+    {
+      "claim": "Public apps require joining the Aircall Technology Partner Program and use OAuth",
+      "url": "https://developer.aircall.io/docs/public-vs-private-app"
+    },
+    {
+      "claim": "Aircall offers a REST API, webhooks, and the Everywhere SDK as integration options",
+      "url": "https://developer.aircall.io/docs/introduction"
+    },
+    {
+      "claim": "Webhooks are created via POST /v1/webhooks and include a webhook token",
+      "url": "https://developer.aircall.io/docs/setup-webhooks"
+    },
+    {
+      "claim": "Guidelines for building MCP‑compliant integrations are provided",
+      "url": "https://developer.aircall.io/docs/best-practices"
+    },
+    {
+      "claim": "Aircall’s developer portal is official documentation",
+      "url": "https://developer.aircall.io/docs/introduction"
+    }
+  ]
+}

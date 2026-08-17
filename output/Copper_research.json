@@ -1,0 +1,238 @@
+{
+  "name": "Copper",
+  "category": "CRM and Sales",
+  "website": "https://copper.com/",
+  "search_queries": [
+    "Copper official developer documentation API authentication OAuth",
+    "Copper official API documentation REST GraphQL SOAP",
+    "Copper official MCP server Model Context Protocol",
+    "Copper official API access developer credentials"
+  ],
+  "sources_found": 21,
+  "official_sources_fetched": 8,
+  "sources": [
+    {
+      "title": "Overview - Copper Developer API",
+      "url": "https://developer.copper.com/introduction/oauth/index.html",
+      "author": "Copper",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "7de00993226d18a82adddcea0c26d609",
+        "results": [
+          {
+            "author": "Copper",
+            "favicon": "https://developer.copper.com/assets/images/favicon.ico",
+            "id": "https://developer.copper.com/introduction/oauth/index.html",
+            "image": "https://developer.copper.com/assets/images/Copper-icon-pink.svg",
+            "text": "Overview - Copper Developer API\n\nSkip to content\n\n# Authentication via OAuth2.0¶\n\n## 1. Introduction¶\n\nYou can now access the Copper Developer API via OAuth2.0. This authentication method is an alternative to Copper's legacy API Keys, and is particularly well-suited for third-party integrations looking to create a seamless and secure link between their users and Copper.\n\nOAuth2.0 offers several advantages over the API Key flow:\n\n- Authentication is open to all users, not just administrators\n- No need to generate and copy API keys from Copper to your application\n- Readily available client libraries help with smooth integration\n\n## 2. Prerequisites¶\n\nTo use OAuth2.0 with Copper, you must first register your application. This step protects requests from forgery and keeps your users secure.\n\nTo register your application, contact us. You will need to provide the name and purpose of your application as well as a URL to an HTTPS endpoint that will handle the secure callback.\n\nYou will receive two credentials,`client_id` and`client_secret`, required for all authorization flows.\n\n| Parameter | Description |\n| --- | --- |\n| client_id | A public alphanumeric string that uniquely identifies your application |\n| client_secret | A private alphanumeric secret that verifies your application's identity |\n| redirect_uri | The callback endpoint of your application (e.g.`https://yourapp.com/callback`) |\n\n## 3. Authorization Flow Overview¶\n\nCopper implements the commonly-used Authorization Code Grant flow:\n\n1. Your application initiates the authorization flow by directing the user to Copper's authorization endpoint\n2. The user then logs into their Copper account, and accepts the permission scopes requested by your application\n3. The user is then redirected back to your application with a temporary authorization code\n4. Lastly, your application exchanges this code for an access token, which can be used to query Developer API endpoints\n\nFor more details, click here.\n\n## 4. Quickstart Guide¶\n\nFollow our quickstart guide to get up and running quickly.\n\n## 5. Documentation¶\n\nThe detailed Copper authorization flow documentation can be found here.\n\n## 6. Access Token Management¶\n\nActive OAuth2.0 connections are shown in the Copper user interface, under Settings ➡ Integrations ➡ Active Integrations. This interface also lets users revoke their tokens.\n\nNote: account administrators may revoke tokens on behalf of other users\n\n## 7. Scopes¶\n\nScopes define specific permissions your application wants to obtain from the user. Currently, only the`developer/v1/all` scope is supported, which grants full read and modify access to the authenticated user's records. This scope is backward compatible with our legacy API Key authentication.\n\n| Scope | Permissions |\n| --- | --- |\n| developer/v1/all | Read and modify user records |\n\nNote: more granular scopes will be added in the future\n\n## 8. Client Libraries¶\n\nAlthough it's entirely feasible to implement the OAuth 2.0 flow through plain REST, it's advisable to leverage a library tailored to your chosen application language or framework.\n\n## 9. Resources¶\n\n- OAuth 2.0 Specification\n- RFC 6749 - The OAuth 2.0 Authorization Framework\n- OAuth 2.0 Best Practices",
+            "title": "Overview - Copper Developer API",
+            "url": "https://developer.copper.com/introduction/oauth/index.html"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.copper.com/introduction/oauth/index.html",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Overview - Copper Developer API",
+      "url": "https://developer.copper.com/introduction/authentication.html",
+      "author": "Copper",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "45984c172ee948857951270a44b09c26",
+        "results": [
+          {
+            "author": "Copper",
+            "favicon": "https://developer.copper.com/assets/images/favicon.ico",
+            "id": "https://developer.copper.com/introduction/authentication.html",
+            "image": "https://developer.copper.com/assets/images/Copper-icon-pink.svg",
+            "text": "Overview - Copper Developer API\n\nSkip to content\n\n# Authentication¶\n\nThere are two ways to access the Copper Developer API: API keys and OAuth2.0. API Keys are suitable for individual users, while OAuth2.0 is the preferred approach for partner integrations.\n\n## API Keys¶\n\nThe Dev API uses token based authentication. You have to include the token in the header of every request, along with the email address of the user who generated the token. Users can hold multiple valid tokens at the same time. Admins can see all user generated tokens and generate new ones.\n\nTo generate an API token, in the Copper web app go to System settings > API Keys and click the 'GENERATE API KEY' button. Copper allows you to label each key for its unique purpose. You'll need to generate an API key to make an API Request.\n\n## OAuth2.0¶\n\nClick here to get started.",
+            "title": "Overview - Copper Developer API",
+            "url": "https://developer.copper.com/introduction/authentication.html"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.copper.com/introduction/authentication.html",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Quickstart Guide - Copper Developer API",
+      "url": "https://developer.copper.com/introduction/oauth/quickstart.html",
+      "author": "Copper",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "5b720e74b4f304f61965f9ed69095b89",
+        "results": [
+          {
+            "author": "Copper",
+            "favicon": "https://developer.copper.com/assets/images/favicon.ico",
+            "id": "https://developer.copper.com/introduction/oauth/quickstart.html",
+            "image": "https://developer.copper.com/assets/images/Copper-icon-pink.svg",
+            "text": "Quickstart Guide - Copper Developer API\n\nSkip to content\n\n# OAuth2.0 Quickstart Guide¶\n\n## Introduction¶\n\nThis basic example demonstrates how to get started with Copper OAuth2.0. For a detailed documentation of each step, click here.\n\n## Prerequisites¶\n\n- Your application provides an HTTPS callback endpoint`redirect_uri` capable of receiving POST requests\n- You have registered your application and received your`client_id` and`client_secret` credentials\n\n## Integration¶\n\nOnce you have set up your`redirect_uri` and obtained a`client_id` and`client_secret`, you're ready to kick off the OAuth2.0 authorization process.\n\nStart by adding a form to your web application that makes a GET request to`https://app.copper.com/oauth/authorize`:\n\n```\n<form action=\"https://app.copper.com/oauth/authorize\" method=\"GET\">\n  <input type=\"hidden\" name=\"response_type\" value=\"code\">\n  <input type=\"hidden\" name=\"client_id\" value=\"{client_id}\">\n  <input type=\"hidden\" name=\"redirect_uri\" value=\"{redirect_uri}\">\n  <input type=\"hidden\" name=\"scope\" value=\"developer/v1/all\">\n  <button type=\"submit\">Integrate with Copper!</button>\n</form>\n\n```\n\nWhen the user submits this form, the authorization process begins. First, the user will be prompted to log in to their Copper account, followed by a request to authorize your application.\n\nOnce the user clicks \"Authorize\", they will be redirected back to your application's`redirect_uri` via a POST request. Use the`code` parameter supplied in the request body, and exchange it for an access token:\n\n```\ncurl -X POST \\\n  -H \"Content-Type: application/x-www-form-urlencoded\" \\\n  -d \"grant_type=authorization_code\" \\\n  -d \"code={code}\" \\\n  -d \"redirect_uri={redirect_uri}\" \\\n  -d \"client_id={client_id}\" \\\n  -d \"client_secret={client_secret}\" \\\n  https://app.copper.com/oauth/token\n\n```\n\nA successful response is a JSON document that looks like this:\n\n```\n{\n  \"access_token\": \"MTQ0NjJkZmQ5OTM2NDE1ZTZjNGZmZjI3\",\n  \"token_type\": \"Bearer\",\n  \"scope\": \"developer/v1/all\"\n}\n\n```\n\nExtract`access_token` and store it somewhere safe. You are now ready to make Dev API calls on behalf of the user by passing in`access_token` in an Authorization header!\n\n```\ncurl -H \"Authorization: Bearer {access_token}\" \\\n  https://api.copper.com/developer_api/v1/account\n\n```",
+            "title": "Quickstart Guide - Copper Developer API",
+            "url": "https://developer.copper.com/introduction/oauth/quickstart.html"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.copper.com/introduction/oauth/quickstart.html",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Getting started - Copper Developer API",
+      "url": "https://developer.copper.com/",
+      "author": "Copper",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "b580a16fc29e0b37e4b4e9276fb59c93",
+        "results": [
+          {
+            "author": "Copper",
+            "favicon": "https://developer.copper.com/assets/images/favicon.ico",
+            "id": "https://developer.copper.com/",
+            "image": "https://developer.copper.com/assets/images/Copper-icon-pink.svg",
+            "text": "Getting started - Copper Developer API\n\nSkip to content\n\n# Copper Developer API¶\n\nThe Copper Web API allows you to access and build your own applications that interact with Copper in more complex ways than the integrations we provide out of the box.\n\nThe Copper Developer API (\"Dev API\") provides a RESTful interface with JSON-formatted responses to access most Copper resources. We are continuously working on expanding our API functionality, so stay tuned!\n\n## Changelog 🆕¶\n\nWe have added a public changelog, please click here.\n\n## Domain Update ⚠️¶\n\nPlease note that we've recently updated our domain to reflect an earlier application rebranding.\n\nOur developer api can be found at`https://api.copper.com/developer_api/`, previously it was at`https://api.prosperworks.com/developer_api/`.\n\nWe are currently supporting auto-redirects for requests being made to the old domain and will continue to do so until early 2022.\n\nPlease update your Dev API requests with the new domain as soon as possible.\n\n## Change Policy¶\n\nOur Developer API Change Policy is available here.\n\nThis policy defines how we will continue to support and maintain this Developer API going forward.\n\n## Postman Resources¶\n\nTo easily interact with the Copper Developer API, you may download our:\n\n- Postman Collection\n- Postman Environment\n\n### Import the Collection¶\n\nTo import the collection, open Postman and click Import, then select \"Import From Link\"\n\nCopy & Paste the following link and press the \"Import\" button:\n\nhttps://developer.copper.com/download/copper_postman_collection.json\n\n### Import and Use the Environment¶\n\nTo import the environment, open Postman and click Import, then select \"Import From Link\"\n\nCopy & Paste the following link and press the \"Import\" button:\n\nhttps://developer.copper.com/download/copper_postman_environment.json\n\nAfter importing the environment, set it as your active environment in the top right-hand corner:",
+            "title": "Getting started - Copper Developer API",
+            "url": "https://developer.copper.com/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.copper.com/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fetch API User - Copper Developer API",
+      "url": "https://developer.copper.com/account-and-users/fetch-api-user.html",
+      "author": "Copper",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "2b6a4f47a635541780f1e21b97280f63",
+        "results": [
+          {
+            "author": "Copper",
+            "id": "https://developer.copper.com/account-and-users/fetch-api-user.html",
+            "image": "https://developer.copper.com/assets/images/Copper-icon-pink.svg",
+            "text": "Fetch API User - Copper Developer API\n\nSkip to content\n\n# Fetch API User¶\n\n`GET https://api.copper.com/developer_api/v1/users/me`\n\nThis endpoint returns details about a the current API user. This user owns the API key (or the OAuth access token) which was used to make the API call.\n\nThe response structure is identical to the Fetch User by ID endpoint.",
+            "title": "Fetch API User - Copper Developer API",
+            "url": "https://developer.copper.com/account-and-users/fetch-api-user.html"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.copper.com/account-and-users/fetch-api-user.html",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Developer resources and API | Copper Help Center",
+      "url": "https://support.copper.com/en/collections/9574908-developer-resources-and-api",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "c0d5e3ef3124450911c9c7c0b0aad520",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://intercom.help/copper-help-center/assets/favicon",
+            "id": "https://support.copper.com/en/collections/9574908-developer-resources-and-api",
+            "image": "https://downloads.intercomcdn.com/i/o/481541/402fa6c4bb6d9b58c7a83477/790631d5cc7e55ab5c094dd9035b60c2.png",
+            "text": "Developer resources and API | Copper Help Center\n\nCopyright (c) 2023, Intercom, Inc. (legal@intercom.io) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.Copyright (c) 2023, Intercom, Inc. (legal@intercom.io) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.\n\n# Developer resources and API\n\nBy Success1 author5 articles\n\nGenerating an API Key\n\nLearn more about Copper Webhooks\n\nAPI Docs and tips\n\nEmbedded Integration Recipe - Route Planner",
+            "title": "Developer resources and API | Copper Help Center",
+            "url": "https://support.copper.com/en/collections/9574908-developer-resources-and-api"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://support.copper.com/en/collections/9574908-developer-resources-and-api",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Generating an API Key | Copper Help Center",
+      "url": "https://support.copper.com/en/articles/8823347-generating-an-api-key",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "7946fb98276db962e43cab744ce7911f",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://intercom.help/copper-help-center/assets/favicon",
+            "id": "https://support.copper.com/en/articles/8823347-generating-an-api-key",
+            "image": "https://downloads.intercomcdn.com/i/o/481541/402fa6c4bb6d9b58c7a83477/790631d5cc7e55ab5c094dd9035b60c2.png",
+            "text": "Generating an API Key | Copper Help Center\n\nCopyright (c) 2023, Intercom, Inc. (legal@intercom.io) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.Copyright (c) 2023, Intercom, Inc. (legal@intercom.io) with Reserved Font Name \"Inter\". This Font Software is licensed under the SIL Open Font License, Version 1.1.\n\n# Generating an API Key\n\nGenerating an API Key\n\nWritten by Success at Copper\n\nMarch 19, 2025\n\nAPI Keys can be used to create, read, update, and delete data in Copper. Only Admin users are able to generate API Keys.\n\nTo generate an API Key...\n\nNavigate to Settings > Integrations > API Keys.\n\nClick the 'Generate API Key' button.\n\nOnce your API Key is produced, you'll be able to see when it was generated and give it a label to differentiate its usage from other API Keys you may generate in the future. This page will only show API Keys you've generated; each Admin user can generate their own. You can delete an API key at any time by clicking the trash can icon at the right:\n\nWe also have API documentation available for more advanced users. Note: For the Zapier integrations, please go to 'Settings' > 'Integrations,' and generate a token there.\n\nHave a question? Contact our Customer Success Team using the in-app chat 💬\n\n---\n\nRelated Articles\n\n- 🎥 Bulk edit Records\n- 🎥 Create, edit and apply Email Templates\n- FAQ's: The Chrome Extension for Gmail and Google Calendar\n- Email Click Tracking",
+            "title": "Generating an API Key | Copper Help Center",
+            "url": "https://support.copper.com/en/articles/8823347-generating-an-api-key"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://support.copper.com/en/articles/8823347-generating-an-api-key",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Best practices - Copper Developer API",
+      "url": "https://developer.copper.com/introduction/best_practices.html",
+      "author": "Copper",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "614db876093424a2c5e0995b302415f9",
+        "results": [
+          {
+            "author": "Copper",
+            "favicon": "https://developer.copper.com/assets/images/favicon.ico",
+            "id": "https://developer.copper.com/introduction/best_practices.html",
+            "image": "https://developer.copper.com/assets/images/Copper-icon-pink.svg",
+            "text": "Best practices - Copper Developer API\n\nSkip to content\n\n# Best practices¶\n\n## Date formats¶\n\nDate formats are in Unix Timestamp format and values are set and returned as 10 digit long integers (For example`{\"date_created\": 1483988828}`). There are a few notable exceptions, however. The \"close_date\" on Opportunities, Task Due Dates and Reminder dates, and custom date fields use an ISO`mm/dd/yyyy` format for setting and returning date values.\n\n## The API respects Team Permissions¶\n\nA user's access to records in Copper may be restricted by Team Permission settings. The Dev API respects team permissions. It is recommended to use the API credentials of an admin user when using the Dev API because Admins have unrestricted data access.\n\n## Create a Developer User¶\n\nIf you use the Dev API to create records in Copper, it is advisable to create a separate (non-personal) user just for integration purposes. Generate API credentials for this user and use those for integration. This way records created through the Dev API will be owned by this integration user and can be filtered accordingly.\n\n## Entity ID scopes¶\n\nUnique identifiers are unique within the scope of a single resource type. For example, a given identifier for a Lead will never be assigned to a different Lead, but a different resource such as a Person could use the same identifier.\n\n## File Upload¶\n\nCurrently, the Developer API does not allow for file uploads. There is a workaround available.\n\n1. Create a custom URL field.\n2. Upload your file to Google Drive.\n3. Push the created file link into your Copper custom URL field.",
+            "title": "Best practices - Copper Developer API",
+            "url": "https://developer.copper.com/introduction/best_practices.html"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.copper.com/introduction/best_practices.html",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

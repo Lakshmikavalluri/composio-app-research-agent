@@ -1,0 +1,58 @@
+{
+  "name": "Supabase",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Supabase provides a Management API to programmatically manage organizations and projects, and an OAuth 2.1 server that can act as an identity provider and supports the Model Context Protocol (MCP).",
+  "auth_methods": [
+    "Personal Access Token (PAT)",
+    "OAuth2"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate personal access tokens from their account page and obtain OAuth2 tokens via the standard OAuth flow without needing sales or admin approval.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Limited to management and authentication operations (organization/project management and OAuth 2.1 endpoints).",
+    "evidence_url": "https://supabase.com/docs/reference/api/introduction"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Supabase Auth can authenticate AI agents through the Model Context Protocol (MCP) with automatic OAuth discovery and client registration.",
+    "evidence_url": "https://supabase.com/docs/guides/auth/oauth-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Management API allows programmatic management of Supabase organizations and projects.",
+      "url": "https://supabase.com/docs/reference/api/introduction"
+    },
+    {
+      "claim": "All API requests require an access token in the Authorization header.",
+      "url": "https://supabase.com/docs/reference/api/introduction"
+    },
+    {
+      "claim": "Two ways to generate an access token: Personal Access Token (PAT) and OAuth2.",
+      "url": "https://supabase.com/docs/reference/api/introduction"
+    },
+    {
+      "claim": "Personal access tokens are generated via the account page.",
+      "url": "https://supabase.com/docs/reference/api/introduction"
+    },
+    {
+      "claim": "OAuth2 tokens are generated via the OAuth flow for third‑party applications.",
+      "url": "https://supabase.com/docs/reference/api/introduction"
+    },
+    {
+      "claim": "Supabase Auth can act as an OAuth 2.1 and OpenID Connect identity provider and supports MCP.",
+      "url": "https://supabase.com/docs/guides/auth/oauth-server"
+    },
+    {
+      "claim": "OAuth 2.1 server exposes standard endpoints (authorization, token, JWKS, discovery).",
+      "url": "https://supabase.com/docs/guides/auth/oauth-server/getting-started"
+    }
+  ]
+}

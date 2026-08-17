@@ -1,0 +1,58 @@
+{
+  "name": "Pylon",
+  "category": "Support and Helpdesk",
+  "description": "A support and helpdesk platform that provides a REST API for programmatic access and an MCP server to expose issues, accounts, and contacts to AI tools via OAuth.",
+  "auth_methods": [
+    "Bearer token",
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate an API token in the Pylon dashboard (Settings → API Tokens) and use it as a Bearer token for REST API calls. Creating a token requires an Admin role, but once an admin is present the process is fully self‑service. The MCP server uses OAuth 2.0, where the AI tool authenticates via the user’s Pylon account.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.usepylon.com/pylon-docs/developer"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Pylon provides an MCP server at https://mcp.usepylon.com that authenticates via OAuth 2.0 (AuthKit) and exposes read/write operations for issues, accounts, and contacts. Access is scoped to the authenticated user's permissions.",
+    "evidence_url": "https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp.md"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Pylon is a Support and Helpdesk platform.",
+      "url": "https://usepylon.com/"
+    },
+    {
+      "claim": "The Pylon API uses Bearer authentication (API token).",
+      "url": "https://docs.usepylon.com/pylon-docs/developer/api/authentication"
+    },
+    {
+      "claim": "API tokens are created in the Pylon dashboard under Settings → API Tokens; admin role required.",
+      "url": "https://support.usepylon.com/articles/4735104435-how-do-i-create-an-api-token"
+    },
+    {
+      "claim": "Pylon provides a comprehensive REST API covering accounts, issues, contacts, custom fields, tasks, knowledge base, etc.",
+      "url": "https://docs.usepylon.com/pylon-docs/developer"
+    },
+    {
+      "claim": "Pylon MCP server is available at https://mcp.usepylon.com, uses OAuth 2.0, and exposes issues, accounts, contacts.",
+      "url": "https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp.md"
+    },
+    {
+      "claim": "MCP authentication flow uses OAuth; API key authentication is not supported for MCP.",
+      "url": "https://support.usepylon.com/articles/2407390554-connecting-to-the-pylon-mcp-server"
+    },
+    {
+      "claim": "The API and MCP together provide a usable surface for building agent toolkits.",
+      "url": "https://docs.usepylon.com/pylon-docs/developer/api/authentication"
+    }
+  ]
+}

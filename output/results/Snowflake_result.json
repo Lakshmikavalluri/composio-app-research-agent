@@ -1,0 +1,52 @@
+{
+  "name": "Snowflake",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Snowflake is a cloud data platform that provides REST APIs (including the Snowflake SQL API) for accessing and managing data, supports OAuth, key‑pair, programmatic access token authentication, and offers a managed Model Context Protocol (MCP) server for AI agent integration.",
+  "auth_methods": [
+    "Key pair authentication",
+    "OAuth",
+    "Programmatic access token (PAT)",
+    "Workload identity federation"
+  ],
+  "self_serve": "Yes",
+  "self_serve_details": "Developers can create OAuth integrations, generate key‑pair credentials via the Snowflake CLI, and generate programmatic access tokens using ALTER USER ADD PROGRAMMATIC ACCESS TOKEN, all through Snowflake's own UI or SQL commands.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Limited to Snowflake REST endpoints (e.g., Snowflake SQL API) and SDKs listed in the API reference.",
+    "evidence_url": "https://docs.snowflake.com/en/developer-guide/sql-api"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Snowflake provides a managed Model Context Protocol (MCP) server that supports MCP revision 2025-11-25, enabling AI agents to securely retrieve data via standardized tool discovery and invocation.",
+    "evidence_url": "https://docs.snowflake.com/en/en/user-guide/snowflake-cortex/cortex-agents-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Supported authentication methods include key pair, OAuth, programmatic access token, and workload identity federation.",
+      "url": "https://docs.snowflake.com/en/en/developer-guide/snowflake-rest-api/authentication"
+    },
+    {
+      "claim": "Developers can create OAuth integrations and generate credentials themselves.",
+      "url": "https://docs.snowflake.com/en/en/developer-guide/snowflake-rest-api/authentication"
+    },
+    {
+      "claim": "Programmatic access tokens can be generated via ALTER USER ADD PROGRAMMATIC ACCESS TOKEN.",
+      "url": "https://docs.snowflake.com/en/en/sql-reference/sql/alter-user-add-programmatic-access-token"
+    },
+    {
+      "claim": "Snowflake offers a REST‑based SQL API for data access and manipulation.",
+      "url": "https://docs.snowflake.com/en/developer-guide/sql-api"
+    },
+    {
+      "claim": "Snowflake provides a managed MCP server supporting Model Context Protocol revision 2025-11-25.",
+      "url": "https://docs.snowflake.com/en/en/user-guide/snowflake-cortex/cortex-agents-mcp"
+    }
+  ]
+}

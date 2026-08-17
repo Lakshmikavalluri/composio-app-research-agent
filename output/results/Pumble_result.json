@@ -1,0 +1,67 @@
+{
+  "name": "Pumble",
+  "category": "Communications and Messaging",
+  "description": "Pumble is a team communication platform offering unlimited users, channels, message history and calls. It provides a REST‑based Integration API (with SDKs) for operations on users, channels, messages, files, calls, workspaces and apps, and an official Model Context Protocol (MCP) server to connect AI agents.",
+  "auth_methods": [
+    "token (access token)",
+    "x-app-token (app token)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate API keys directly in the Pumble UI (API addon) and create custom apps to obtain an App key, user token and bot token without contacting sales. The same UI steps are used to create an addon for MCP access.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDKs"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.pumble.com/#description/api-endpoints-usage"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Pumble provides an official MCP server (https://mcp.pumble.com/mcp) that lets third‑party AI agents (Claude, Gemini, Codex, etc.) perform actions such as sending messages, searching, scheduling, and reacting, based on the scopes granted to a custom app.",
+    "evidence_url": "https://pumble.com/help/integrations/automation-workflow-integrations/how-to-use-the-pumble-mcp-server/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Pumble offers a REST API with detailed endpoints for channels, messages, files, calls, users, workspaces, apps and OAuth2.",
+      "url": "https://docs.pumble.com/#description/api-endpoints-usage"
+    },
+    {
+      "claim": "Authentication requires a token header and an x-app-token header.",
+      "url": "https://docs.pumble.com/#description/api-endpoints-usage"
+    },
+    {
+      "claim": "Developers can generate an API key via the Pumble UI (API addon) and receive an ephemeral message containing the key.",
+      "url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"
+    },
+    {
+      "claim": "Creating a custom app (addon) provides an App key, user token and bot token needed for MCP access.",
+      "url": "https://pumble.com/help/integrations/automation-workflow-integrations/how-to-use-the-pumble-mcp-server/"
+    },
+    {
+      "claim": "Pumble officially provides an MCP server at https://mcp.pumble.com/mcp.",
+      "url": "https://pumble.com/help/integrations/automation-workflow-integrations/how-to-use-the-pumble-mcp-server/"
+    },
+    {
+      "claim": "MCP server enables AI agents to use tools such as add_reaction_to_message, create_channel, send_message, search_messages, etc., based on app scopes.",
+      "url": "https://pumble.com/help/integrations/automation-workflow-integrations/how-to-use-the-pumble-mcp-server/"
+    },
+    {
+      "claim": "The API reference lists client libraries (Node, Ruby, PHP, Python, etc.) indicating SDK support.",
+      "url": "https://docs.pumble.com/#description/api-endpoints-usage"
+    },
+    {
+      "claim": "Pumble’s API covers a wide range of resources (channels, messages, files, calls, users, workspaces, apps, OAuth2), indicating broad API breadth.",
+      "url": "https://docs.pumble.com/#description/api-endpoints-usage"
+    },
+    {
+      "claim": "No sales or enterprise gate is required to obtain API credentials; the process is performed entirely within the product UI.",
+      "url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"
+    }
+  ]
+}

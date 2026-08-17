@@ -1,0 +1,70 @@
+{
+  "name": "Plaid",
+  "category": "Finance and Fintech",
+  "description": "Plaid provides APIs and tools to access users' financial data, offering products such as Auth, Balance, Transactions, Identity, Investments, Liabilities, and more.",
+  "auth_methods": [
+    "API keys (client_id and secret in headers or body)",
+    "OAuth 2.0 client_credentials grant"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can sign up on the Plaid Dashboard, obtain client_id and secret, and create OAuth tokens via the /oauth/token endpoint without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad (covers Auth, Balance, Transactions, Investments, Liabilities, Identity, Enrich, Payments, etc.)",
+    "evidence_url": "https://plaid.com/docs/api/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Plaid hosts a Dashboard MCP server (https://api.dashboard.plaid.com/mcp/) that provides production diagnostics and analytics tools such as plaid_debug_item and plaid_get_link_analytics.",
+    "evidence_url": "https://plaid.com/docs/resources/mcp/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Plaid provides APIs for financial data access",
+      "url": "https://plaid.com/docs/"
+    },
+    {
+      "claim": "Plaid API is JSON over HTTP (REST)",
+      "url": "https://plaid.com/docs/api/"
+    },
+    {
+      "claim": "Plaid offers official client libraries for Node, Python, Ruby, Java, Go",
+      "url": "https://plaid.com/docs/api/libraries/"
+    },
+    {
+      "claim": "Plaid supports OAuth 2.0 client_credentials grant for MCP access",
+      "url": "https://plaid.com/docs/api/oauth/"
+    },
+    {
+      "claim": "Plaid Dashboard allows self‑serve account creation and API key retrieval",
+      "url": "https://plaid.com/docs/api/"
+    },
+    {
+      "claim": "Dashboard MCP server is a remote MCP server hosted by Plaid",
+      "url": "https://plaid.com/docs/resources/mcp/"
+    },
+    {
+      "claim": "Dashboard MCP server provides tools like plaid_debug_item, plaid_get_link_analytics, etc.",
+      "url": "https://plaid.com/docs/resources/mcp/"
+    },
+    {
+      "claim": "Plaid CLI provides command‑line access to the API for developers and AI agents",
+      "url": "https://plaid.com/docs/resources/cli/"
+    },
+    {
+      "claim": "Plaid supports many products (Auth, Balance, Transactions, Investments, Liabilities, Identity, Enrich, Payments, etc.)",
+      "url": "https://plaid.com/docs/"
+    },
+    {
+      "claim": "Self‑serve OAuth token creation via /oauth/token endpoint",
+      "url": "https://plaid.com/docs/api/oauth/"
+    }
+  ]
+}

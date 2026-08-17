@@ -1,0 +1,24 @@
+{
+  "name": "NotebookLM",
+  "category": "AI, Research and Media-native",
+  "description": "Unknown",
+  "auth_methods": [],
+  "self_serve": "Unknown",
+  "self_serve_details": "",
+  "api_surface": {
+    "type": [],
+    "breadth": "Unknown",
+    "evidence_url": ""
+  },
+  "mcp": {
+    "status": "Unknown",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Unknown",
+    "main_blocker": ""
+  },
+  "evidence": []
+}

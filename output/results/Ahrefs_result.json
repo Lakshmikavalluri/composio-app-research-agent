@@ -1,0 +1,70 @@
+{
+  "name": "Ahrefs",
+  "category": "Data, SEO and Scraping",
+  "description": "Access Ahrefs marketing and search data through our APIs and developer tools to build custom integrations and workflows.",
+  "auth_methods": [
+    "OAuth 2.0 (Authorization Code Flow with PKCE)",
+    "API Key"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can create an OAuth client (client_id and client_secret) and API keys in the Ahrefs Connect section of their Account Settings, and can test OAuth flows and make free test requests without an Enterprise plan. However, to activate a production integration for live users an Ahrefs Enterprise subscription is required.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.ahrefs.com/en/api/reference/site-explorer"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Ahrefs provides an official MCP server at https://api.ahrefs.com/mcp/mcp, which can be added to AI assistants such as Claude and ChatGPT using an API‑Key authentication header.",
+    "evidence_url": "https://docs.ahrefs.com/mcp/docs/copilot-studio"
+  },
+  "buildability": {
+    "verdict": "Partially",
+    "main_blocker": "Activation of a production integration requires an Ahrefs Enterprise subscription."
+  },
+  "evidence": [
+    {
+      "claim": "Ahrefs offers APIs and developer tools for building custom integrations and workflows.",
+      "url": "https://docs.ahrefs.com/"
+    },
+    {
+      "claim": "All API calls require OAuth 2.0 Authorization Code Flow with PKCE.",
+      "url": "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md"
+    },
+    {
+      "claim": "MCP server uses API Key authentication via an Authorization header.",
+      "url": "https://docs.ahrefs.com/mcp/docs/copilot-studio"
+    },
+    {
+      "claim": "Client ID and client secret are obtained from the Ahrefs Connect section in Account Settings.",
+      "url": "https://docs.ahrefs.com/ahrefs-connect/docs/oauth-guide.md"
+    },
+    {
+      "claim": "Developers can test OAuth flows and make free test requests without an Enterprise plan.",
+      "url": "https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works"
+    },
+    {
+      "claim": "An Ahrefs Enterprise subscription is required to activate a new integration in production.",
+      "url": "https://docs.ahrefs.com/ahrefs-connect/docs/how-it-works"
+    },
+    {
+      "claim": "Ahrefs provides a REST API with many endpoints across Site Explorer, Keywords Explorer, Web Analytics, etc.",
+      "url": "https://docs.ahrefs.com/en/api/reference/site-explorer"
+    },
+    {
+      "claim": "Ahrefs has an official MCP server at https://api.ahrefs.com/mcp/mcp.",
+      "url": "https://docs.ahrefs.com/mcp/docs/copilot-studio"
+    },
+    {
+      "claim": "The MCP server is described in Ahrefs blog as an official Ahrefs MCP server that integrates with Claude and ChatGPT.",
+      "url": "https://ahrefs.com/blog/what-is-mcp-server/"
+    },
+    {
+      "claim": "Production activation of an Ahrefs Connect integration requires an Enterprise subscription, which is a gating factor for full deployment.",
+      "url": "https://docs.ahrefs.com/en/ahrefs-connect/docs/approval-process"
+    }
+  ]
+}

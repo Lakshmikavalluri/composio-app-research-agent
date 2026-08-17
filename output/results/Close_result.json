@@ -1,0 +1,66 @@
+{
+  "name": "Close",
+  "category": "CRM and Sales",
+  "description": "Close provides a RESTful API for accessing CRM data such as leads, contacts, opportunities, activities, custom fields, webhooks and event logs.",
+  "auth_methods": [
+    "API Keys",
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "API keys can be created in Settings → Developer → API Keys (see \"Creating an API key\" section). OAuth applications can be created via the \"Create OAuth Apps\" documentation page.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.close.com/api/overview"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Close provides an MCP server at https://mcp.close.com/mcp with HTTP Streamable transport and OAuth 2.0 Dynamic Client Registration support.",
+    "evidence_url": "https://help.close.com/docs/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Close API uses REST conventions with a base URL https://api.close.com/api/v1",
+      "url": "https://developer.close.com/api/overview"
+    },
+    {
+      "claim": "Authentication supports API Keys (HTTP Basic) and OAuth 2.0",
+      "url": "https://developer.close.com/api/overview"
+    },
+    {
+      "claim": "API keys can be created in Settings → Developer → API Keys",
+      "url": "https://help.close.com/docs/api-keys-oauth"
+    },
+    {
+      "claim": "OAuth apps can be created via the Create OAuth Apps documentation",
+      "url": "https://help.close.com/docs/create-oauth-apps"
+    },
+    {
+      "claim": "Close publishes an OpenAPI spec at https://api.close.com/api/openapi.json",
+      "url": "https://developer.close.com/api/overview"
+    },
+    {
+      "claim": "API provides resources for Leads, Contacts, Opportunities, Activities, Custom Fields, Webhooks, Event Log, Advanced Filtering, Export, etc.",
+      "url": "https://developer.close.com/api/overview"
+    },
+    {
+      "claim": "Close offers an MCP server at https://mcp.close.com/mcp with HTTP Streamable and OAuth 2.0 DCR support",
+      "url": "https://help.close.com/docs/mcp-server"
+    },
+    {
+      "claim": "MCP server is officially provided by Close (described as \"Close MCP Server\")",
+      "url": "https://help.close.com/docs/mcp-server"
+    },
+    {
+      "claim": "SDK code examples (Python, JavaScript, Go, Ruby, Java, PHP, C#) are provided for API endpoints",
+      "url": "https://developer.close.com/api/resources/events/get"
+    }
+  ]
+}

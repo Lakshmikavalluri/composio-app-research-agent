@@ -1,0 +1,72 @@
+{
+  "name": "Asana",
+  "category": "Productivity and Project Management",
+  "description": "Asana provides a RESTful API that gives programmatic access to the Asana work graph, allowing creation, reading, updating, and deleting of tasks, projects, portfolios, users, and many other resources.",
+  "auth_methods": [
+    "Personal Access Token",
+    "Service Account",
+    "OAuth 2.0",
+    "OpenID Connect"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an app in the Asana developer console to obtain a client ID and client secret for OAuth, and can generate personal access tokens (PATs) directly from the developer console. No sales or support contact is required for these credentials. Service Accounts require Enterprise tier admin privileges, but the standard OAuth and PAT flows are fully self‑service.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Extensive",
+    "evidence_url": "https://developers.asana.com/docs/oauth-scopes"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Asana offers a Model Context Protocol (MCP) server at https://mcp.asana.com/v2/mcp that enables AI assistants and other applications to read and write Asana data via the MCP standard.",
+    "evidence_url": "https://developers.asana.com/docs/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Asana name and category",
+      "url": "https://developers.asana.com/"
+    },
+    {
+      "claim": "API is RESTful and provides comprehensive endpoints for tasks, projects, etc.",
+      "url": "https://developers.asana.com/docs/oauth-scopes"
+    },
+    {
+      "claim": "Authentication options include Personal Access Token, Service Account, OAuth 2.0, OpenID Connect",
+      "url": "https://developers.asana.com/docs/authentication"
+    },
+    {
+      "claim": "OAuth apps can be created in the developer console (self‑service)",
+      "url": "https://developers.asana.com/docs/oauth"
+    },
+    {
+      "claim": "Personal Access Tokens can be generated from the developer console (self‑service)",
+      "url": "https://developers.asana.com/docs/personal-access-token"
+    },
+    {
+      "claim": "Service Accounts are an Enterprise feature created by super admins",
+      "url": "https://developers.asana.com/docs/authentication"
+    },
+    {
+      "claim": "MCP server is provided by Asana at https://mcp.asana.com/v2/mcp",
+      "url": "https://developers.asana.com/docs/mcp-server"
+    },
+    {
+      "claim": "MCP server documentation is official Asana developer documentation",
+      "url": "https://developers.asana.com/docs/mcp-server"
+    },
+    {
+      "claim": "API surface includes many endpoints across objects (tasks, projects, portfolios, etc.)",
+      "url": "https://developers.asana.com/docs/oauth-scopes"
+    },
+    {
+      "claim": "Quick‑start guide shows how to make REST calls using PATs",
+      "url": "https://developers.asana.com/docs/quick-start"
+    }
+  ]
+}

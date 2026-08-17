@@ -1,0 +1,14 @@
+{
+  "name": "Ecwid",
+  "category": "Ecommerce",
+  "website": "https://api-docs.ecwid.com/",
+  "search_queries": [
+    "Ecwid official developer documentation API authentication OAuth",
+    "Ecwid official API documentation REST GraphQL SOAP",
+    "Ecwid official MCP server Model Context Protocol",
+    "Ecwid official API access developer credentials"
+  ],
+  "sources_found": 26,
+  "official_sources_fetched": 0,
+  "sources": []
+}

@@ -1,0 +1,63 @@
+{
+  "name": "QuickBooks",
+  "category": "Finance and Fintech",
+  "description": "QuickBooks Online Accounting API provides REST and GraphQL endpoints to access accounting data, supports a wide range of operations (CRUD, batch, query, change data capture) and integrates with OAuth 2.0 and OpenID Connect for authentication.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "OpenID Connect"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers sign up for an Intuit Developer account, create an app in the developer portal, obtain a client ID and client secret, configure redirect URIs, and use sandbox companies for testing—all without contacting sales or support.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL"
+    ],
+    "breadth": "Extensive",
+    "evidence_url": "https://developer.intuit.com/app/developer/qbo/docs/learn/explore-the-quickbooks-online-api"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "QuickBooks uses OAuth 2.0 and OpenID Connect for authorization and authentication.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization"
+    },
+    {
+      "claim": "Developers can create an app, obtain client ID/secret, and set redirect URIs via the Intuit Developer portal.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/start-developing-your-app"
+    },
+    {
+      "claim": "The QuickBooks Online Accounting API supports REST architecture.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/learn/explore-the-quickbooks-online-api"
+    },
+    {
+      "claim": "The QuickBooks Online Accounting API also supports GraphQL.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/develop-with-graphql/graphql-api"
+    },
+    {
+      "claim": "SDKs and sample code are provided for .NET, Java, PHP, Node.js, Python, and Ruby to simplify integration.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization"
+    },
+    {
+      "claim": "Developers can practice the OAuth flow using the OAuth 2.0 Playground without writing production code.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0-playground"
+    },
+    {
+      "claim": "The API Explorer lists all entities, fields, and operations for the REST API.",
+      "url": "https://developer.intuit.com/app/developer/qbo/docs/get-started/get-started-with-the-api-explorer"
+    },
+    {
+      "claim": "No evidence of a Model Context Protocol (MCP) server is present in the supplied documentation.",
+      "url": ""
+    }
+  ]
+}

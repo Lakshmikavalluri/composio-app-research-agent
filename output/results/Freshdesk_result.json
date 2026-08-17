@@ -1,0 +1,58 @@
+{
+  "name": "Freshdesk",
+  "category": "Support and Helpdesk",
+  "description": "Freshdesk is a cloud‑based helpdesk platform offering ticketing, contact, agent, company, and forum management via a comprehensive REST API.",
+  "auth_methods": [
+    "API key",
+    "Username/password"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can obtain an API key from their Freshdesk profile settings (admin role) and access public API documentation without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Extensive (tickets, users, agents, companies, forums, discussions, attachments, etc.)",
+    "evidence_url": "https://developer.freshdesk.com/api/v1/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Freshdesk provides a Model Context Protocol (MCP) server that lets AI tools (e.g., Claude, Cursor) securely interact with Freshdesk via its public APIs. Authentication for MCP is API‑key only. The integration is in beta, available through an Early Access Program for Enterprise customers and requires contacting a technical account manager.",
+    "evidence_url": "https://support.freshdesk.com/support/solutions/articles/50000012670-model-context-protocol-mcp-integration-in-freshdesk-eap-"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Freshdesk offers a REST API with endpoints for tickets, users, agents, companies, forums, and more.",
+      "url": "https://developer.freshdesk.com/api/v1/"
+    },
+    {
+      "claim": "Authentication can be performed using an API key or a username/password combination.",
+      "url": "https://support.freshdesk.com/support/solutions/articles/225435-where-can-i-find-my-api-key-"
+    },
+    {
+      "claim": "API keys are available in the user’s profile settings for administrators.",
+      "url": "https://support.freshdesk.com/support/solutions/articles/225435-where-can-i-find-my-api-key-"
+    },
+    {
+      "claim": "Public API documentation is accessible online.",
+      "url": "https://support.freshdesk.com/support/solutions/articles/228991-where-do-i-find-the-documentation-for-api-"
+    },
+    {
+      "claim": "Freshdesk provides a Model Context Protocol (MCP) server for AI tool integration, using API‑key authentication only.",
+      "url": "https://support.freshdesk.com/support/solutions/articles/50000012670-model-context-protocol-mcp-integration-in-freshdesk-eap-"
+    },
+    {
+      "claim": "MCP integration is in beta, available via Early Access Program for Enterprise plan customers and requires contacting a technical account manager.",
+      "url": "https://support.freshdesk.com/support/solutions/articles/50000012670-model-context-protocol-mcp-integration-in-freshdesk-eap-"
+    },
+    {
+      "claim": "API Actions in Freshdesk can use either a REST endpoint or a configured MCP server.",
+      "url": "https://support.freshdesk.com/support/solutions/articles/50000011661-api-actions-library-in-freshdesk"
+    }
+  ]
+}

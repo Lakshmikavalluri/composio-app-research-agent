@@ -1,0 +1,48 @@
+{
+  "name": "Mermaid CLI",
+  "category": "AI, Research and Media-native",
+  "description": "Command line interface for the Mermaid diagram library that converts Mermaid definition files to SVG/PNG/PDF and provides a Node.js API.",
+  "auth_methods": [],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can obtain and use the tool themselves by installing via npm (`npm install -g @mermaid-js/mermaid-cli`), Docker images, or building from source without any payment or approval process.",
+  "api_surface": {
+    "type": [
+      "CLI",
+      "Node.js API"
+    ],
+    "breadth": "Limited",
+    "evidence_url": "https://github.com/mermaid-js/mermaid-cli?tab=readme-ov-file"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "The official Mermaid CLI repository does not provide a Model Context Protocol (MCP) server. Separate community projects implement MCP for Mermaid, but they are not part of the official CLI.",
+    "evidence_url": "https://github.com/mermaid-js/mermaid-cli"
+  },
+  "buildability": {
+    "verdict": "Partially",
+    "main_blocker": "No remote or web API is provided; interaction is limited to local CLI/Node.js calls, which restricts practical integration for agent toolkits that require network-accessible endpoints."
+  },
+  "evidence": [
+    {
+      "claim": "Mermaid CLI is a command‑line tool with no authentication requirements.",
+      "url": "https://github.com/mermaid-js/mermaid-cli?tab=readme-ov-file"
+    },
+    {
+      "claim": "Installation can be performed via npm, Docker, or building from source, allowing self‑serve access.",
+      "url": "https://github.com/mermaid-js/mermaid-cli?tab=readme-ov-file"
+    },
+    {
+      "claim": "Provides a Node.js API (`run` function) in addition to the CLI.",
+      "url": "https://github.com/mermaid-js/mermaid-cli?tab=readme-ov-file"
+    },
+    {
+      "claim": "The official repository does not mention or include an MCP server.",
+      "url": "https://github.com/mermaid-js/mermaid-cli"
+    },
+    {
+      "claim": "Lack of a remote/web API limits integration for agent toolkits.",
+      "url": "https://github.com/mermaid-js/mermaid-cli?tab=readme-ov-file"
+    }
+  ]
+}

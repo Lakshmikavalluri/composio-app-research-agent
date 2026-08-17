@@ -1,0 +1,53 @@
+{
+  "name": "PitchBook",
+  "category": "Finance and Fintech",
+  "description": "PitchBook provides a Direct Data API (RESTful JSON) for on‑demand private market data and an MCP server for tool integration. Access requires a seat‑based, unlimited, trial, or enterprise partner license.",
+  "auth_methods": [
+    "OAuth"
+  ],
+  "self_serve": "Gated",
+  "self_serve_details": "Access to the Direct Data API and Premium Connector requires a seat‑based, unlimited, trial, or enterprise partner license and must be enabled by contacting a PitchBook account manager or partner representative (e.g., Rogo representative).",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Limited",
+    "evidence_url": "https://pitchbook.com/blog/what-is-direct-data"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "PitchBook hosts an MCP Proxy server (Model Context Protocol) that provides secure access via OAuth login with Okta.",
+    "evidence_url": "https://mcp-proxy-external.pitchbook.com/"
+  },
+  "buildability": {
+    "verdict": "Partially",
+    "main_blocker": "API and MCP access are gated behind licensing and require coordination with PitchBook sales or partner representatives to obtain credentials."
+  },
+  "evidence": [
+    {
+      "claim": "PitchBook offers a RESTful JSON Direct Data API for on‑demand data.",
+      "url": "https://pitchbook.com/blog/what-is-direct-data"
+    },
+    {
+      "claim": "The Direct Data API requires a license (seat‑based, unlimited, trial, or enterprise) and activation by PitchBook support.",
+      "url": "https://pitchbook.com/help/pitchbook-premium-connector-rogo"
+    },
+    {
+      "claim": "PitchBook Premium Connector access requires a seat‑based, unlimited, trial license or enterprise partner license.",
+      "url": "https://pitchbook.com/help/pitchbook-premium-connector-rogo"
+    },
+    {
+      "claim": "MCP Proxy server provides Model Context Protocol access with OAuth login via Okta.",
+      "url": "https://mcp-proxy-external.pitchbook.com/"
+    },
+    {
+      "claim": "OAuth is used for authentication to PitchBook services (MCP and Salesforce plugin).",
+      "url": "https://mcp-proxy-external.pitchbook.com/"
+    },
+    {
+      "claim": "Salesforce plugin setup requires setting up OAuth credentials through PitchBook platform.",
+      "url": "https://pitchbook.com/help/installing-salesforce-plugin-lightning"
+    }
+  ]
+}

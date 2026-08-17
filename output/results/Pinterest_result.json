@@ -1,0 +1,41 @@
+{
+  "name": "Pinterest",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "Pinterest API v5 provides REST endpoints for managing pins, boards, ads, catalogs, and analytics. Access is granted via OAuth 2.0 after submitting an app request for trial or standard access.",
+  "auth_methods": [
+    "OAuth 2.0"
+  ],
+  "self_serve": "Gated",
+  "self_serve_details": "Developers create a business account, verify email, accept Developer Terms, and submit a request for trial access via the My Apps page. Applications are reviewed each business day and approved or denied before API credentials (app ID and secret) are provided.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.pinterest.com/docs/developer-tools/sandbox/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No evidence of a Model Context Protocol (MCP) server or implementation is present in the provided documentation.",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "App must be approved (trial or standard access) before credentials can be used."
+  },
+  "evidence": [
+    {
+      "claim": "OAuth 2.0 authentication flow is required",
+      "url": "https://developers.pinterest.com/docs/getting-started/authentication/"
+    },
+    {
+      "claim": "Developers submit a request for trial access and it is reviewed each business day",
+      "url": "https://developers.pinterest.com/docs/getting-started/authentication/"
+    },
+    {
+      "claim": "API provides extensive REST endpoints for pins, boards, ads, catalogs, etc.",
+      "url": "https://developers.pinterest.com/docs/developer-tools/sandbox/"
+    }
+  ]
+}

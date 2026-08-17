@@ -1,0 +1,489 @@
+{
+  "name": "Magento (Adobe Commerce)",
+  "category": "Ecommerce",
+  "website": "https://developer.adobe.com/commerce/",
+  "search_queries": [
+    "Magento (Adobe Commerce) official developer documentation API authentication OAuth",
+    "Magento (Adobe Commerce) official API documentation REST GraphQL SOAP",
+    "Magento (Adobe Commerce) official MCP server Model Context Protocol",
+    "Magento (Adobe Commerce) official API access developer credentials"
+  ],
+  "sources_found": 25,
+  "official_sources_fetched": 17,
+  "sources": [
+    {
+      "title": "Authentication in Adobe Commerce as a Cloud Service",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/authentication/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "b6aa69b6eae059960624aeb426a27994",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/rest/authentication/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "Authentication in Adobe Commerce as a Cloud Service\n\n```\ndata-src=../../includes/saas-only.md\n\n```\n\n# REST Authentication in Adobe Commerce as a Cloud Service\n\nAdobe Commerce as a Cloud Service REST API authentication is handled through Adobe's Identity Management System (IMS) through standardized OAuth 2 protocols. This authentication system supports both interactive user-based workflows and automated server-to-server integrations, ensuring secure and appropriate access for different use cases. The traditional admin and integration token generation methods is not supported in SaaS environments. Instead, you must obtain an IMS admin token through OAuth authentication.\n\nThe following types of authentication are available for Adobe Commerce as a Cloud Service REST APIs:\n\nServer-to-server authentication - Choose this flow for automated, system-to-system integrations that do not require user interaction, such as background jobs, integrations, and scripts.\n\nUser authentication - Choose this flow when API operations must be performed by an admin user according to their permissions, such as when actions must be attributed to a specific admin user.\n\nSee Authentication in the Get Started guide for information about the authentication methods available on other versions of Adobe Commerce.\n\n## Server-to-server authentication\n\nServer-to-server authentication enables automated systems to interact with Commerce APIs without user intervention. This method uses technical account credentials to obtain access tokens directly, making it perfect for background processes, scheduled tasks, and system integrations that need to operate independently.\n\nKey benefits of this approach include:\n\n- Non-interactive authentication for automated processes\n- Obtain a new access token as needed using client credentials\n- Ideal for headless and backend integrations\n- Support for system-wide permissions and access control\n\nFor detailed steps, see the server-to-server Authentication Guide.\n\n## User authentication\n\nThe user authentication flow provides a secure, OAuth-based workflow where users authenticate through Adobe IMS, ensuring credentials are never directly handled by your application.\n\nKey benefits of this approach include:\n\n- Direct integration with Adobe's secure authentication interface\n- Automatic handling of user permissions based on Adobe Commerce Admin role\n- Support for interactive workflows in admin applications\n- Token refresh capabilities for extended sessions\n- Compliance with OAuth 2 security standards\n\nFor detailed steps, see the User Authentication Guide.\n\n## Getting started\n\nThe following concepts apply to both authentication flows and are important for successful integration:\n\nPrerequisites:\n\nEnvironment preparation:\n\n- - Adobe Commerce as a Cloud Service license\n- Adobe Developer Console access\n- Understanding of OAuth 2\n- - Development environment\n- Adobe Developer Console project configuration\n- API testing tools\n\n## Access tokens\n\n- Use the bearer token type for API authorization\n- Include your access token in the Authorization header of REST API requests\n- Familiarize yourself with token lifecycle management and renewal processes\n- Review security considerations and best practices for token storage\n\n## Scopes\n\nThe following permission scopes are required for Adobe Commerce as a Cloud Service REST API access:\n\n- `AdobeID`\n- `openid`\n- `email`\n- `profile`\n- `additional_info.roles`\n- `additional_info.projectedProductContext`\n- `commerce.accs`",
+            "title": "Authentication in Adobe Commerce as a Cloud Service",
+            "url": "https://developer.adobe.com/commerce/webapi/rest/authentication/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/rest/authentication/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "OAuth-Based Authentication",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "76ac6e3e5e2a092a739b32b612d03c7e",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth",
+            "image": "https://developer.adobe.com/commerce/webapi/get-started/authentication/media_14a79182b0941712161aae1cf5508238c4aa25d0c.png?width=1200&format=pjpg&optimize=medium",
+            "text": "OAuth-Based Authentication\n\n```\ndata-src=../../includes/paas-only.md\n\n```\n\n# OAuth-based authentication\n\n```\ndata-variant=info\n\n```\n\n```\ndata-slots=text\n\n```\n\nThis topic is for Platform-as-a-Service (PaaS) customers only. Adobe Commerce Cloud Services customers must refer to REST Authentication for details on authentication.\n\nOAuth authentication with Adobe Commerce and Magento Open Source is based on OAuth 1.0a, an open standard for secure API authentication. OAuth is a token-passing mechanism that allows a system to control which third-party applications have access to internal data without revealing or storing any user IDs or passwords.\n\nIn Commerce, a third-party application that uses OAuth for authentication is called an integration. An integration defines which resources the application can access. The application can be granted access to all resources or a customized subset of resources.\n\nAs the process of registering the integration proceeds, Commerce creates the tokens that the application needs for authentication. It first creates a request token. This token is short-lived and must be exchanged for an access token. Access tokens are long-lived and will not expire unless the merchant revokes access from the application.\n\n## OAuth overview\n\nThe following diagram shows the OAuth authentication process. Each step is described further.\n\nCreate an integration. The merchant creates an integration from Admin. Commerce generates a consumer key and a consumer secret.\n\nActivate the integration. The OAuth process begins when the merchant activates the integration. Magento sends the OAuth consumer key and secret, an OAuth verifier, and the store URL to the external application via HTTPS post to the page defined in the Callback Link field in Admin. See Activate an integration for more information.\n\nProcess activation information. The integrator must store the activation information received in step 2. These parameters will be used to ask for tokens.\n\nCall the application's login page. Commerce calls the page defined in the Identity Link field in Admin.\n\nMerchant logs in to the external application. If the login is successful, the application returns to the location specified in the call. The login page is dismissed.\n\nAsk for a request token. The application uses the`POST /oauth/token/request` REST API to ask for a request token. The`Authorization` header includes the consumer key and other information. See Get a request token for details about this token request.\n\nSend the request token. Commerce returns a request token and request token secret.\n\nAsk for an access token. The application uses the`POST /oauth/token/access` REST API to ask for an access token. The`Authorization` header includes the request token and other information. See Get an access token for details about this token request.\n\nCommerce sends the access token. If this request is successful, Magento returns an access token and access token secret.\n\nThe application can access Magento resources. All requests sent to Commerce must use the full set of request parameters in`Authorization` header. See Access the web APIs for more information.\n\n## Activate an integration\n\nThe integration must be configured from the Admin (System > Extensions > Integrations). The configuration includes a callback URL and an identity link URL. The callback URL specifies where OAuth credentials can be sent when using OAuth for token exchange. The identity link points to the login page of the third-party application that is integrating with Commerce.\n\nA merchant can choose to select Save and Activate when the integration is created. Alternatively, the merchant can click on Activate against a previously saved integration from the Integration grid.\n\nWhen the integration is created, Commerce generates a consumer key and a consumer secret.\n\nActivating the integration submits the credentials to the endpoint specified when creating the Integration. An HTTP POST from Commerce to the Integration endpoint will contain these attributes:\n\n- `store_base_url` For example,`http://my-store.com/`.\n- `oauth_verifier`\n- `oauth_consumer_key`\n- `oauth_consumer_secret`\n\nIntegrations use the`oauth_consumer_key` key to get a request token and the`oauth_verifier` to get an access token.\n\n## OAuth handshake details\n\nThe process of completing the OAuth handshake requires that you\n\n- Get a request token\n- Get an access token\n\nThis process is known as a 2-legged OAuth handshake.\n\n### Get a request token\n\nA request token is a temporary token that the user exchanges for an access token. Use the following API to get a request token from Commerce:\n\n`POST /oauth/token/request`\n\nYou must include these request parameters in the`Authorization` header in the call:\n\nParameter\n\nDescription\n\n`oauth_consumer_key`\n\nThe consumer key is generated when you create the integration.\n\n`oauth_signature_method`\n\nThe name of the signature method used to sign the request. Must be the value`HMAC-SHA256`.\n\n`oauth_signature`\n\nA generated value (signature)\n\n`oauth_nonce`\n\nA random value that is uniquely generated by the application.\n\n`oauth_timestamp`\n\nA positive integer, expressed in the number of seconds since January 1, 1970 00:00:00 GMT.\n\n`oauth_version`\n\nThe OAuth version.\n\nThe response contains these fields:\n\n- `oauth_token`. The token to be used when requesting an access token.\n- `oauth_token_secret`. A secret value that establishes ownership of the token.\n\nA valid response looks like this:\n\n`oauth_token=4cqw0r7vo0s5goyyqnjb72sqj3vxwr0h&oauth_token_secret=rig3x3j5a9z5j6d4ubjwyf9f1l21itrr`\n\n### Get an access token\n\nThe request token must be exchanged for an access token. Use the following API to get an access token from Commerce:\n\n`POST /oauth/token/access`\n\nYou must include these request parameters in the`Authorization` header in the call:\n\nParameter\n\nDescription\n\n`oauth_consumer_key`\n\nThe consumer key-value that you retrieve after you register the integration.\n\n`oauth_nonce`\n\nA random value that is uniquely generated by the application.\n\n`oauth_signature`\n\nA generated value (signature)\n\n`oauth_signature_method`\n\nThe name of the signature method used to sign the request. Must be the value`HMAC-SHA256`.\n\n`oauth_timestamp`\n\nA positive integer, expressed in the number of seconds since January 1, 1970 00:00:00 GMT.\n\n`oauth_version`\n\nThe OAuth version.\n\n`oauth_token`\n\nThe`oauth_token` value, or request token, obtained in Get a request token.\n\n`oauth_verifier`\n\nThe verification code that is tied to the consumer and request token. It is sent as part of the initial POST operation when the integration is activated.\n\nA valid response looks like this:`oauth_token=0lnuajnuzeei2o8xcddii5us77xnb6v0&oauth_token_secret=1c6d2hycnir5ygf39fycs6zhtaagx8pd`\n\nThe response contains these fields:\n\n- `oauth_token`. The access token that provides access to protected resources.\n- `oauth_token_secret`. The secret that is associated with the access token.\n\n## Access the web APIs\n\nAfter the integration is authorized to make API calls, third-party applications (registered as integrations) can invoke web APIs by using the access token.\n\nTo use the access token to make web API calls:\n\n`GET /rest/V1/products/1234`\n\nYou must include these request parameters in the`Authorization` request header in the call:\n\n- `oauth_consumer_key`. The customer key-value provided after the registration of the application.\n- `oauth_nonce`. A random value, uniquely generated by the application.\n- `oauth_signature_method`. The name of the signature method used to sign the request. Valid values are:`HMAC-SHA256`.\n- `oauth_signature`. A generated value (signature).\n- `oauth_timestamp`. A positive integer, expressed in the number of seconds since January 1, 1970 00:00:00 GMT.\n- `oauth_token`. The`oauth_token`, or access token, value obtained in Get an access token.\n\n## The OAuth signature\n\nAll OAuth handshake requests and Web API requests include the signature as part of Authorization header. Its generated as follows:\n\nYou concatenate a set of URL-encoded attributes and parameters to construct the signature base string.\n\nUse the ampersand (`&`) character to concatenate these attributes and parameters:\n\n1. HTTP method\n2. URL\n3. `oauth_nonce`\n4. `oauth_signature_method`\n5. `oauth_timestamp`\n6. `oauth_version`\n7. `oauth_consumer_key`\n8. `oauth_token`\n\nTo generate the signature, you must use the HMAC-SHA256 signature method. The signing key is the concatenated values of the consumer secret and token secret separated by the ampersand (`&`) character (ASCII code 38), even if empty. You must use parameter encoding to encode each value.\n\n## OAuth token exchange example\n\nThe scripts provided in this document simulate the Commerce OAuth 1.0a token exchange flow. You can drop these scripts under the document root directory of your installation so that they can be exposed as endpoints that your system can interact with to mimic the token exchange.\n\nThe OAuth client is extended from and attributed to PHPoAuthLib, which is the same lib used in the OAuth client.\n\nTo simulate the OAuth 1.0a token exchange flow:\n\nLogin to your Admin and navigate to System > Extensions > Integrations\n\nClick on Add New Integration.\n\nComplete all details in the Integration Info tab:\n\nSelect the Save and Activate option from the drop down menu.\n\nA pop-up window displays, confirming API permissions. Click Allow. (Make sure your browser allows pop-up windows.) The credentials are posted to`endpoint.php`. You should also see another pop-up for the identity linking step that opens the script from`login.php`.\n\nClick Login. (There is no actual login check since this is a simulation.). The`checklogin.php` script is called. It uses the posted credentials to complete the token exchange.\n\nWhen the token exchange completes successfully, the user is redirected back to the Integrations grid. The newly-created integration should be in the Active state.\n\nClick on the edit icon of the integration and check the Integration Details on the Integration Info tab. It should show all the credentials that can be used to make an authenticated API request using OAuth 1.0.\n\n1. - Name : SomeUniqueIntegrationName\n- Callback URL : http://your_app_host/endpoint.php\n- Identity link URL : http://your_app_host/login.php\n- Add permissions as desired on the API tab\n\n```\ndata-slots=content\n\n```\n\n```\ndata-summary=checklogin.php\n\n```\n\n```\n<\\?php\nrequire './vendor/autoload.php';\n\n$consumerKey = $_REQUEST['oauth_consumer_key'];\n$callback = $_REQUEST['callback_url'];\n\nsession_id('test');\nsession_start();\n\n/** Use $consumerKey to retrieve the following data in case it was stored in DB when received at \"endpoint.php\" */\nif ($consumerKey !== $_SESSION['oauth_consumer_key']) {\n    throw new \\Exception(\"Consumer keys received on different requests do not match.\");\n}\n\n$consumerSecret = $_SESSION['oauth_consumer_secret'];\n$magentoBaseUrl = rtrim($_SESSION['store_base_url'], '/');\n$oauthVerifier = $_SESSION['oauth_verifier'];\n\ndefine('TESTS_BASE_URL', $magentoBaseUrl);\n\n$credentials = new \\OAuth\\Common\\Consumer\\Credentials($consumerKey, $consumerSecret, $magentoBaseUrl);\n$oAuthClient = new OauthClient($credentials);\n$requestToken = $oAuthClient->requestRequestToken();\n$accessToken = $oAuthClient->requestAccessToken(\n    $requestToken->getRequestToken(),\n    $oauthVerifier,\n    $requestToken->getRequestTokenSecret()\n);\n\nheader(\"location: $callback\");\n\n```\n\n```\ndata-slots=content\n\n```\n\n```\ndata-summary=endpoint.php\n\n```\n\n```\n<?php\nsession_id('test');\nsession_start();\n\n// If this data is stored in the DB, oauth_consumer_key can be used as ID to retrieve this data later in \"checklogin.php\"\n// For simplicity of this sample, it is stored in session\n$_SESSION['oauth_consumer_key'] = $_POST['oauth_consumer_key'];\n\n$_SESSION['oauth_consumer_secret'] = $_POST['oauth_consumer_secret'];\n$_SESSION['store_base_url'] = $_POST['store_base_url'];\n$_SESSION['oauth_verifier'] = $_POST['oauth_verifier'];\n\nsession_write_close();\n\nheader(\"HTTP/1.0 200 OK\");\necho \"Response\";\n\n```\n\n```\ndata-slots=content\n\n```\n\n```\ndata-summary=login.php\n\n```\n\n```\n<?php\n$consumerKey = $_REQUEST['oauth_consumer_key'];\n$callbackUrl = urlencode(urldecode($_REQUEST['success_call_back']));\n\necho <<<HTML\n<table width=\"300\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" bgcolor=\"#CCCCCC\">\n    <tr>\n        <form name=\"form1\" method=\"post\" action=\"checklogin.php?oauth_consumer_key={$consumerKey}&callback_url={$callbackUrl}\">\n            <td>\n                <table width=\"100%\" border=\"0\" cellpadding=\"3\" cellspacing=\"1\" bgcolor=\"#FFFFFF\">\n                    <tr>\n                        <td colspan=\"3\"><strong>Integrations Login</strong></td>\n                    </tr>\n                    <tr>\n                        <td width=\"78\">Username</td>\n                        <td width=\"6\">:</td>\n                        <td width=\"294\"><input name=\"myusername\" type=\"text\" id=\"myusername\"></td>\n                    </tr>\n                    <tr>\n                        <td>Password</td>\n                        <td>:</td>\n                        <td><input name=\"mypassword\" type=\"text\" id=\"mypassword\"></td>\n                    </tr>\n                    <tr>\n                        <td>&nbsp;</td>\n                        <td> </td>\n                        <td><input type=\"submit\" name=\"Submit\" value=\"Login\"></td>\n                    </tr>\n                </table>\n            </td>\n        </form>\n    </tr>\n</table>\nHTML;\n\n```\n\n```\ndata-slots=heading, content\n\n```\n\n```\ndata-summary=OauthClient.php\n\n```\n\nChange the instances of`http://my.host` in this example to a valid base URL.\n\n```\n<?php\n\nuse OAuth\\Common\\Consumer\\Credentials;\nuse OAuth\\Common\\Http\\Client\\ClientInterface;\nuse OAuth\\Common\\Http\\Exception\\TokenResponseException;\nuse OAuth\\Common\\Http\\Uri\\Uri;\nuse OAuth\\Common\\Http\\Uri\\UriInterface;\nuse OAuth\\Common\\Storage\\TokenStorageInterface;\nuse OAuth\\OAuth1\\Service\\AbstractService;\nuse OAuth\\OAuth1\\Signature\\SignatureInterface;\nuse OAuth\\OAuth1\\Token\\StdOAuth1Token;\nuse OAuth\\OAuth1\\Token\\TokenInterface;\n\nclass OauthClient extends AbstractService\n{\n    /** @var string|null */\n    protected $_oauthVerifier = null;\n\n    public function __construct(\n        Credentials $credentials,\n        ClientInterface $httpClient = null,\n        TokenStorageInterface $storage = null,\n        SignatureInterface $signature = null,\n        UriInterface $baseApiUri = null\n    ) {\n        if (!isset($httpClient)) {\n            $httpClient = new \\OAuth\\Common\\Http\\Client\\StreamClient();\n        }\n        if (!isset($storage)) {\n            $storage = new \\OAuth\\Common\\Storage\\Session();\n        }\n        if (!isset($signature)) {\n            $signature = new \\OAuth\\OAuth1\\Signature\\Signature($credentials);\n        }\n        parent::__construct($credentials, $httpClient, $storage, $signature, $baseApiUri);\n    }\n\n    /**\n     * @return UriInterface\n     */\n    public function getRequestTokenEndpoint()\n    {\n        return new Uri('http://my.host/oauth/token/request');\n    }\n\n    /**\n     * Returns the authorization API endpoint.\n     *\n     * @throws \\OAuth\\Common\\Exception\\Exception\n     */\n    public function getAuthorizationEndpoint()\n    {\n        throw new \\OAuth\\Common\\Exception\\Exception(\n            'The REST API is 2-legged. Current operation is not available.'\n        );\n    }\n\n    /**\n     * Returns the access token API endpoint.\n     *\n     * @return UriInterface\n     */\n    public function getAccessTokenEndpoint()\n    {\n        return new Uri('http://magento.host/oauth/token/access');\n    }\n\n    /**\n     * Parses the access token response and returns a TokenInterface.\n     *\n     * @param string $responseBody\n     * @return TokenInterface\n     */\n    protected function parseAccessTokenResponse($responseBody)\n    {\n        return $this->_parseToken($responseBody);\n    }\n\n    /**\n     * Parses the request token response and returns a TokenInterface.\n     *\n     * @param string $responseBody\n     * @return TokenInterface\n     * @throws TokenResponseException\n     */\n    protected function parseRequestTokenResponse($responseBody)\n    {\n        $data = $this->_parseResponseBody($responseBody);\n        if (isset($data['oauth_verifier'])) {\n            $this->_oauthVerifier = $data['oauth_verifier'];\n        }\n        return $this->_parseToken($responseBody);\n    }\n\n    /**\n     * Parse response body and create oAuth token object based on parameters provided.\n     *\n     * @param string $responseBody\n     * @return StdOAuth1Token\n     * @throws TokenResponseException\n     */\n    protected function _parseToken($responseBody)\n    {\n        $data = $this->_parseResponseBody($responseBody);\n        $token = new StdOAuth1Token();\n        $token->setRequestToken($data['oauth_token']);\n        $token->setRequestTokenSecret($data['oauth_token_secret']);\n        $token->setAccessToken($data['oauth_token']);\n        $token->setAccessTokenSecret($data['oauth_token_secret']);\n        $token->setEndOfLife(StdOAuth1Token::EOL_NEVER_EXPIRES);\n        unset($data['oauth_token'], $data['oauth_token_secret']);\n        $token->setExtraParams($data);\n        return $token;\n    }\n\n    /**\n     * Parse response body and return data in array.\n     *\n     * @param string $responseBody\n     * @return array\n     * @throws \\OAuth\\Common\\Http\\Exception\\TokenResponseException\n     */\n    protected function _parseResponseBody($responseBody)\n    {\n        if (!is_string($responseBody)) {\n            throw new TokenResponseException(\"Response body is expected to be a string.\");\n        }\n        parse_str($responseBody, $data);\n        if (null === $data || !is_array($data)) {\n            throw new TokenResponseException('Unable to parse response.');\n        } elseif (isset($data['error'])) {\n            throw new TokenResponseException(\"Error occurred: '{$data['error']}'\");\n        }\n        return $data;\n    }\n\n    /**\n     * @override to fix since parent implementation from lib not sending the oauth_verifier when requesting access token\n     * Builds the authorization header for an authenticated API request\n     *\n     * @param string $method\n     * @param UriInterface $uri the uri the request is headed\n     * @param \\OAuth\\OAuth1\\Token\\TokenInterface $token\n     * @param $bodyParams array\n     * @return string\n     */\n    protected function buildAuthorizationHeaderForAPIRequest(\n        $method,\n        UriInterface $uri,\n        TokenInterface $token,\n        $bodyParams = null\n    ) {\n        $this->signature->setTokenSecret($token->getAccessTokenSecret());\n        $parameters = $this->getBasicAuthorizationHeaderInfo();\n        if (isset($parameters['oauth_callback'])) {\n            unset($parameters['oauth_callback']);\n        }\n\n        $parameters = array_merge($parameters, ['oauth_token' => $token->getAccessToken()]);\n        $parameters = array_merge($parameters, $bodyParams);\n        $parameters['oauth_signature'] = $this->signature->getSignature($uri, $parameters, $method);\n\n        $authorizationHeader = 'OAuth ';\n        $delimiter = '';\n\n        foreach ($parameters as $key => $value) {\n            $authorizationHeader .= $delimiter . rawurlencode($key) . '=\"' . rawurlencode($value) . '\"';\n            $delimiter = ', ';\n        }\n\n        return $authorizationHeader;\n    }\n}\n\n```\n\n#### Related topics\n\nConfigure services as web APIs",
+            "title": "OAuth-Based Authentication",
+            "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "b7b0edd26bbac70073d79d5f12076214",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/authentication/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "Authentication\n\n```\ndata-src=../../includes/paas-only.md\n\n```\n\n# Authentication\n\n```\ndata-variant=info\n\n```\n\n```\ndata-slots=text\n\n```\n\nThis topic is for Platform-as-a-Service (PaaS) customers only. Adobe Commerce Cloud Services customers must refer to REST Authentication for details on authentication.\n\nFor practical implementation guides for Adobe Commerce as a Cloud Service (SaaS), see:\n\n- Create server-to-server integration- Complete guide for automated system integration\n- Generate the IMS access token- User authentication guide\n\nAdobe Commerce and Magento Open Source allow developers to define web API resources and their permissions in the`webapi.xml` configuration file. See Services as Web APIs.\n\nBefore you can make web API calls, you must authenticate your identity and have necessary permissions (authorization) to access the API resource. Authentication allows the application to identify the caller's user type. A user's (administrator, integration, customer, or guest) access rights determine an API call's resource accessibility.\n\n## Accessible resources\n\nThe list of resources that you can access depends on your user type. All customers have the same permissions, and as a result the same resources accessible. The preceding statement is true for guest users as well. Each administrator or integration user can have a unique set of permissions which is configured in the Admin. Permissions required to access particular resource are configured in the`webapi.xml` file. This table lists the resources that each user type can access:\n\nUser type\n\nAccessible resources (defined in webapi.xml)\n\nAdministrator or Integration\n\nResources for which administrators or integrators are authorized. For example, if administrators are authorized for the`Magento_Customer::group` resource, they can make a`GET /V1/customerGroups/:id` call.\n\nCustomer\n\nResources with`anonymous` or`self` permission\n\nGuest user\n\nResources with`anonymous` permission\n\n## Relationship between acl.xml and webapi.xml\n\nThe`acl.xml` file defines the access control list (ACL) for a given module. It defines the available set of permissions to access resources.\n\nAll`acl.xml` files across all modules are consolidated to build an ACL tree, which is used to select allowed Admin role resources or third-party integration access (System > Extension > Integration > Add New Integration > Available APIs).\n\n### Sample customer acl.xml\n\nFor example, account management, customer configuration, and customer group resource permissions are defined in the Customer module's acl.xml.\n\nWhen a developer creates the Web API configuration file (`webapi.xml`), the permissions defined in acl.xml are referenced to create access rights for each API resource.\n\n### Sample (truncated) customer webapi.xml\n\n```\n<routes xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n        xsi:noNamespaceSchemaLocation=\"urn:magento:module:Magento_Webapi:etc/webapi.xsd\">\n    <!-- Customer Group -->\n    <route url=\"/V1/customerGroups/:id\" method=\"GET\">\n        <service class=\"Magento\\Customer\\Api\\GroupRepositoryInterface\" method=\"getById\"/>\n        <resources>\n            <resource ref=\"Magento_Customer::group\"/>\n        </resources>\n    </route>\n............\n.......\n.....\n    <!-- Customer Account -->\n    <route url=\"/V1/customers/:customerId\" method=\"GET\">\n        <service class=\"Magento\\Customer\\Api\\CustomerRepositoryInterface\" method=\"getById\"/>\n        <resources>\n            <resource ref=\"Magento_Customer::customer\"/>\n        </resources>\n    </route>\n    <route url=\"/V1/customers\" method=\"POST\">\n        <service class=\"Magento\\Customer\\Api\\AccountManagementInterface\" method=\"createAccount\"/>\n        <resources>\n            <resource ref=\"anonymous\"/>\n        </resources>\n    </route>\n    <route url=\"/V1/customers/:customerId\" method=\"PUT\">\n        <service class=\"Magento\\Customer\\Api\\CustomerRepositoryInterface\" method=\"save\"/>\n        <resources>\n            <resource ref=\"Magento_Customer::manage\"/>\n        </resources>\n    </route>\n    <route url=\"/V1/customers/me\" method=\"PUT\">\n        <service class=\"Magento\\Customer\\Api\\CustomerRepositoryInterface\" method=\"save\"/>\n        <resources>\n            <resource ref=\"self\"/>\n        </resources>\n        <data>\n            <parameter name=\"customer.id\" force=\"true\">%customer_id%</parameter>\n        </data>\n    </route>\n..........\n.....\n...\n\n```\n\nFor example, in the preceding`webapi.xml` for the customerGroups resource, only a user with`Magento_Customer::group` authorization can`GET /V1/customerGroups/:id`. On the other hand, you can create a customer using`POST /V1/customers` anonymously (or by a guest).\n\nAuthorization is granted to either an administrator (or an integration) defined in the Admin with the customer group selected as one of the resources in the ACL tree.\n\n```\ndata-variant=info\n\n```\n\n```\ndata-slots=text1, text2\n\n```\n\nA guest or anonymous is a special permission that doesn't need to be defined in`acl.xml`(and will not show up in the permissions tree in the Admin). It just indicates that the current resource in`webapi.xml` can be accessed without the need for authentication.\n\nSimilarly, self is a special access used if you already have an authenticated session with the system. Self access enables a user to access resources they own. For example,`GET /V1/customers/me` fetches the logged-in customer's details. This is typically useful for JavaScript-based widgets.\n\n## Web API clients and authentication methods\n\nYou must use a client, such as a mobile application or an external batch job, to access services using web APIs.\n\nEach type of client has a preferred authentication method. To authenticate, use the authentication method for your preferred client:\n\n### Mobile application authentication\n\nRegistered users use token-based authentication to make web API calls using a mobile application. The token acts like an electronic key that provides access to the API(s).\n\nAs a registered account user, you request a token from the Magento token service at the endpoint that is defined for your user type.\n\nThe token service returns a unique authentication token in exchange for a username and password for an admin or customer account.\n\nTo prove your identity, specify this token in the`Authorization` request header on web API calls.\n\n### Third-party application authentication\n\nThird-party applications use OAuth-based authentication to access the web APIs.\n\nThe third-party Integration registers with Adobe Commerce.\n\nMerchants authorize extensions and applications to access or update store data.\n\n### JavaScript widget authentication (storefront or Admin)\n\nRegistered users use session-based authentication to log in to the storefront or Admin.\n\nA session is identified by a cookie and time out after a period of inactivity. Additionally, you can have a session as a guest user without logging in.\n\nAs a customer, you log in to the storefront with your customer credentials. As an administrator, you log in to the Admin with your administrator credentials.\n\nThe web API framework identifies you and controls access to the requested resource.\n\n## Authentication types\n\nThe following sections describe tips about which type of authentication method you should use depending on your use case.\n\n### Token based (Bearer Authentication)\n\nThis method is a good choice for authenticating customers and Admin users in third-party applications that need to make authorized API calls to the store.\n\n- Customer Token—Use this token in applications to authorize specific customer and query data related to that customer (for example, customer details, cart, and orders).\n- Admin Token—Use this token in applications to authorize an Admin user and access Admin-related APIs.\n\nRequest a token and then include it in future requests.\n\n```\ndata-variant=info\n\n```\n\n```\ndata-slots=text\n\n```\n\nYou should use this type of authentication mechanism over HTTPS.\n\n### Integration (Oauth)\n\nThis method is a good choice for integrating with a third-party system that supports OAuth 1.0a.\n\nAfter activating an integration (self activated), you can use the generated consumer key, consumer secret, access token, and access token secret to provide third-party systems access to Commerce Store resources. You do not need to make calls to the`/oauth/token/request` or`/oauth/token/access` endpoints to exchange tokens.\n\nIf a third-party system provides endpoints, you can use them to activate an integration and link your account. After completing the activation process, a third-party service can use the consumer key, consumer secret, access token, and access token secret provided by Commerce during activation to make API calls.\n\n#### Related topics\n\nProceed to the authentication method for your preferred client:\n\nMobile application. Token-based authentication.\n\nThird-party application. OAuth-based authentication.\n\nJavaScript widget on the Admin or storefront. Session-based authentication.\n\nConfigure services as web APIs\n\nCreate an ACL rule",
+            "title": "Authentication",
+            "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/authentication/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Token-Based Authentication",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "21b225ac0fc014b21351047aaea20364",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token",
+            "image": "https://developer.adobe.com/commerce/webapi/get-started/authentication/media_156debd968f6e280985ddf8722a53d6d7f9931eae.png?width=1200&format=pjpg&optimize=medium",
+            "text": "Token-Based Authentication\n\n```\ndata-src=../../includes/paas-only.md\n\n```\n\n# Token-based authentication\n\n```\ndata-variant=info\n\n```\n\n```\ndata-slots=text\n\n```\n\nThis topic is for Platform-as-a-Service (PaaS) customers only. Adobe Commerce Cloud Services customers must refer to REST Authentication for details on authentication.\n\nTo make a web API call from a client such as a mobile application, you must supply an access token on the call. The token acts like an electronic key that lets you access the API.\n\nAdobe Commerce and Magento Open Source issue the following types of access tokens:\n\nToken type\n\nDescription\n\nDefault lifetime\n\nIntegration\n\nThe merchant determines which Commerce resources the integration can access.\n\nIndefinite. It lasts until it is manually revoked.\n\nAdmin\n\nThe merchant determines which Commerce resources an admin user has access to.\n\n4 hours\n\nCustomer\n\nCommerce grants access to resources with the`anonymous` or`self` permission. Merchants cannot edit these settings.\n\n1 hour\n\n## Integration tokens\n\nWhen a merchant creates and activates an integration, Commerce generates a consumer key, consumer secret, access token, and access token secret. All of these entities are used for OAuth-based authentication.\n\nIn previous versions of Commerce, the access token could be used on its own for token-based authentication. This behavior has been disabled by default due to the security implications of a never-expiring access token. Namely, if the access token is compromised it provides undetected persistent access to a store.\n\nHowever, while it is not recommended, this behavior can be restored in the Admin by setting the Stores > Configuration > Services > OAuth > Consumer Settings > Allow OAuth Access Tokens to be used as standalone Bearer tokens option to Yes. You can also enable this setting from the CLI by running the following command:\n\n```\nbin/magento config:set oauth/consumer/enable_integration_as_bearer 1\n\n```\n\nIf you are trying to upgrade from a previous version and need to update your integration implementation to properly utilize the OAuth workflow, review OAuth-based Authentication. Otherwise, you can partially update your integration to simply store and utilize all four credentials to sign your requests.\n\nThere is a comprehensive guide for this on the OAuth-based authentication page, but can also be done in isolation without supporting the entire OAuth workflow. For example, in the following script the four credentials are used to create a new CMS page without using external libraries or implementing the full OAuth handshake.\n\n```\ndata-slots=content\n\n```\n\n```\ndata-summary=standalone-oauth.php\n\n```\n\n```\n<?php\nconst CONSUMER_KEY = '<placeholder>';\nconst CONSUMER_SECRET = '<placeholder>';\nconst ACCESS_TOKEN = '<placeholder>';\nconst ACCESS_TOKEN_SECRET = '<placeholder>';\n\nclass RequestDTO {\n    public function __construct(\n        public string $url,\n        public string $method = 'GET',\n        public ?string $body = null,\n        public array $headers = [],\n    ) {}\n}\nclass OAuthCredentialsDTO {\n    public function __construct(\n        public string $consumerKey,\n        public string $consumerSecret,\n        public string $accessToken,\n        public string $accessTokenSecret\n    ) {}\n}\n\nclass OAuthRequestSigner\n{\n    public function sign(\n        RequestDTO $request,\n        OAuthCredentialsDTO $credentials\n    ): string {\n        $urlParts = parse_url($request->url);\n        // Normalize the OAuth params for the base string\n        $normalizedHeaders = $request->headers;\n        sort($normalizedHeaders);\n        $oauthParams = [\n            'oauth_consumer_key' => $credentials->consumerKey,\n            'oauth_nonce' => base64_encode(random_bytes(32)),\n            'oauth_signature_method' => 'HMAC-SHA256',\n            'oauth_timestamp' => time(),\n            'oauth_token' => $credentials->accessToken\n        ];\n        // Create the base string\n        $signingUrl = $urlParts['scheme'] . '://' . $urlParts['host'] . $urlParts['path'];\n        $paramString = $this->createParamString($urlParts['query'] ?? null, $oauthParams);\n        $baseString = strtoupper($request->method) . '&' . rawurlencode($signingUrl) . '&' . rawurlencode($paramString);\n        // Create the signature\n        $signatureKey = $credentials->consumerSecret . '&' . $credentials->accessTokenSecret;\n        $signature = base64_encode(hash_hmac('sha256', $baseString, $signatureKey, true));\n        return $this->createOAuthHeader($oauthParams, $signature);\n    }\n    private function createParamString(?string $query, array $oauthParams): string\n    {\n        // Create the params string\n        $params = array_merge([], $oauthParams);\n        if (!empty($query)) {\n            foreach (explode('&', $query) as $paramToValue) {\n                $paramData = explode('=', $paramToValue);\n                if (count($paramData) === 2) {\n                    $params[rawurldecode($paramData[0])] = rawurldecode($paramData[1]);\n                }\n            }\n        }\n        ksort($params);\n        $paramString = '';\n        foreach ($params as $param => $value) {\n            $paramString .= rawurlencode($param) . '=' . rawurlencode($value) . '&';\n        }\n        return rtrim($paramString, '&');\n    }\n    private function createOAuthHeader(array $oauthParams, string $signature): string\n    {\n        // Create the OAuth header\n        $oauthHeader = \"Authorization: Oauth \";\n        foreach ($oauthParams as $param => $value) {\n            $oauthHeader .= \"$param=\\\"$value\\\",\";\n        }\n        return $oauthHeader . \"oauth_signature=\\\"$signature\\\"\";\n    }\n}\n\nfunction send(RequestDTO $request): string\n{\n    $ch = curl_init();\n    curl_setopt($ch, CURLOPT_URL, $request->url);\n    curl_setopt($ch, CURLOPT_HEADER, false);\n    curl_setopt($ch, CURLOPT_HTTPHEADER, $request->headers);\n    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);\n    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, $request->method);\n    curl_setopt($ch, CURLOPT_POSTFIELDS, $request->body ?? '');\n    return (string)curl_exec($ch);\n}\n\n$oauthSigner = new OAuthRequestSigner();\n$request = new RequestDTO(\n    'https://example.com/rest/V1/cmsPage',\n    'POST',\n    '{\n          \"page\": {\n            \"identifier\": \"test-page\",\n            \"title\": \"my-page\",\n            \"content\": \"<h1>hello</h1>\",\n            \"active\": true\n          }\n        }',\n    ['Content-Type: application/json']\n);\n$request->headers[] = $oauthSigner->sign(\n    $request,\n    new OAuthCredentialsDTO(\n        CONSUMER_KEY,\n        CONSUMER_SECRET,\n        ACCESS_TOKEN,\n        ACCESS_TOKEN_SECRET\n    )\n);\necho send($request);\n\n```\n\n## Admin and customer access tokens\n\nCommerce provides a separate token service for administrators and customers. When you request a token from one of these services, the service returns a unique access token in exchange for an account's username and password.\n\nThe web API framework allows guest users to access resources that are configured with the permission level of anonymous. Guest users are users who the framework cannot authenticate through existing authentication mechanisms. As a guest user, you do not need to, but you can, specify a token in a web API call for a resource with anonymous permission. Restricting access to anonymous web APIs contains a list of APIs that do not require a token.\n\nThe following table lists endpoints and services that can be used to get an authentication token. Admin accounts must be authenticated with a two factor authentication provider. Some providers may require multiple calls.\n\nToken type\n\nREST\n\nSOAP\n\nAdmin with Google Authenticator\n\n`POST /V1/tfa/provider/google/authenticate`\n\n`twoFactorAuthGoogleAuthenticateV1`\n\nAdmin with Duo Security\n\n`POST /V1/tfa/provider/duo-security/authenticate`\n\n`twoFactorAuthDuoAuthenticateV1`\n\nAdmin with Authy\n\n`POST /V1/tfa/provider/authy/authenticate`\n\n`twoFactorAuthAuthyAuthenticateV1`\n\nAdmin with U2F\n\n`POST /V1/tfa/provider/u2fkey/verify`\n\n`twoFactorAuthU2fKeyAuthenticateV1`\n\nCustomer\n\n`POST /V1/integration/customer/token`\n\n`integrationCustomerTokenServiceV1`\n\nFor most web API calls, you supply this token in the`Authorization` request header with the`Bearer` HTTP authorization scheme to prove your identity. By default, an admin token is valid for 4 hours, while a customer token is valid for 1 hour. You can change these values from Admin by selecting Stores > Settings > Configuration > Services > OAuth > Access Token Expiration.\n\nA cron job that runs hourly removes all expired tokens.\n\n## IMS access tokens for web API calls\n\nWeb API services and events need access tokens to provide authentication credentials to protected resources once the Commerce Admin is integrated with the IMS authentication workflow.\n\n### IMS access tokens and the admin_adobe_ims_webapi table\n\nEach IMS access token is defined by an`access_token_hash` entry in the`admin_adobe_ims_webapi` table. This table keeps a record of all validated access tokens. When a token is validated or invalidated, a record of its status is preserved here.\n\n### Access token expiration\n\nNo dependency exists between IMS access token lifetime and Commerce session lifetime. Access token life is set by the Adobe IMS service and has a default value of 24 hours. Each access token's expiration time is saved in an`expires_in` value in the`admin_adobe_ims_webapi` table.\n\n## Request a token\n\nA access token request contains three basic elements:\n\nComponent\n\nSpecifies\n\nEndpoint\n\nA combination of the server that fulfills the request, the web service, and the`resource` against which the request is being made. For example, in the`POST /rest/<store_code>/V1/integration/customer/token` endpoint: The server is`magento.host/index.php/`, the web service is`rest`. and the resource is`/V1/integration/customer/token`.\n\nContent type\n\nThe content type of the request body. Set this value to either`\"Content-Type:application/json\"` or`\"Content-Type:application/xml\"`.\n\nCredentials\n\nThe username and password for a Commerce account. To specify these credentials in a JSON request body, include code similar to the following in the call: `{\"username\":\" \", \"password\":\" \"}` To specify these credentials in XML, include code similar to the following in the call: ` customer1 customer1pw `\n\n### Examples\n\nThe following image shows a token request for the admin account using a REST client:\n\nThe following example uses the`curl` command to request a token for a customer account:\n\n```\ncurl -X POST \"https://<host>/rest/default/V1/integration/customer/token\" \\\n     -H \"Content-Type:application/json\" \\\n     -d '{\"username\":\"customer@example.com\", \"password\":\"customer_password\"}'\n\n```\n\nThe following example makes the same request with XML for a customer account token:\n\n```\ncurl -X POST \"http://<host>/rest/default/V1/integration/customer/token\" \\\n     -H \"Content-Type:application/xml\"  \\\n     -d \"<login><username>customer1</username><password>customer1pw</password></login>\"\n\n```\n\nFor more information about the`curl` command, see Use cURL to run the request\n\n## Authentication token response\n\nA successful request returns a response body with the token, as follows:\n\n`asdf3hjklp5iuytre`\n\n## Use the token in a Web API request\n\nAny web API call that accesses a resource that requires a permission level higher than anonymous must contain the authentication token in the header To do this, specify a HTTP header in the following format:\n\n`Authorization: Bearer `\n\n### Admin access\n\nAdmins can access any resources for which they are authorized.\n\nFor example, to make a web API call with an admin token:\n\n`curl -X GET \"http:// /rest/default/V1/customers/2\" -H \"Authorization: Bearer vbnf3hjklp5iuytre\"`\n\n### Customer access\n\nCustomers can access only resources with`self` permissions.\n\nFor example, to make a web API call with a customer token:`curl -X GET \"http:// /rest/default/V1/customers/me\" -H \"Authorization: Bearer asdf3hjklp5iuytre\"`\n\n#### Related topics\n\nConfigure services as web APIs\n\nRestricting access to anonymous web APIs",
+            "title": "Token-Based Authentication",
+            "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "User Authentication",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/authentication/user",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "70c06f78394581a6937911b5154e077e",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/rest/authentication/user",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "User Authentication\n\n```\ndata-src=../../includes/saas-only.md\n\n```\n\n# User authentication\n\nUser authentication enables Commerce administrators to authenticate through Adobe's Identity Management System (IMS). This authentication flow is specifically designed for scenarios where API operations need to be executed with user-specific permissions. When using this method, all API calls are performed within the context of the authenticated admin user's permissions, as defined in the Adobe Admin Console.\n\nAdobe provides three types of OAuth credentials for User Authentication with different application architectures:\n\n1. OAuth Web App: For applications with a backend server that can securely store client secrets\n2. OAuth Single Page App (SPA): For browser-based JavaScript applications\n3. OAuth Native App: For device-native applications (iOS, Android, desktop)\n\nEach credential type has specific security considerations and implementation requirements. For detailed implementation guidance, see the User Authentication Guide.\n\n## Prerequisites\n\nBefore implementing user authentication, ensure you have:\n\n- An active Adobe Commerce as a Cloud Service license with access to the Admin Console\n- Access to Adobe Developer Console for creating OAuth credentials using Adobe Commerce with Adobe ID API\n- A configured redirect URI where users will return after authentication\n- A secure environment for token handling\n\n## Implementation steps\n\nThe user authentication flow consists of the following steps.\n\n### Step 1. Generate IMS credentials\n\nTo begin the implementation, you need to obtain IMS client credentials through the Adobe Developer Console. This process involves creating a new project and configuring OAuth authentication specifically for Adobe Commerce with Adobe ID integration.\n\nThe Adobe Developer Console provides a straightforward workflow:\n\nAccessing Adobe Developer Console:\n\nCreating an OAuth User authentication project:\n\n- 1. Navigate to Adobe Developer Console.\n2. Create or select a project that will house your authentication credentials.\n3. Add the Adobe Commerce with Adobe ID API to your project to enable Commerce-specific authentication.\n- 1. Select the preferred OAuth 2 authentication type: Web App/Single-Page App/Native App.\n2. Configure the allowed redirect URIs.\n3. Copy the Client ID and Client Secret.\n4. Make a note of the authorized redirect URIs.\n5. Securely save your credentials.\n\n### Step 2. Authorization flow\n\n#### Building authorization URL\n\nThe authorization URL is used to initiate the authentication process. It includes the client ID, redirect URI, scopes, and a state parameter for security. Here is the example for a web app:\n\n```\nhttps://ims-na1.adobelogin.com/ims/authorize/v2?client_id={{client_id}}&redirect_uri={{redirect_uri}}&scope={{scopes}}&state=something&response_type=code\n\n```\n\nReplace the following placeholders with your values:\n\n`{{client_id}}`: IMS client ID\n\n`{{redirect_uri}}`: Configured redirect URI\n\n`{{scopes}}`: Comma-separated list of required scopes:\n\n```\nAdobeID,openid,email,profile,additional_info.roles,additional_info.projectedProductContext,commerce.accs\n\n```\n\n#### Handling authorization response\n\nRedirect handling:\n\n1. User completes authentication\n2. Browser redirects to your`redirect_uri`\n3. Authorization code is included in URL parameters\n\nAuthorization code extraction:\n\n1. Parse code from URL:`?code={{auth_code}}&state=something`\n2. Verify state parameter matches original request\n\nError handling:\n\n1. Check for error parameters in redirect\n2. Implement appropriate error messaging\n3. Provide retry mechanisms\n\n### Step 3. Token exchange\n\nAuthorization code to access token:\n\nMake a`POST` request to the token endpoint.\n\nRequest:\n\n```\nPOST https://ims-na1.adobelogin.com/ims/token/v3\nAuthorization: Basic {{base64(client_id:client_secret)}}\nContent-Type: application/x-www-form-urlencoded\n\ncode={{auth_code}}&grant_type=authorization_code\n\n```\n\nResponse:\n\n```\n{\n \"access_token\": \"{ACCESS_TOKEN}\",\n \"refresh_token\": \"{REFRESH_TOKEN}\",\n \"sub\": \"A0BC123D4CD449CA0A494133@a12b34cd5b5b7e0e0a494004\",\n \"id_token\": \"{ID_TOKEN}\",\n \"token_type\": \"bearer\",\n \"expires_in\": 86399\n }\n\n```\n\n## Token storage best practices\n\n- Always store access and refresh tokens securely, using encrypted storage mechanisms appropriate for your environment (such as environment variables, secure server-side storage, or encrypted browser storage for SPAs).\n- Never expose tokens in client-side code.\n- Implement automatic token expiration handling and renewal.\n- Regularly audit and rotate credentials as part of your security policy.\n\n## Usage examples\n\nHere is a real-world example of making an authenticated API request after obtaining an access token:\n\n```\nGET /V1/products\nAuthorization: Bearer <access_token>\n\n```\n\n- Ensure you replace`<access_token>` with the actual token received from the token exchange step.\n- Handle token expiration and refresh as described below.\n\n## Troubleshooting\n\nThis section provides guidance on common issues and their resolutions when implementing user authentication.\n\n### Error handling\n\n- Token expiration handling: Detect when a token has expired and trigger a refresh.\n- Invalid token responses: Handle 401/403 errors by prompting for re-authentication or refreshing the token.\n- Scope-related errors: Ensure all required scopes are included in your authorization request.\n\n### Token refresh flow\n\n- Detecting expired tokens: Monitor API responses and token expiry time.\n- Automatic refresh implementation: Use the refresh token to obtain a new access token before the current one expires (if refresh tokens are supported).\n- Session management: Ensure user sessions are managed securely and tokens are rotated as needed.",
+            "title": "User Authentication",
+            "url": "https://developer.adobe.com/commerce/webapi/rest/authentication/user"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/rest/authentication/user",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Getting Started with Adobe Commerce Web APIs",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "7d1e2e046101109f5763ae96f7751582",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "Getting Started with Adobe Commerce Web APIs\n\n# Getting started with Adobe Commerce web APIs\n\nThe Adobe Commerce and Magento Open Source web API framework provides integrators and developers the means to use web services that communicate with the application. Key features include:\n\nSupport for GraphQL, REST(Representational State Transfer) and SOAP(Simple Object Access Protocol).\n\nThree types of authentication:\n\nAll accounts and integrations are assigned resources that they have access to. The API framework checks that any call has the authorization to perform the request.\n\nAny native or third-party service can be configured as a web API with a few lines of XML. To configure a web API, you define XML elements and attributes in a`webapi.xml` configuration file. If a service is not defined in a configuration file, it will not be exposed at all.\n\nThe framework is based on the CRUD (create, read, update, delete) & search model. The system does not currently support webhooks.\n\nThe framework supports field filtering of web API responses to conserve mobile bandwidth.\n\nIntegration style web APIs enable a single web API call to run multiple services at once for a more efficient integration. An example of this behavior can be seen in the Catalog where one web API call can create a product. If your payload includes the`stock_item` and`media_gallery_entries` objects, then the framework will also create the product's inventory & media in that one API call.\n\n- - Third-party applications authenticate with OAuth 1.0a.\n- Mobile applications authenticate using tokens.\n- Administrators and customers are authenticated with login credentials.\n\n## What can I do with the web APIs?\n\nThe APIs can be used to perform a wide array of tasks. For example:\n\nCreate a shopping app. This can be a traditional app that a user downloads on a mobile device. You could also create an app that an employee uses on a showroom floor to help customers make purchases.\n\nIntegrate with CRM (Customer Relationship Management) or ERP (Enterprise Resource Planning) backend systems, such as Salesforce or Xero.\n\nIntegrate with a CMS (Content Management System). Currently, content tagging is not supported.\n\nCreate JavaScript widgets in the storefront or on the Admin panel. The widget makes Ajax calls to access services.\n\n## How do I get started?\n\nYou must register a web service on Admin. Use the following general steps to set up Magento to enable web services.\n\n1. If you are using token-based authentication, create a web services user on Admin by selecting System > Permission > All Users > Add New User. (If you are using session-based or OAuth authentication, you do not need to create the new user in the Admin.)\n2. Create a new integration on Admin. To create an integration, click System > Extensions > Integration > Add New Integration**. Be sure to restrict which resources the integration can access.\n3. Use a REST or SOAP client to configure authentication.\n\nSee the User Guide for more information.",
+            "title": "Getting Started with Adobe Commerce Web APIs",
+            "url": "https://developer.adobe.com/commerce/webapi/get-started/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Use REST APIs",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/rest-front",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "d352828bc3d7cea8e26847e5d6a7b5ee",
+        "results": [
+          {
+            "author": null,
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/rest-front",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "Use REST APIs\n\n# Using REST APIs\n\nThe Magento REST API defines a set of functions that a developer can use to perform requests and receive responses. These interactions are performed using the HTTP protocol.\n\nThe caller issues an HTTP request, which contains the following elements:\n\n- An HTTP header that provides authentication and other instructions\n- A verb, which can be one of GET, POST, PUT, or DELETE.\n- An endpoint, which is a Uniform Resource Indicator (URI) that identifies the server, the web service, and the resource being acted on.\n- The call payload, which is set of input parameters and attributes that you supply with the request.\n\nMagento returns a response payload as well as an HTTP status code.\n\nThis guide introduces web API, REST, and cURL command concepts. It shows you how to authenticate and construct and run REST web API calls. You run REST web API calls through cURL commands or a REST client.\n\nRead the following sections to get up and running with the Magento web APIs:\n\n- Authentication\n- Construct a request\n- Use cURL to run the request\n- Review the response",
+            "title": "Use REST APIs",
+            "url": "https://developer.adobe.com/commerce/webapi/get-started/rest-front"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/rest-front",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GraphQL authorization",
+      "url": "https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "43abf5fda134944a3d5535bfd6326894",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens",
+            "image": "https://developer.adobe.com/commerce/webapi/graphql/usage/media_189fa056fa767fd356897a81210312b74fa009318.png?width=1200&format=pjpg&optimize=medium",
+            "text": "GraphQL authorization\n\n# GraphQL authorization\n\nAdobe Commerce and Magento Open Source provide two mechanisms for authorizing GraphQL calls:\n\nAuthorization tokens. Commerce generates a JSON Web Token (JWT), a set of cryptographically signed credentials. All calls that perform an action on behalf of a logged-in customer or admin provide an authorization token. Authorization tokens are stateless. Commerce does not need to know the state of a client to execute a request--the token contains all of the information needed for authorization and authentication.\n\nSession cookies. A session cookie is information generated by Commerce that is stored in the client's browser. It contains details about the session, including the time period the user can access resources. Cookies are stateful, thereby increasing complexity and possibly latency.\n\nAdobe recommends that you use authorization tokens instead of session cookies for GraphQL requests. By default, session cookies are enabled. As of Commerce 2.4.5, you can disable session cookies, eliminating the chances of encountering problems caused by the differences between the two authorization methods. However, merchants with existing implementations that rely on cookies can continue using this method. Session cookies describes how to enable or disable cookies for GraphQL.\n\n## Authorization tokens\n\nAdobe Commerce provides separate token services for customers and administrators. When you request a token from one of these services, the service returns a unique access token in exchange for the account's username and password.\n\nGraphQL provides a mutation that returns a token on behalf of a logged-in customer, but you must use a REST call to fetch an admin token. Any time you make a GraphQL or REST call that requires a token, specify the HTTP`Authorization` request header and assign the value as`Bearer `. Request headers provides an example.\n\n### Customer tokens\n\nThe generateCustomerToken mutation requires the customer email address and password in the payload, as shown in the following example.\n\nBy default, a customer token is valid for 1 hour. You can change these values from Admin by selecting Stores > Settings > Configuration > Services > OAuth > Access Token Expiration > Customer Token Lifetime.\n\nRequest:\n\n```\nmutation {\n  generateCustomerToken(email: \"customer@example.com\", password: \"password\") {\n    token\n  }\n}\n\n```\n\nResponse:\n\n```\n {\n   \"data\": {\n     \"generateCustomerToken\": {\n       \"token\": \"hoyz7k697ubv5hcpq92yrtx39i7x10um\"\n     }\n   }\n }\n\n```\n\nYou can now use this token in the Authorization request header field for any queries and mutations.\n\nYou can also revoke the customer's token when the customer logs out or changes their password.\n\nThe generateCustomerTokenAsAdmin mutation generates a new customer token as an admin so that an administrator can perform remote shopping assistance. The customer must have enabled the`allow_remote_shopping_assistance` feature while creating the customer profile. The mutation requires the customer email address in the payload, as shown in the following example.\n\nRequest:\n\n```\nmutation{\n  generateCustomerTokenAsAdmin(input: {\n    customer_email: \"customer1@mail.com\"\n  }){\n    customer_token\n  }\n}\n\n```\n\nResponse:\n\n```\n{\n  \"data\": {\n    \"generateCustomerTokenAsAdmin\": {\n      \"customer_token\": \"cr0717abzoagxty1xjn4lj13kim36r6x\"\n    }\n  }\n}\n\n```\n\n### Admin tokens\n\nIn Adobe Commerce and Magento Open Source GraphQL, you specify an admin token only if you need to query products, categories, price rules, or other entities that are scheduled to be in a campaign (staged content). Staging is supported in Adobe Commerce only. See Staging queries for more information.\n\nAdobe Commerce and Magento Open Source do not provide a GraphQL mutation that generates an admin token. You must use a REST endpoint such as`POST /V1/tfa/provider/google/authenticate` instead. Generate the admin token shows how to use this endpoint.\n\nBy default, an admin token is valid for 4 hours. You can change these values from Admin by selecting Stores > Settings > Configuration > Services > OAuth > Access Token Expiration > Admin Token Lifetime.\n\n## Session cookies\n\nThe client's browser will use a session cookie if the server provides one. Prior to version 2.4.5, Commerce automatically generated session cookies even if an authorization token was specified.\n\nBrowser-based applications that make GraphQL calls can continue implementing these cookies without changing the default setting. If you use cookies, avoid specifying Authorization headers to prevent problems caused by using two different authorization methods.\n\nAdobe recommends that you do not use session cookies when developing a Commerce-based application. If you adhere to this best practice, you should configure GraphQL so that the server doesn't generate them. Disabling cookies also prevents system file locks and race conditions on server resources. These problems cause slower HTTP GET request throughputs under peak traffic conditions.\n\nRun the following command to disable session cookies for GraphQL:\n\n`bin/magento config:set graphql/session/disable 1`\n\nTo re-enable these cookies, run:\n\n`bin/magento config:set graphql/session/disable 0`\n\n```\ndata-slots=text\n\n```\n\n```\ndata-backgroundcolor=gray\n\n```\n\nThanks to Atwix for contributing this topic!",
+            "title": "GraphQL authorization",
+            "url": "https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "REST API reference",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/reference/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "b7d2a7c1092e0f8c02f32778d01001b7",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/rest/reference/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "REST API reference\n\n# REST API reference\n\nThis comprehensive reference provides detailed documentation for all available REST API endpoints in Adobe Commerce and Magento Open Source. Each endpoint includes complete parameter descriptions, request/response examples, authentication requirements, and error handling information to help developers integrate with the platform effectively.\n\n- PaaS only REST API reference\n- SaaS only REST API reference",
+            "title": "REST API reference",
+            "url": "https://developer.adobe.com/commerce/webapi/rest/reference/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/rest/reference/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Adobe Commerce Developer Documentation",
+      "url": "https://developer.adobe.com/commerce/docs/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "97b8a88053f5cd3d5d2cd132d72f05b3",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/docs/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "Adobe Commerce Developer Documentation\n\n## Develop, customize, and test\n\nStart building event-driven integrations and high-performance storefronts for Adobe Commerce using modern development tools.\n\n### Extensibility\n\nCreate custom integrations, event-driven applications, integrate with 3rd-party APIs, and more.\n\n### App Management\n\nApp Management in Adobe Commerce simplifies how applications are discovered, installed, configured, and operated across the commerce environment.\n\n### Storefront Development\n\nCreate a fast, reliable storefront by using our new Edge Delivery Services, Commerce dropins, and Content blocks.\n\n- Get started\n- Explore the boilerplate\n- Customize your dropin\n- Prepare for launch\n\n### APIs\n\nUse our GraphQL APIs to send data to and from the storefront. Our REST APIs integrate with third-party software.\n\n### SDKs\n\nOur software development kits (SDKs) put the power of customizing and extending Adobe Commerce in your hands.\n\n- Extend the Admin UI\n- Fetch product recommendations\n- Listen for storefront events\n\n## Transition to an API-first, event-driven architecture\n\n### Concepts\n\nLearn how App Builder enables you to extend Commerce\n\n### Architecture\n\nUnderstand the big picture of the Commerce enterprise reference architecture\n\n### Transition\n\nLearn how to port existing extensions to apps\n\n### Adopt services\n\nExplore Commerce’s composable services and learn how to adopt them\n\n## PHP Developer Documentation\n\nOur platform provides a complete solution for developing, customizing, extending, and testing your software.\n\n### Extension Development\n\n### Storefront Development\n\n- PWA Studio\n- Page Builder CMS\n- PHP reference storefront\n- Admin development\n\n## Other links\n\nFind detailed information about installation, configuration, data migration, upgrade, performance best practices, and tools to launch and run Adobe Commerce sites. Operational playbooks provide the details to plan, develop, deliver, and manage Adobe Commerce projects. Platform, application, and service guides provide detailed instructions for configuring and using Adobe Commerce.\n\n### Operations\n\n### Services\n\n- Commerce Services\n- Commerce Services Connector\n- Experience Platform Connector\n- Catalog Service\n\n### User Guides and Tutorials\n\n- Merchant guides\n- Adobe Commerce Intelligence\n- Videos and tutorials",
+            "title": "Adobe Commerce Developer Documentation",
+            "url": "https://developer.adobe.com/commerce/docs/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/docs/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GraphQL API reference",
+      "url": "https://developer.adobe.com/commerce/webapi/graphql/reference/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "56980f74af2a660a3b3fcb8515101502",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/reference/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "GraphQL API reference\n\n# GraphQL API reference\n\nThe Adobe Commerce and Magento Open Source GraphQL API provides a flexible, powerful, and efficient alternative to REST and SOAP web APIs for frontend development. The API is organized around a single GraphQL endpoint that provides access to the full range of Adobe Commerce and Magento Open Source features.\n\nSee the following page for the full reference documentation for the Adobe Commerce and Magento Open Source GraphQL API schema:",
+            "title": "GraphQL API reference",
+            "url": "https://developer.adobe.com/commerce/webapi/graphql/reference/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/reference/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GraphQL overview",
+      "url": "https://developer.adobe.com/commerce/webapi/graphql/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "3e615e6b4c67ae8db388d9839dc950c4",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "GraphQL overview\n\n# GraphQL overview\n\nGraphQL is a data query language and runtime that revolutionizes how you build and consume APIs. Originally developed by Facebook in 2012 and open-sourced in 2015, GraphQL has become the preferred choice for modern applications that need efficient, flexible, and performant data fetching.\n\nAdobe Commerce provides two comprehensive GraphQL implementations that serve as the ideal foundation for building next-generation commerce experiences, including headless storefronts and sophisticated mobile applications.\n\nAdobe Commerce on Cloud and on-premises (PaaS) projects can implement the GraphQL schemas that have long been available to Adobe Commerce and Magento Open Source projects. Separate schemas are available for core and B2B Commerce functionality and service-based features, including Catalog Service, Live Search, and Recommendations. These schemas do not natively interact, but can be integrated with API Mesh.\n\nAdobe Commerce as a Cloud Service(SaaS) projects can connect to a supergraph that not only combines and streamlines the schemas available to PaaS projects, but provides instant access to the latest features added in the Storefront Compatability Package and other sources. Therefore, SaaS projects can take advantage of the latest GraphQL features without needing to wait for a new release.\n\n```\ndata-variant=info\n\n```\n\n```\ndata-slots=text\n\n```\n\nIf you are migrating from PaaS to SaaS, be aware that the SaaS schema removes all deprecated queries, mutations, and fields, so you can build new applications without worrying about future deprecations. It also replaces the core`products` and`categories` queries with their service-based equivalents, also named products and categories. The service-based queries are not backward compatible with the core queries, so you must update your applications to use the new queries. For more information, see Migrate to Adobe Commerce as a Cloud Service for general guidelines.\n\n## Why use GraphQL?\n\nGet exactly what you need. Unlike traditional REST APIs that return fixed data structures, GraphQL lets you request exactly the fields you need in a single query. This means faster load times, reduced bandwidth usage, and better user experiences.\n\nSuperior performance. GraphQL minimizes over-fetching and under-fetching of data, allowing you to optimize performance by fetching only the necessary information in a single request. In addition, minimized data transfer is ideal for mobile and low-bandwidth environments.\n\nEnhanced developer experience. GraphQL's strongly typed schema and introspection capabilities provide powerful tools for developers. You can explore the API, get realtime feedback, and leverage auto-completion in modern IDEs, making development faster and more efficient.\n\n## Getting started with GraphQL\n\nReady to experience the power of Adobe Commerce GraphQL? Here's how to get started:\n\nChoose Your GraphQL client. Select a GraphQL IDE or browser extension to explore and test queries and mutations. Some popular options include:\n\nAccess your GraphQL endpoint. Your Adobe Commerce GraphQL endpoint is available at:\n\nExplore the schema. Use the schema browser in your GraphQL IDE or extension to explore the available queries, mutations, and types. This will help you understand the structure of the API and how to construct your requests. You can also use introspection queries to discover the schema programmatically.\n\n```\nquery IntrospectionQuery {\n __schema {\n   mutationType {\n     name\n     fields {\n       name\n       description\n     }\n   }\n   queryType {\n     name\n     fields {\n       name\n       description\n     }\n   }\n }\n}\n\n```\n\nRun your first query. Try this simple product query to get started:\n\n```\n{\n  storeConfig {\n   store_code\n   store_name\n   is_default_store\n   store_group_code\n   is_default_store_group\n   locale\n   base_currency_code\n   default_display_currency_code\n   timezone\n  }\n}\n\n```\n\nThe response will provide you with basic information about your store configuration, such as the store code, name, locale, and currency settings.\n\n```\n{\n  data {\n    storeConfig {\n      store_code: \"default\"\n      store_name: \"Default Store View\"\n      is_default_store: true\n      store_group_code: \"main_website_store\"\n      is_default_store_group: true\n      locale: \"en_US\"\n      base_currency_code: \"USD\"\n      default_display_currency_code: \"USD\"\n      timezone: \"America/Los_Angeles\"\n    }\n  }\n}\n\n```\n\n## Commerce API playground\n\nThe Commerce API playground enables you to run selected queries against a live instance of Adobe Commerce with Luma sample data. The playground includes example core and Storefront Services queries. You can customize the output of the queries to help you understand the power of our GraphQL APIs.",
+            "title": "GraphQL overview",
+            "url": "https://developer.adobe.com/commerce/webapi/graphql/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "GraphQL schema",
+      "url": "https://developer.adobe.com/commerce/webapi/graphql/schema/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "f4693b92a4e71b7eee1d0d7d690067c9",
+        "results": [
+          {
+            "author": null,
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/schema/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "GraphQL schema\n\n# GraphQL schema\n\nWe have reorganized the Adobe Commerce and Magento Open Source GraphQL reference documentation to make it easier to find related queries, mutations, interfaces, and other data types. Use the left navigation to review usage information and examples for each entity in the Commerce schema.",
+            "title": "GraphQL schema",
+            "url": "https://developer.adobe.com/commerce/webapi/graphql/schema/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/graphql/schema/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Use SOAP Services",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/soap-web-api-calls",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "ad3fe01bd781d8a0335d2093b2d2f6ac",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://www.adobe.com/favicon.ico",
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/soap-web-api-calls",
+            "image": "https://developer.adobe.com/shared/images/adobe-social-share.png",
+            "text": "Use SOAP Services\n\nEdit in GitHub Log an issue\n\nPaaS only\n\n# Using SOAP services\n\n## WSDL File\n\n---\n\nA WSDL file is generated only for services that you request. This means that different clients may use different services and therefore use different WSDLs.\n\nThe Adobe Commerce and Magento Open Source web API uses WSDL 1.2, which complies with WS-I 2.0 Basic Profile.\n\nEach service interface that is part of a service contract is represented as a separate service in the WSDL.\n\nTo consume several services, you must specify them in the WSDL endpoint URL.\n\ncustomer\n\nhttp://magentohost/soap?wsdl&services=customerCustomerRepositoryV1\n\n\\Magento\\Customer\\Api\\Data\\CustomerInterface\n\ncustomer, catalogProduct\n\nhttp://magentohost/soap/custom_store?wsdl&services=customerCustomerRepositoryV1,catalogProductRepositoryV1\n\n\\Magento\\Customer\\Api\\Data\\CustomerInterface, \\Magento\\Catalog\\Api\\Data\\ProductInterface\n\n| Service | WSDL endpoint URL | Available services |\n| --- | --- | --- |\n\nThe WSDL URL follows the following pattern:\n\n`http:// /soap/<optional_store_code>?wsdl&services=<service_name_1>,<service_name_2>`\n\nYou must specify each service version in the endpoint URL.\n\nThis way, you can have a strict contract between your application and the service provider.\n\nIf you want an overview to all the available Web Services, use the following URL format to get a list of all SOAP Services:\n\n`http:// /soap/all?wsdl_list=1`\n\n```xml\n<response>    ...    <storeStoreRepositoryV1>        <wsdl_endpoint>http://<host>/soap/all?wsdl&services=storeStoreRepositoryV1</wsdl_endpoint>    </storeStoreRepositoryV1>    <storeGroupRepositoryV1>        <wsdl_endpoint>http://<host>/soap/all?wsdl&services=storeGroupRepositoryV1</wsdl_endpoint>    </storeGroupRepositoryV1>    <storeWebsiteRepositoryV1>        <wsdl_endpoint>http://<host>/soap/all?wsdl&services=storeWebsiteRepositoryV1</wsdl_endpoint>    </storeWebsiteRepositoryV1>    ...</response>\n```\n\n### Service class-to-service name conversion rules\n\nService names use the following conventions:\n\n- If the service name is the same as the module name, the module name is omitted. For example, if there is a customer service interface in the customer module, the word`customer` will be used in the service name only once.\n- The`Interface` suffix is omitted.\n- The`Magento` prefix is omitted.\n- The string`Service` is omitted.\n- CamelCase is used for service naming.\n\n\\Magento\\Customer\\Api\\Data\\CustomerInterface\n\ncustomerCustomerRepositoryV1\n\n\\Magento\\Customer\\Api\\AccountManagementInterface\n\ncustomerAccountManagementV1\n\n\\Enterprise\\Customer\\Service\\V3\\Customer\\AddressInterface\n\nenterpriseCustomerAddressV3\n\n| Original Service Interface Name | Service Name |\n| --- | --- |\n\n## Authentication\n\n---\n\nProtected SOAP resources can be accessed using bearer tokens (OAuth access tokens) over HTTP. Access tokens are strings representing an access authorization issued to the client. For more information, see OAuth-based authentication\n\nThe following PHP script illustrates how to get an access token:\n\n```php\n<?php$opts = [            'http'=> [                'header' => 'Authorization: Bearer 36849300bca4fbff758d93a3379f1b8e'            ]        ];$wsdlUrl = 'http://magento.ll/soap/default?wsdl=1&services=testModule1AllSoapAndRestV1';$serviceArgs = [\"id\" => 1];$context = stream_context_create($opts);$soapClient = new SoapClient($wsdlUrl, ['version' => SOAP_1_2, 'stream_context' => $context]);$soapResponse = $soapClient->testModule1AllSoapAndRestV1Item($serviceArgs); ?>\n```\n\n#### Related topics\n\n- SOAP Reference\n- Service contracts\n- OAuth-based authentication\n\nStatus codes and responses\n\nAuthentication Introduction\n\nLast updated 5/27/2025\n\nWas this helpful?\n\nYes\n\nNo",
+            "title": "Use SOAP Services",
+            "url": "https://developer.adobe.com/commerce/webapi/get-started/soap-web-api-calls"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/soap-web-api-calls",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Using REST endpoints",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/use-rest/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "8f5b7a1a6016dee9615b2d1cb0891963",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/commerce/webapi/rest/use-rest/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "Using REST endpoints\n\n# Using REST endpoints\n\nReview the following pages for more information about Adobe Commerce REST endpoints:\n\n- Search using REST\n- Search with the /search endpoint\n- Retrieve filtered search responses\n- Protected endpoints\n- Restricting access to anonymous web APIs\n- Asynchronous web endpoints\n- Bulk endpoints\n- Bulk operation status endpoints\n- Search for the status of a bulk operation",
+            "title": "Using REST endpoints",
+            "url": "https://developer.adobe.com/commerce/webapi/rest/use-rest/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/rest/use-rest/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication Guide",
+      "url": "https://developer.adobe.com/developer-console/docs/guides/authentication/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "b9abba17f81ddcec82c6c5861535c2df",
+        "results": [
+          {
+            "author": null,
+            "favicon": "data:,",
+            "id": "https://developer.adobe.com/developer-console/docs/guides/authentication/",
+            "image": "https://developer.adobe.com/default-meta-image.png?width=1200&format=pjpg&optimize=medium",
+            "text": "```\ndata-slots=heading, text\n\n```\n\n# Authentication Guide\n\nLearn how to integrate with Adobe products and services in your application securely. The following guide is a technical reference for the Adobe supported authentication types available to your application.\n\n## Overview\n\nAdobe is committed to the privacy and security of our users and their data. Therefore, understanding various authentication and authorization mechanisms is uniquely important for a developer integrating with Adobe products and services.\n\nDepending on the Adobe product or service you are integrating into your app, you may be required to use one or more of the authentication types listed below. Each authentication type has different credential types supporting different platforms (web, mobile, desktop, etc.).\n\nServer to server authentication\n\n1. - OAuth Web App credential\n- OAuth Single Page App credential\n- OAuth Native App credential\n2. - OAuth Server to Server credential\n3. - API Key credential\n4. - Enterprise Web App credential\n\n## User authentication\n\nIf your application needs to read or modify the data owned by an Adobe end-user, it can do so using a user authentication credential. However, before your application can view or edit the user's data, the user would need to provide explicit 'consent' to your application.\n\nView our guide on user authentication credentials -\n\n1. Understanding OAuth 2.0 authorization_code grant flow (3-legged OAuth)\n2. Learning about the different user authentication credential types\n3. Understanding default redirect URI and redirect URI pattern\n4. Implementing user authentication using standard OAuth2 libraries\n\n## Server to server authentication\n\nIf your application needs to read or modify data owned by your application or your organization, you can use a server to server authentication credential. Server to server authentication credentials only allow you to access your application's data or your organization's data and, therefore, do not require an end user to sign in.\n\nView our guide on server to server authentication credentials -\n\n1. Understanding server to server credentials\n2. Learning about the different Server to server authentication credential types\n3. Setting up the credential - credential name, product profiles\n4. Implementing server to server authentication using standard OAuth2 libraries\n5. Rotating client secrets programmatically\n\n```\ndata-slots=text\n\n```\n\nAs of June 30, 2025, Service Account (JWT) credentials have reached their end of life and are no longer supported. All server-to-server integrations must use the OAuth Server-to-Server credentials. View the migration guide to know more.\n\n## API key authentication\n\nIf your application needs to integrate with an Adobe offering that supports unauthenticated workflows (does not require access tokens), you can do so by using API key credential. The API key credential identifies your application to Adobe servers and can help accept/reject requests originating from certain domains that you configure during credential setup.\n\nView our guide on API key credentials -\n\n1. Understanding different uses of the API key credential\n2. Understanding allowed origins\n\n## Admin authentication\n\nIf you are an Adobe Technology Program Partner and your application needs to read or modify the data of an Adobe enterprise customer, you can do so using an admin authentication credential. However, before your application can view or edit the customer's data, a customer admin would need to provide explicit 'consent' to your application.\n\nView our guide on admin authentication credentials -\n\n1. Understanding admin authentication credentials\n2. Understanding how the Enterprise Web App credential works\n3. Implementing the Enterprise Web App credential",
+            "title": "Authentication Guide",
+            "url": "https://developer.adobe.com/developer-console/docs/guides/authentication/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/developer-console/docs/guides/authentication/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Using REST APIs",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/rest_front/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "c70f095283f4b8d327a7e6c693aef26f",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://www.adobe.com/favicon.ico",
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/rest_front/",
+            "image": "https://developer.adobe.com/shared/images/adobe-social-share.png",
+            "text": "Use REST APIs\n[Edit in GitHub](https://github.com/AdobeDocs/commerce-webapi/edit/main/src/pages/get-started/rest_front.md)[Log an issue]()\n# Using REST APIs\nThe Magento REST API defines a set of functions that a developer can use to perform requests and receive responses. These interactions are performed using the HTTP protocol.\nThe caller issues an HTTP request, which contains the following elements:\n* An HTTP header that provides authentication and other instructions\n* A verb, which can be one of GET, POST, PUT, or DELETE.\n* An endpoint, which is a Uniform Resource Indicator (URI) that identifies the server, the web service, and the resource being acted on.\n* The call payload, which is set of input parameters and attributes that you supply with the request.\nMagento returns a response payload as well as an HTTP status code.\nThis guide introduces web API, REST, and cURL command concepts. It shows you how to authenticate and construct and run REST web API calls. You run REST web API calls through[cURL commands](https://developer.adobe.com/commerce/webapi/get-started/gs-curl/)or a REST client.\nRead the following sections to get up and running with the Magento web APIs:\n* [Authentication](https://developer.adobe.com/commerce/webapi/get-started/authentication/)\n* [Construct a request](https://developer.adobe.com/commerce/webapi/get-started/gs-web-api-request/)\n* [Use cURL to run the request](https://developer.adobe.com/commerce/webapi/get-started/gs-curl/)\n* [Review the response](https://developer.adobe.com/commerce/webapi/get-started/gs-web-api-response/)\n[\nIntroduction\n](https://developer.adobe.com/commerce/webapi/get-started/)\n[\n![Jared Hoover](https://github.com/jhadobe.png)![Dima Shevtsov](https://github.com/dshevtsov.png)![Jeff Matthews](https://github.com/jeff-matthews.png)\nLast updated 9/8/2023\n](https://github.com/AdobeDocs/commerce-webapi/commits/main/src/pages/get-started/rest_front.md)\nWas this helpful?\nYes\nNo",
+            "title": "Using REST APIs",
+            "url": "https://developer.adobe.com/commerce/webapi/get-started/rest_front/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developer.adobe.com/commerce/webapi/get-started/rest_front/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

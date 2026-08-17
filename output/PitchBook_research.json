@@ -1,0 +1,205 @@
+{
+  "name": "PitchBook",
+  "category": "Finance and Fintech",
+  "website": "https://pitchbook.com/",
+  "search_queries": [
+    "PitchBook official developer documentation API authentication OAuth",
+    "PitchBook official API documentation REST GraphQL SOAP",
+    "PitchBook official MCP server Model Context Protocol",
+    "PitchBook official API access developer credentials"
+  ],
+  "sources_found": 24,
+  "official_sources_fetched": 7,
+  "sources": [
+    {
+      "title": "Installing the PitchBook Salesforce CRM Plugin  - PitchBook",
+      "url": "https://pitchbook.com/help/installing-salesforce-plugin-lightning",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "6bc4daf847705144b0061539b462c086",
+        "results": [
+          {
+            "author": null,
+            "id": "https://pitchbook.com/help/installing-salesforce-plugin-lightning",
+            "image": "https://pitchbook.brightspotcdn.com/dims4/default/668ff97/2147483647/strip/true/crop/1120x630+40+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk2-prod-pitchbook-prod.s3.us-east-1.amazonaws.com%2Fbrightspot%2Ff5%2F55%2F9651d17342fea55b1453db3000ba%2Fpitchbook-og-image-default.jpg",
+            "text": "Installing the PitchBook Salesforce CRM Plugin - PitchBook\n\n# Help: Installing the PitchBook Salesforce CRM Plugin (Lightning)\n\nLearn the steps to install the Salesforce Plugin (Lightning version) for PitchBook.\n\nOverview\n\nThe PitchBook Salesforce Plugin lets you view and import PitchBook information directly into Salesforce. This guide outlines the steps necessary to include PitchBook data in your Salesforce instance for Salesforce Lightning.\n\n### Not a PitchBook customer?\n\nRequest free trial\n\nRequired admin roles\n\nSalesforce Admin: A Salesforce user with admin privileges and the ability to add apps and edit objects and page layouts. Below we have highlighted the required access:\n\nStandard Object Permissions\n\n- Read & Edit access to Accounts\n- Read, Create & Edit access to Contacts\n- Read, Create & Edit access to Leads\n\nStandard Field-Level Security\n\n- Account, Contact, and Leads should not be Read-only\n\nAdministrative Permissions\n\n- API Enabled\n\nSalesforce Plugin Admin: An individual with access to PitchBook and Salesforce. This person does not need to be an admin in either system. This user’s credentials will be used to link PitchBook to Salesforce.\n\nThe person chosen as the Salesforce Plugin Admin should notify their Account Manager or the PitchBook Support team that they are assuming this role. Once informed, the PitchBook team will enable Salesforce Plugin Admin privileges so Step 3 in this guide can be completed.\n\n## Minimum System Requirements\n\n- Space for 86 custom fields on the Account object (Professional, Enterprise, Unlimited, Salesforce ProSuite)\n- Browser must accept 3rd party cookies from PitchBook.\n- Users must have API-Enabled permission.\n\n## Safelisting IPs\n\nAllow the following IP connections:\n\nPort: 443\n\nOutgoing connections to:\n\n- 104.197.20.11 (sf.pitchbook.com)\n- 162.159.140.76\n- 172.66.0.76\n\nIncoming connections from:\n\n- 35.224.237.71\n- 34.67.57.203\n- 34.171.39.60\n- 34.134.237.69\n- 35.232.95.101\n- 34.30.77.164\n\n### Ready to get started?\n\nInstallation steps\n\nThe installation process is outlined in steps below.\n\n## Download the installation packages\n\nChoose your install environment:\n\n- Live Site: https://login.salesforce.com/packaging/installPackage.apexp?p0=04tKb000000NPru\n- Sandbox: https://test.salesforce.com/packaging/installPackage.apexp?p0=04tKb000000NPru\n\nBe sure to select Install for All Users.\n\nTo confirm installation:\n\n- Go to Salesforce Setup > Manage Connected Apps\n- Locate “PitchBook” and confirm it is version 2.4\n\n## Set up the Plugin user credentials\n\nThis involves setting permissions for Salesforce users to access PitchBook fields and widgets.\n\nWidget vs. Fields\n\n- The widget allows linking to a PitchBook profile inside Salesforce.\n- Fields are visible to all users if added to page layouts.\n\nSteps:\n\n1. Go to Manage Connected Apps > PitchBook Canvas App > Edit Policies\n2. Set “Permitted Users” to Admin approved users are pre-authorized\n3. Go to Manage Profiles and assign access to:\n4. - System Administrator\n- Any other applicable user types\n\nUsers must have PitchBook accounts to access the widget.\n\n## Connect the Salesforce Plugin to PitchBook\n\nNow we need to connect the PitchBook Platform to the Plugin so data can flow into your Salesforce instance. This step must be completed by the Salesforce Plugin Admin mentioned at the top of the guide.\n\nOnce the page is enabled, open the PitchBook Platform and navigate to the Salesforce Plugin page under My PitchBook and Plugins & Apps sections of the side menu.\n\n1. To begin, inform your PitchBook Account Manager or the Support team who the Salesforce Plugin Admin is.\n2. From the Salesforce Plugin page, toggle over to the Settings tab and select Setup OAuth Credentials. You will be prompted to log in to Salesforce with the Salesforce Plugin Admin’s username and password. If your company accesses Salesforce through a custom domain, you may need to enter this domain when entering the credentials.\n3. After logging in, click Allow to permit PitchBook to integrate data into your Salesforce account. Then, test the connection to ensure it works. If you see an error message, re-enter your credentials. If the problem persists, contact the PitchBook Support team.\n\n## Customize your Salesforce Page Layout\n\nNow you can customize the Salesforce page layout and include the PitchBook plug-in widget in objects.\n\n1. Start by navigating to Objects within Setup and selecting the object you’d like to edit. PitchBook plugin for Salesforce is only compatible with Account, Lead and Contact objects.\n2. Once selected, click Page Layouts. In the example image, we are adding the PitchBook data to Account pages.\n3. In this area, select the Layout you’d like to add the PitchBook widget and data to, and click the carrot on the far right to Edit.\n4. In the Page Layout edit mode, create two new sections for PitchBook content. This can be done by grabbing the Section object from the top and drag it to the area you’d like to see it on the page.\n5. Name one section “PitchBook Data” and set the layout to 1-Column. We will use this section for the widget.\n6. Name the second section “PitchBook Fields”. Set this layout to 2-Column and order Left-Right. We will use this section for the PitchBook custom fields.\n\n## Add PitchBook Widget to Salesforce\n\nNow, add the widget to the page layout editor as described in the previous step. In the top section, scroll down to Visualforce Pages, select the PitchBook Information object, and drag it to the PitchBook Data section created earlier.\n\nNote: For all objects, only the PitchBook Information Visual Force page works with Salesforce Lightning. The other two options, PitchBook Link Account & PitchBook Sync Account, are for Salesforce Classic.\n\n1. Once you have placed the object, hover over the module and click the wrench icon to update the configuration screen. From this screen, set the height to 700 pixels on Account/Lead pages or 450 pixels on Contact pages. These changes will ensure the widget displays correctly for users who have access to view and use it.\n\n## Add PitchBook Fields to Salesforce\n\nAdding the PitchBook fields to the page layout is like adding the widget in the previous step. In the Fields section of the Edit Page Layout box, type “PB” in the quick find box. Select all fields by holding down Shift and clicking on the first and last entries. Then drag and drop them into the PitchBook Fields section.\n\nThe following four fields are the minimum requirements for the data to function correctly:\n\n- PitchBookID\n- PitchBook Link\n- PB Last Sync User\n- PB Last Sync Date\n\nConfigure the Salesforce Plugin Integration\n\nOnce the Salesforce integration is connected to PitchBook, you can customize your integration with a few key options. These change how your data is updated in Salesforce and customize the experience.\n\nSetting Up Email Alerts\n\n1. To receive email updates when a contact or lead leaves their firm, go to the PitchBook Platform, then the Plugins & Apps section of the left-hand side-bar, and toggle to the Settings tab.\n2. Once there, indicate whether you would like to receive these results or not. Each authorized user can edit their email alert settings here.\n\nRequesting Access to the Plugin\n\n- Field Access\n\nSalesforce users will have view access to the 83 imported PitchBook fields based on the Salesforce Admin settings selected in Step 2. The fields will not populate with data unless the Salesforce object (Account, Lead, or Contact) has been linked and synced to a PitchBook profile.\n\n- Widget Access\n\nThe PitchBook widget allows users to manually link a Salesforce object (Account, Contact, or Lead) to a PitchBook profile. Once connected, the widget hosts an instance of the PitchBook profile within the Salesforce account page, saving users from having to toggle between two windows to view relevant data.To access and use the PitchBook widget, Salesforce users must individually request access by completing the form that appears on the widget.\n\nBy completing the form, an email is automatically sent to the user’s Account Manager with an ID code. The Account Manager will use the details in the email to activate the user’s account. Only users with both Salesforce and PitchBook user accounts are eligible for widget access.\n\nClients may also provide a list of Salesforce IDs for the users that are to be granted access to the PitchBook widget. These IDs can be found manually using these instructions from Salesforce and sent to your account manager for activation.\n\nNow that you have installed the Salesforce Plugin, follow the link below to view the user guide to get the most out of your Salesforce CRM Plugin for PitchBook.\n\n- Salesforce CRM Plugin user guide\n\n### “PitchBook is the gold standard for data on privately-backed companies and the VC and PE ecosystem. Over the years they have expanded their coverage to provide excellent data on public companies and M&A as well, and have vastly increased the coverage on international companies. The platform is intuitive and easy-to-use and customer service is top-notch.”\n\n—Steven Medley, Senior Market Intelligence Manager, Sidley Austin LLP\n\nSource : G2.com\n\nView our G2 reviews »\n\n## Access PitchBook. Act confidently.\n\nEmail\n\nRequest a free trial",
+            "title": "Installing the PitchBook Salesforce CRM Plugin  - PitchBook",
+            "url": "https://pitchbook.com/help/installing-salesforce-plugin-lightning"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://pitchbook.com/help/installing-salesforce-plugin-lightning",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "MCP Proxy - Model Context Protocol Server",
+      "url": "https://mcp-proxy-external.pitchbook.com/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "3140c8440416e8aa13a2c44d881b153f",
+        "results": [
+          {
+            "author": null,
+            "id": "https://mcp-proxy-external.pitchbook.com/",
+            "text": "MCP Proxy - Model Context Protocol Server\n\n## PitchBook MCP Gateway Production Environment\n\nSecure Access to PitchBook's MCP Servers\n\n### Developer Platform Features\n\nTechnical capabilities for secure MCP server integration and management\n\n#### sf-sandboxer\n\nSF Sandboxer\n\n### Platform Access Points\n\nDirect access to key system endpoints and developer tools\n\n#### OAuth Login\n\nSecure authentication with Okta\n\n#### Health Check\n\nServer and connection status\n\n#### Metrics\n\n#### Available Tools\n\nBrowse all connected MCP tools\n\n#### Create Toolsets\n\nBuild custom tool collections for VS Code\n\n#### Available Prompts\n\nBrowse all connected MCP prompts",
+            "title": "MCP Proxy - Model Context Protocol Server",
+            "url": "https://mcp-proxy-external.pitchbook.com/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://mcp-proxy-external.pitchbook.com/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "How Direct Data brings PitchBook to your full workflow - PitchBook",
+      "url": "https://pitchbook.com/blog/what-is-direct-data",
+      "author": null,
+      "publishedDate": "2023-08-10T00:00:00.000Z",
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "21004a1f02ec206e02dd6642e8e781d1",
+        "results": [
+          {
+            "author": null,
+            "id": "https://pitchbook.com/blog/what-is-direct-data",
+            "image": "https://pitchbook.brightspotcdn.com/dims4/default/7a37097/2147483647/strip/true/crop/2116x1190+112+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk2-prod-pitchbook-prod.s3.us-east-1.amazonaws.com%2Fbrightspot%2Ff6%2F47%2F7500abf4e3f214b58607f299b7c6%2Fblog-header-2340x1190-nkk.png",
+            "publishedDate": "2023-08-10T00:00:00.000Z",
+            "text": "How Direct Data brings PitchBook to your full workflow - PitchBook\n\n## PitchBook blog\n\nYour resource for all things PitchBook\n\nProduct Highlight\n\n# How Direct Data brings PitchBook to your full workflow\n\n## Explore our Direct Data product offering and determine whether the data feed or API integration is better suited to your organization’s needs\n\nAugust 9, 2023\n\nAs organizations change, grow, and evolve due to market shifts and other factors, so too must their tech stacks. Though these adaptations are inevitable in most organizational life cycles, they aren’t indefinitely sustainable and can come with potential pitfalls. For example, the wrong tech infrastructure leads to information disparities, either because different parts of the organization have different programs and access levels or because different programs within a tech stack may not work off the same data.\n\nTo address this, PitchBook provides Direct Data products, which allow you to pull down the exact data you need in a consistent, tailored experience across all the programs you use.\n\n## What is Direct Data?\n\nDirect Data is a system-agnostic PitchBook product offering that integrates platform data with both popular third-party programs and in-house solutions and databases. Direct Data uses flexible, custom parameters to provide you with precisely the data you need you need for the task at hand—either on demand or on a set schedule that reflects your desired cadence. Direct Data can be accessed through both a data feed and API, each of which is designed to serve different client types and use cases. We’ll dig into both below.\n\n| CUSTOMER STORY Fairview Capital creates wins with quantitative data and deep due diligence made possible by PitchBook Read the case study | https://pitchbook.com/blog/pitchbook-for-corporate-venture-capital |\n| --- | --- |\n\n## What does Direct Data provide?\n\nBefore we explain the differences between our two Direct Data products, let’s look at some of their shared attributes.\n\nBoth our data feed and API deliver information on entities. An entity is any database record tracked on PitchBook, such as companies, investors, financing rounds, and funds.\n\nYour chosen group of entities to collect data on is called a universe. Examples of our available universes include “VC-backed companies in the United States” or “companies with female founders in Europe.”\n\n### Available data universes\n\n- Private companies and transactions\n- Public companies and transactions\n- Pre- and post-money valuations\n\n- Series terms\n- Deal multiples\n- Company financials (including EBITDA)\n- Cap tables\n\n- Fund IRR and cash flow multiples\n- Investors and strategic acquirers\n- Professionals\n\nFinally, the data set is the data items and variables— in other words, the information— that emerge from a universe. This can include items such as investments and fundraising data collected on your chosen entities.\n\nBelow, the relationship between entities, universes, and data sets is illustrated through cars trekking along the Direct Data Interchange system. Entities are represented by vehicles, roadways represent universes, and data sets are represented by facts such as vehicle’s number of occupants, what music they are listening to, and the vehicle’s speed.\n\n## What is the PitchBook data feed?\n\nOur data feed is a customizable stream of platform data, delivered to your programs on a personalized schedule. In other words, with data feed, you can decide what data you need (and don’t need) and control how often it’s delivered to you. Using data feed, you receive accurate private market intel on a regular cadence and can easily add relevant datasets to your existing software to strengthen your analysis and discover new opportunities.\n\nWhen setting up your data feed, you’ll be able to fine tune both your universe and data set to match output to your preferences. In other words, you’ll be able to custom define both the entities you capture data on and what specific data points you gather on them, giving you exactly what you need without having to sift through extraneous information.\n\nYou can also adjust your data feed to update daily, weekly, monthly, or quarterly depending on your needs. Data feed also gives you control over both the file format and its end destination, with the ability to deliver to Microsoft Azure, Snowflake, Amazon Web Services, and other programs.\n\n## What is PitchBook data feed ideal for?\n\nData feed is best suited for larger data applications, such as machine learning, data science, and the majority of internal data systems. It is ideal for clients that want an easy-to-manipulate delivery method, since it is generally less taxing on IT resources than the API.\n\n## What is the Direct Data API?\n\nOur flexible API empowers clients to request data on demand—instantly calling down specific data sets. With the API, you can access company, fund, and deal details to detect market shifts, conduct due diligence, and more.\n\nThe Direct Data API is a RESTful JSON that provides clients with on-demand data access for the following platform entities:\n\n- Company\n- Deal\n- Investor\n- Fund\n- Service provider\n- Limited partner\n- Person\n\nLike data feed, the Direct Data API has a configurable universe which developers can use to set parameters for their moment-to-moment updates. The immediacy of this on-demand data makes the API useful for quickly detecting market shifts and having the most current due diligence possible. Its system-agnostic construction also allows the API to be used with custom, in-house applications and CRMs.\n\n## What is the API ideal for?\n\nThe Direct Data API is typically a good fit if you require on-demand data access for a limited sample of entities and also want the freedom to change the entities in their universe regularly. Its moment-to-moment updates also make it useful for integrations that require instant or near instant record population. Though any organization with the proper infrastructure can benefit from the Direct Data API, it is especially valuable to those that want the flexibility to request information on different datasets from day to day.\n\n### Direct Data FAQ\n\nHow is Direct Data different from the PitchBook Platform? Direct Data uses the data feed or API to deliver the contents of the PitchBook Platform to the different applications used in your workflow; they offer the same data in a different presentation.\n\nWhat is the difference between the Direct Data API and data feed? The Direct Data API delivers data on-demand, as needed, while the data feed works on a schedule and is delivered as a file that can then be uploaded into different programs.\n\nWhat types of entities can I include in my API and data feed universes? API and data feed universes both cover the following entities:\n\n- Company\n- Deal\n- Investor\n- Fund\n- Service provider\n- Limited partner\n- Person\n\nWant to try out these features for yourself?\n\nShare:\n\nTags:",
+            "title": "How Direct Data brings PitchBook to your full workflow - PitchBook",
+            "url": "https://pitchbook.com/blog/what-is-direct-data"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://pitchbook.com/blog/what-is-direct-data",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Announcing the launch of our new API and Datafeed - PitchBook",
+      "url": "https://pitchbook.com/blog/announcing-the-launch-of-api-and-datafeed",
+      "author": null,
+      "publishedDate": "2016-06-06T00:00:00.000Z",
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "8e7bdf66b90d5ee61fd6d6512b41cf1b",
+        "results": [
+          {
+            "author": null,
+            "id": "https://pitchbook.com/blog/announcing-the-launch-of-api-and-datafeed",
+            "image": "https://pitchbook.brightspotcdn.com/dims4/default/681f9f0/2147483647/strip/true/crop/709x399+45+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk2-prod-pitchbook-prod.s3.us-east-1.amazonaws.com%2Fbrightspot%2F7d%2F7b%2F54464f45de961358abf29cfc1fe9%2Fapi-datafeed-featured-image.png",
+            "publishedDate": "2016-06-06T00:00:00.000Z",
+            "text": "Announcing the launch of our new API and Datafeed - PitchBook\n\n## PitchBook blog\n\nYour resource for all things PitchBook\n\nProduct Release\n\n# Announcing the launch of our new API and Datafeed\n\n## Announcing the launch of two brand new product offerings: The PitchBook API and the PitchBook Datafeed, making it possible to get our venture capital, private equity and M&A data—directly.\n\nBy PitchBook\n\nJune 5, 2016\n\nYou asked for it, so we (finally) delivered.\n\nOn behalf of all of us here at PitchBook, we are super excited to announce the launch of two brand new product offerings: The PitchBook API and the PitchBook Datafeed, making it possible to get our venture capital, private equity and M&A data—directly.\n\nWith this, API and Datafeed clients can access our company, professionals, investors and deal data outside of the PitchBook Platform, and bring it into their existing tools, systems and software in a way that is both efficient and cost-effective.\n\n“For the last nine years we’ve focused on taking great data and delivering it through an intuitive and insightful user interface—and we know we’re on the right track with the PitchBook Platform,” said Angus Fan, Director of Product at PitchBook. “Our API and Data Feed products came out of our dedication to always pursue better ways to meet the needs of our customers, In this case, a better way came down to providing our clients with the flexibility to access to our raw data directly to more deeply integrate it into their custom application workflows.”\n\nThe PitchBook API gives firms a more flexible, à la carte solution enabling them to bring in specific data points as needed. Datafeed, on the other hand, is a solution for those who require a wider range of information on a consistent basis. Of course, our flagship and award-winning workstation, the PitchBook Platform, is available for those who have more traditional research and analysis needs.\n\n“We’re always looking for better ways to serve our customers and we understand the value of having data how you want it, whenever and wherever you need it. Both our API and Datafeed products meet those needs,” said Founder and CEO, John Gabbert. “This makes it easy for our clients to leverage our data in the most efficient and productive ways possible, so they can focus on their job, their goals and ultimately their efforts to build the great companies of tomorrow.”\n\nShare:\n\nTags:\n\n- Product Release",
+            "title": "Announcing the launch of our new API and Datafeed - PitchBook",
+            "url": "https://pitchbook.com/blog/announcing-the-launch-of-api-and-datafeed"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://pitchbook.com/blog/announcing-the-launch-of-api-and-datafeed",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Products - Business Intelligence Tools - PitchBook",
+      "url": "https://pitchbook.com/products",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "83346e366d8b7d792c0e25857a3b3e77",
+        "results": [
+          {
+            "author": null,
+            "id": "https://pitchbook.com/products",
+            "image": "https://pitchbook.brightspotcdn.com/dims4/default/668ff97/2147483647/strip/true/crop/1120x630+40+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk2-prod-pitchbook-prod.s3.us-east-1.amazonaws.com%2Fbrightspot%2Ff5%2F55%2F9651d17342fea55b1453db3000ba%2Fpitchbook-og-image-default.jpg",
+            "text": "Products - Business Intelligence Tools - PitchBook\n\nPitchBook Platform\n\n# The all-in-one private capital market solution\n\nEmail\n\nRequest a free trial\n\nEmail\n\nRequest a free trial\n\n### Work smarter with one comprehensive source\n\nCapture opportunities and act faster with data, research, and tools that encompass the full breadth and depth of the private capital markets—including millions of companies, deals and people.\n\n### Streamline workflows with AI and app integrations\n\nLeverage real-time insights from anywhere with AI-integrated search, summaries, and predictive tools, accessible through our desktop, mobile, and plugin solutions.\n\n### Drive results with actionable insights\n\nExecute strategies confidently, from sourcing deals to benchmarking funds to planning exits, with reliable tools and data that span sectors and geographies.\n\nStay ahead with superior data and tools\n\nDesktop\n\nAccelerate research and execution with extensive datasets, advanced search, and analytical tools in one seamless interface, designed for the full investment lifecycle.\n\nPitchBook Mobile\n\nMake decisions on the go with extensive data from across the private capital markets through an intuitive interface\n\nPlugins and integrations\n\nElevate your workflows with Excel, PowerPoint, and Chrome integrations that seamlessly fit your existing systems.\n\n## Paid add-ons\n\n### Direct Data\n\n### CRM Integration\n\n### Lumonic\n\n- Track market trends, make faster decisions, and manage private market data with API, Data Feed, and CRM integration. Learn more\n- Elevate the value of proprietary data with plug and play integration that works with your existing CRM systems. Learn more\n- Automate workflows including collection, ingestion, centralization, credit monitoring, and reporting. Learn more\n\n## Faster data discovery with AI tools\n\nMake faster, more confident decisions with advanced artificial intelligence and machine learning technologies, powered by PitchBook’s data.\n\nTransform workflows and beat the market\n\n### Screening capabilities\n\nFind your next investment, lending partner, or acquisition with flexible screeners that create saved dynamic searches, static lists, or customizable alerts.\n\n### Capital market profiles\n\nUncover opportunities, strengthen relationships, and confidently shape your investment and business strategies with extensive profiles spanning the private capital markets.\n\n### Market analysis\n\nNever miss a beat with analyst-curated verticals and actionable investment intelligence.\n\n### Fund analysis\n\nMake smarter decisions at every stage of the investment lifecycle and strengthen LP and GP allocations with unmatched visibility into fund performance.\n\n### Credit and debt analysis\n\nSource collateral, monitor compliance, and benchmark performance with a single, integrated platform covering the full credit lifecycle.\n\n### Capital market research\n\nDrive your next decision with timely private market research that spans asset classes and sectors from pre- to post-investment, plus public equity research on over 110,000 companies.\n\n## Discover what you can achieve with PitchBook\n\nTake a guided tour of PitchBook, highlighting common workflows and tools including the Research Center, Market Maps, and Analyst Workspaces.\n\n## The most trusted private capital markets data provider\n\nLeading capital markets professionals trust PitchBook—read real client reviews on G2 and TrustRadius to learn why.\n\n## Access PitchBook. Act confidently.\n\nEmail\n\nRequest a free trial",
+            "title": "Products - Business Intelligence Tools - PitchBook",
+            "url": "https://pitchbook.com/products"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://pitchbook.com/products",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "PitchBook Premium Connectors - Integrate AI Platforms & Accelerate Insights - PitchBook",
+      "url": "https://pitchbook.com/products/premium-connectors",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "7327b939c1573d74fee082c0fed88741",
+        "results": [
+          {
+            "author": null,
+            "id": "https://pitchbook.com/products/premium-connectors",
+            "image": "https://pitchbook.brightspotcdn.com/dims4/default/668ff97/2147483647/strip/true/crop/1120x630+40+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk2-prod-pitchbook-prod.s3.us-east-1.amazonaws.com%2Fbrightspot%2Ff5%2F55%2F9651d17342fea55b1453db3000ba%2Fpitchbook-og-image-default.jpg",
+            "text": "PitchBook Premium Connectors - Integrate AI Platforms & Accelerate Insights - PitchBook\n\nNatural language search—on your terms\n\n# AI is only as good as its source\n\nPitchBook brings AI + HI—Artificial Intelligence + Human Insights—into enterprise LLMs you already know and trust, giving you instant, trustworthy answers to complex questions. Access the industry’s most comprehensive, accurate, and timely private capital market data and research—wherever you need it.\n\nGet investment-ready insights with PitchBook’s Premium Connector LLM integrations\n\nGet investment-ready insights with PitchBook’s Premium Connector LLM integrations\n\nA new era of AI-powered data and research\n\n### Clarify investment strategies\n\nGet the private capital markets data and research you need—deals, players, and trends—inside your favorite enterprise LLM.\n\n### Analyze new opportunities\n\nUncover prospects, investors, and networking opportunities by combining PitchBook’s authoritative data with world-class analysis.\n\n### Make smarter decisions\n\nStop relying on public sources with questionable accuracy. Power your LLM workflows with insights you can trust.\n\nEnhance financial workflows\n\nWith the PitchBook Premium Connector, clients can use enterprise AI platforms to quickly uncover company data, source new opportunities, and synthesize industry research.\n\n## Discover unrivaled company intelligence\n\nStreamline your financial research journey from search to insight. Retrieve comprehensive data on a specific company, including overviews, financials, deal history, key personnel, and investors.\n\n## Strengthen your competitive analysis\n\nUse natural language search to compare and identify promising investment, M&A, and partnership opportunities with reliable financial and performance metrics.\n\n## Seize emerging investment opportunities\n\nUnlock PitchBook’s comprehensive Research Center and authoritative analyst insights with a simple prompt. Combine industry trends with company, deal, and investor data to identify and seize emerging opportunities.\n\n## Discover why the best LLMs use PitchBook—the pulse of private capital markets.\n\n### Claude\n\n### Finster AI\n\n### Glean AI\n\n### Hebbia\n\n### Microsoft 365 Copilot\n\n### Model ML\n\n### ChatGPT\n\n### Perplexity\n\n### Rogo\n\n### Samaya AI\n\n### Semaverse.AI\n\n- The Premium Connector combines the institutional-grade private capital market intelligence with Anthropic’s Claude for Financial Services to power investor workflows. Learn more\n- PitchBook’s best-in-class private capital market intelligence is now available within Finster Learn more\n- PitchBook’s authoritative private capital market data now powers Glean, the AI platform that already knows what your firm knows. Learn more\n- PitchBook’s authoritative private capital market data is available inside Hebbia’s AI-native document analysis platform. Learn more\n- Access institutional-grade private capital market data and research, directly in Microsoft 365 Copilot. Learn more\n- Model ML’s AI workspace and workflow builder are now powered by PitchBook’s best-in-class data. Learn more\n- PitchBook’s authoritative private capital market data and research deliver instant answers to complex questions inside ChatGPT by OpenAI. Learn more\n- PitchBook’s comprehensive private capital market data now powers Perplexity’s leading AI-answer engine. Access trusted intelligence with the Premium Connector and a conversational interface to inform high-impact decisions. Learn more\n- PitchBook’s authoritative private capital market data can now be unlocked directly inside agentic AI workflows within Rogo. Streamline deal flows by moving from question to presentation-ready comps, memos, and decks with a simple natural language prompt. Learn more\n- PitchBook’s industry-leading private capital market data now powers Samaya’s AI investment platform. Learn more\n- PitchBook’s best-in-class private capital market data now powers Semaverse’s M&A Intelligence Infrastructure. Learn more\n\nRead more \n\n## Request a free trial\n\nFirst name\n\nLast name\n\nBusiness email\n\nPhone\n\nCompany\n\nAre you a student?\n\nI agree to PitchBook’s privacy policy\n\nSubmit\n\n## How to get access\n\nPitchBook clients with seat-based, unlimited, or trial licenses—and an enterprise partner license—can access the PitchBook Premium Connector by following the MCP integration guide.",
+            "title": "PitchBook Premium Connectors - Integrate AI Platforms & Accelerate Insights - PitchBook",
+            "url": "https://pitchbook.com/products/premium-connectors"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://pitchbook.com/products/premium-connectors",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Help: PitchBook Premium Connector: Rogo setup guide - PitchBook",
+      "url": "https://pitchbook.com/help/pitchbook-premium-connector-rogo",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "2c91e9517d3b06b44b786c355fb71ad3",
+        "results": [
+          {
+            "author": null,
+            "id": "https://pitchbook.com/help/pitchbook-premium-connector-rogo",
+            "image": "https://pitchbook.brightspotcdn.com/dims4/default/668ff97/2147483647/strip/true/crop/1120x630+40+0/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk2-prod-pitchbook-prod.s3.us-east-1.amazonaws.com%2Fbrightspot%2Ff5%2F55%2F9651d17342fea55b1453db3000ba%2Fpitchbook-og-image-default.jpg",
+            "text": "Help: PitchBook Premium Connector: Rogo setup guide - PitchBook\n\n# Help: PitchBook Premium Connector: Rogo setup guide\n\nThis article explains the steps to integrate the PitchBook Premium Connector with Rogo.\n\nOverview\n\nWhen you want to use both PitchBook and Rogo, switching between platforms can add unnecessary steps. The PitchBook Premium Connector streamlines this by enabling secure, direct access to PitchBook data within Rogo.\n\nThis article outlines the requirements and steps to set up the connector, enabling Rogo to reference PitchBook data in your workflow.\n\n### Not a PitchBook customer?\n\nAccess and authentication\n\nTo connect and use the PitchBook Premium Connector, you need:\n\n- A seat-based, unlimited, or PitchBook trial license.\n- Single sign-on (SSO) credentials. For more information about PitchBook’s SSO steps, visit our Help Center article Getting started with single sign-on (SSO).\n\n### Ready to get started?\n\nUsage\n\nWith Premium Connector access, you get:\n\n- 150 tool calls per hour – In any 60-minute window, you can make up to 150 individual requests to pull PitchBook data.\n\n- 300 tool calls per day – Across a full 24-hour period, you have 300 total requests to pull PitchBook data.\n\n### “PitchBook is the gold standard for data on privately-backed companies and the VC and PE ecosystem. Over the years they have expanded their coverage to provide excellent data on public companies and M&A as well, and have vastly increased the coverage on international companies. The platform is intuitive and easy-to-use and customer service is top-notch.”\n\n—Steven Medley, Senior Market Intelligence Manager, Sidley Austin LLP\n\nSource : G2.com\n\nView our G2 reviews »\n\nIntegration steps\n\n1. Reach out to your Rogo representative to request that PitchBook Premium be enabled. Their team will enable the connector on their side for your workspace.\n\n2. Once Rogo confirms the Premium Connector is enabled, open a chat with Rogo.\n\n3. Select your name in the bottom left corner. Select Account Settings.\n\n4. From the Connectors tab, locate PitchBook MCP.\n\n5. Select Connect.\n\n6. Log in to your PitchBook account through the pop-up. PitchBook data will now be available in Rogo.\n\nNote: The Premium Connector stays connected for up to 30 days of inactivity. If it disconnects, Rogo will show a pop-up on the landing page inviting you to reconnect.\n\nHelpful links\n\nCheck out the articles below for more information on PitchBook Premium Connector.\n\n- Getting started with PitchBook Premium Connector\n- PitchBook prompt library for Premium Connectors\n\n## Access PitchBook. Act confidently.\n\nEmail\n\nRequest a free trial",
+            "title": "Help: PitchBook Premium Connector: Rogo setup guide - PitchBook",
+            "url": "https://pitchbook.com/help/pitchbook-premium-connector-rogo"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://pitchbook.com/help/pitchbook-premium-connector-rogo",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

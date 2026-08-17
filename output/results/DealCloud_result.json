@@ -1,0 +1,60 @@
+{
+  "name": "DealCloud",
+  "category": "CRM and Sales",
+  "description": "DealCloud provides a REST API for data, schema, publications and user management, supports OAuth2 client‑credentials authentication, API keys, GraphQL via its MCP server, and offers Python and C# SDKs.",
+  "auth_methods": [
+    "OAuth2 Client Credentials",
+    "API Key"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Users can enable API access in the DealCloud UI, generate an API key from their profile, and use the client_id and client_secret to request an OAuth2 bearer token without contacting sales or support.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "SDKs"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://api.docs.dealcloud.com/docs/data"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "DealCloud MCP Server provides a set of read‑only tools (e.g., name_lookup, search, execute_query) for AI assistants to retrieve schema and data via GraphQL.",
+    "evidence_url": "https://api.docs.dealcloud.com/mcp/tools"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "DealCloud uses OAuth2 Client Credentials flow to obtain a bearer token.",
+      "url": "https://api.docs.dealcloud.com/docs/token"
+    },
+    {
+      "claim": "API keys can be obtained by users via the DealCloud UI after enabling API permissions.",
+      "url": "https://api.docs.dealcloud.com/docs/apikeys"
+    },
+    {
+      "claim": "Data APIs are REST endpoints for creating, retrieving, updating, and deleting records.",
+      "url": "https://api.docs.dealcloud.com/docs/data"
+    },
+    {
+      "claim": "DealCloud provides Python and C# SDKs with authentication examples.",
+      "url": "https://api.docs.dealcloud.com/sdk/python/authentication"
+    },
+    {
+      "claim": "DealCloud MCP Server is an official component exposing tools for AI assistants.",
+      "url": "https://api.docs.dealcloud.com/mcp"
+    },
+    {
+      "claim": "MCP Tools list includes GraphQL‑related operations such as search_schema, introspect, and execute_query.",
+      "url": "https://api.docs.dealcloud.com/mcp/tools"
+    },
+    {
+      "claim": "MCP authentication uses OAuth sign‑in flow per user.",
+      "url": "https://api.docs.dealcloud.com/mcp/authentication"
+    }
+  ]
+}

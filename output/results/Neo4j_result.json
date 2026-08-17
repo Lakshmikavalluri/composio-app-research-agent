@@ -1,0 +1,47 @@
+{
+  "name": "Neo4j",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Neo4j is a graph database platform that provides query, GraphQL, and REST APIs.",
+  "auth_methods": [
+    "Basic authentication",
+    "Bearer authentication",
+    "Kerberos authentication",
+    "OpenID Connect (OIDC)",
+    "Custom authentication"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can configure OpenID Connect (OIDC) for self‑service SSO authentication and obtain credentials via the Aura console or by setting up local credentials. Some advanced features (e.g., MCP) require a running Neo4j instance, which may involve additional setup.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "Query API"
+    ],
+    "breadth": "Wide",
+    "evidence_url": "https://neo4j.com/docs/query-api/current/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Neo4j implements the Model Context Protocol (MCP), an open standard that enables external tools and agents to connect to Neo4j for schema discovery, query execution, and graph algorithm access.",
+    "evidence_url": "https://neo4j.com/docs/mcp/current/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Neo4j supports self‑service authentication using OpenID Connect (OIDC).",
+      "url": "https://neo4j.com/docs/operations-manual/current/authentication-authorization/sso-integration/"
+    },
+    {
+      "claim": "Neo4j provides a Query API for executing Cypher statements over HTTP/HTTPS.",
+      "url": "https://neo4j.com/docs/query-api/current/"
+    },
+    {
+      "claim": "Neo4j implements the Model Context Protocol (MCP).",
+      "url": "https://neo4j.com/docs/mcp/current/"
+    }
+  ]
+}

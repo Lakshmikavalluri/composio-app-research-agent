@@ -1,0 +1,49 @@
+{
+  "name": "YouTube Transcript",
+  "category": "AI, Research and Media-native",
+  "description": "A REST API that extracts transcripts from YouTube videos and provides related endpoints for video info, search, channel and playlist data.",
+  "auth_methods": [
+    "Bearer token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can sign up at transcriptapi.com, obtain an API key from their dashboard, and start using the API immediately. A free tier provides 100 credits with no credit‑card required. No sales or partnership contact is required for basic access.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Multiple endpoints covering transcript extraction, video info, search, channel resolution, channel search, channel videos, channel latest, and playlist videos.",
+    "evidence_url": "https://transcriptapi.com/docs/api/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "TranscriptAPI offers a native Model Context Protocol (MCP) server compatible with Claude, Cursor, Windsurf, ChatGPT, and OpenClaw, enabling AI agents to pull YouTube transcripts directly.",
+    "evidence_url": "https://transcriptapi.com/blog/youtube-transcript-api-complete-developer-guide"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "The API uses Bearer token authentication (API key in Authorization header).",
+      "url": "https://transcriptapi.com/docs/api/"
+    },
+    {
+      "claim": "Developers can obtain an API key from their dashboard after signing up; free tier provides 100 credits with no credit card required.",
+      "url": "https://transcriptapi.com/docs/api/"
+    },
+    {
+      "claim": "Provides endpoints: GET /youtube/transcript, /youtube/info, /youtube/search, /youtube/channel/resolve, /youtube/channel/search, /youtube/channel/videos, /youtube/channel/latest, /youtube/playlist/videos.",
+      "url": "https://transcriptapi.com/docs/api/"
+    },
+    {
+      "claim": "TranscriptAPI has a native MCP server that works with Claude, Cursor, Windsurf, ChatGPT, and OpenClaw.",
+      "url": "https://transcriptapi.com/blog/youtube-transcript-api-complete-developer-guide"
+    },
+    {
+      "claim": "The API is a RESTful HTTP service with clear rate‑limit headers and error handling, making it suitable for building agent toolkits.",
+      "url": "https://transcriptapi.com/docs/api/"
+    }
+  ]
+}

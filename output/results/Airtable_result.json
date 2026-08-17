@@ -1,0 +1,62 @@
+{
+  "name": "Airtable",
+  "category": "Productivity and Project Management",
+  "description": "Airtable provides a Web API that follows REST semantics, uses JSON for objects, and supports standard HTTP codes. It enables integration of Airtable data with external systems and offers official client libraries for JavaScript as well as community clients for other languages.",
+  "auth_methods": [
+    "Personal Access Token",
+    "OAuth Access Token"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Personal access tokens can be created directly by developers at the /create/tokens page. OAuth integrations can be registered at the /create/oauth page, but enterprise organizations may require an admin to allow‑list the integration before it can be used.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Extensive (records CRUD, base and schema management, comments, webhooks, automations, workspaces, interfaces, etc.)",
+    "evidence_url": "https://airtable.com/developers/web/api/introduction"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Airtable offers an official Model Context Protocol (MCP) server that lets AI tools (e.g., Claude, ChatGPT) securely query and act on Airtable data, respecting the user's existing permissions. The MCP server supports searching, creating, updating records, creating bases, interfaces, and automations.",
+    "evidence_url": "https://support.airtable.com/v1/docs/using-the-airtable-mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Airtable is a productivity and project management platform",
+      "url": "https://airtable.com/developers"
+    },
+    {
+      "claim": "The API follows REST semantics and uses JSON",
+      "url": "https://airtable.com/developers/web/api/introduction"
+    },
+    {
+      "claim": "Authentication uses token‑based Bearer header with Personal Access Tokens and OAuth tokens",
+      "url": "https://airtable.com/developers/web/api/authentication"
+    },
+    {
+      "claim": "Personal access tokens can be created at /create/tokens",
+      "url": "https://airtable.com/developers/web/guides/personal-access-tokens"
+    },
+    {
+      "claim": "OAuth integrations can be registered at /create/oauth",
+      "url": "https://airtable.com/developers/web/guides/oauth-integrations"
+    },
+    {
+      "claim": "A wide range of scopes (records, schema, workspaces, webhooks, automations, etc.) are available, indicating extensive API breadth",
+      "url": "https://airtable.com/developers/web/api/scopes"
+    },
+    {
+      "claim": "Airtable provides an official MCP server for AI tool integration",
+      "url": "https://support.airtable.com/v1/docs/using-the-airtable-mcp-server"
+    },
+    {
+      "claim": "The API surface is accessible and documented, enabling agent toolkit construction",
+      "url": "https://airtable.com/developers/web/api/authentication"
+    }
+  ]
+}

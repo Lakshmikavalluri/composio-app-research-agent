@@ -1,0 +1,265 @@
+{
+  "name": "Harvest",
+  "category": "Productivity and Project Management",
+  "website": "https://help.getharvest.com/api-v2/",
+  "search_queries": [
+    "Harvest official developer documentation API authentication OAuth",
+    "Harvest official API documentation REST GraphQL SOAP",
+    "Harvest official MCP server Model Context Protocol",
+    "Harvest official API access developer credentials"
+  ],
+  "sources_found": 21,
+  "official_sources_fetched": 9,
+  "sources": [
+    {
+      "title": "Authentication – Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "3a065c48ef85735e3433fdc3b7ccfed8",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.getharvest.com/images/favicon.ico",
+            "id": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Authentication – Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\nHelp Topics\n\n# Authentication\n\n## Introduction\n\nThe V2 API requires an access token to authenticate requests. There are two options available to you:\n\n- A Personal Access Token which is tied directly to you and is the quickest way to start playing around with the API.\n- Implementing a full OAuth2 Authentication flow which allows other people to use your Harvest integrations.\n\n## Personal access tokens\n\nThe API can be accessed by creating a Personal Access Token from the Developers section of Harvest ID. After creating it you’ll be provided with a random token and a list of your account IDs.\n\nPersonal Access Tokens are the preferred method when you want to write your own scripts that consume our API. Typical use cases for Personal Access Tokens are scripts that build custom reports, sync data between different accounts, or automate tasks that would otherwise take a long time when done manually.\n\nPersonal Access Tokens replace the Basic Authentication method that was used in our v1 API, as this is more secure. Within the Developers section you’ll see a list of all your Personal Access Tokens, when they were last used, and you’ll be able to easily revoke them if necessary.\n\nOnce generated, a Personal Access Token can be used to access the API by either providing the token in the Authorization header or including it in the query string. Each request will require your account ID as well, since you can use this Personal Access Token to access any of your Harvest or Forecast accounts.\n\n### Header authentication example\n\n```\ncurl -H \"Authorization: Bearer $ACCESS_TOKEN\" \\\n     -H \"Harvest-Account-Id: $ACCOUNT_ID\" \\\n     -H \"User-Agent: MyApp ([email protected])\" \\\n     https://api.harvestapp.com/v2/users/me\n```\n\n### Query string authentication example\n\n```\ncurl -H \"User-Agent: MyApp ([email protected])\" \\\n     \"https://api.harvestapp.com/v2/users/me?access_token=$ACCESS_TOKEN&account_id=$ACCOUNT_ID\"\n```\n\n## OAuth2 application\n\nIf you are interested in building integrations that other users can use, you will need to register an OAuth2 Application, also known as an OAuth2 Client. The application can be created from the Developers section of Harvest ID, and you will be required to provide some information:\n\n- Name–name of your application.\n- Redirect URL–the URL in your integration; successful authentications will be redirected to by default.\n- Multi Account–does your integration support multiple user account access or work with only one authenticated account.\n- Products–scope of access requested; can be either Harvest, Forecast or both. It is advised to pick the minimal scope required for the integration to work.\n\n## OAuth2 authorization flow\n\n### For server-side applications\n\nWe use the Authorization Code flow for server-side authorization. To start the authorization flow, you need to redirect the user to the following URL:\n\n```\nhttps://id.getharvest.com/oauth2/authorize?client_id={CLIENT_ID}&response_type=code\n\n```\n\nThis URL allows the user to authenticate on Harvest ID and lets them authorize access to their account(s) depending on your OAuth2 Application settings and their choice.\n\nThis endpoint accepts other parameters:\n\n- `state`–(optional) used to pass any value that will get sent back to you when redirecting back to your application.\n- `redirect_uri`–(optional) the default Redirect URL can be further customized here if needed, but needs to start with the Redirect URL registered with your Application.\n\nAfter a successful authorization, the user will be redirected back to the Redirect URL you specified when registering your OAuth2 application, or the`redirect_uri` you provided. These parameters will be attached:\n\n- `code`–an authorization code that you will have to exchange for a set of Refresh and Access Tokens. You will be able to use this Access Token to access the user’s account on their behalf.\n- `state`–(optional) contains the original value for the`state` parameter that was passed at the beginning of the authorization.\n- `scope`–contains a list of space-separated strings describing the granted access scope. See the Scopes section for further explanation.\n\nOnce you have the Authorization Code, you can exchange it for a set of Access and Refresh Tokens:\n\n```\ncurl -X POST \\\n  -H \"User-Agent: MyApp ([email protected])\" \\\n  -d \"code=$AUTHORIZATION_CODE\" \\\n  -d \"client_id=$CLIENT_ID\" \\\n  -d \"client_secret=$CLIENT_SECRET\" \\\n  -d \"grant_type=authorization_code\" \\\n  'https://id.getharvest.com/api/v2/oauth2/token'\n```\n\nResponse:\n\n```\n{\n  \"access_token\":  \"{ACCESS_TOKEN}\",\n  \"refresh_token\": \"{REFRESH_TOKEN}\",\n  \"token_type\":    \"bearer\",\n  \"expires_in\":    1209600\n}\n```\n\nWhen your Access Token is about to expire, you can use the Refresh Token to get a new Access Token:\n\n```\ncurl -X POST \\\n  -H \"User-Agent: MyApp ([email protected])\" \\\n  -H \"Accept: application/json\" \\\n  -d \"refresh_token=$REFRESH_TOKEN\" \\\n  -d \"client_id=$CLIENT_ID\" \\\n  -d \"client_secret=$CLIENT_SECRET\" \\\n  -d \"grant_type=refresh_token\" \\\n  'https://id.getharvest.com/api/v2/oauth2/token'\n```\n\nResponse:\n\n```\n{\n  \"access_token\": \"{NEW_ACCESS_TOKEN}\",\n  \"refresh_token\": \"{REFRESH_TOKEN}\",\n  \"token_type\":    \"bearer\",\n  \"expires_in\":    1209600\n}\n```\n\n### For client-side applications\n\nWe use the Implicit Grant flow for client-side authorization. These are typically applications that run entirely on the browser and issue Cross-Origin requests to our API. The difference is that you’ll get a single Access Token back that you can use immediately.\n\nIf a backend server is available, we recommend the Authorization Code flow, because it’s more secure and the access token is never visible by a browser.\n\nTo start the authorization flow, redirect the user to the following URL:\n\n```\nhttps://id.getharvest.com/oauth2/authorize?client_id={CLIENT_ID}&response_type=token\n\n```\n\nThis URL allows the user to authenticate on Harvest ID and lets them authorize access to their account(s) depending on your OAuth2 Application settings and their choice.\n\nThis endpoint accepts other parameters:\n\n- `state`–(optional) used to pass any value that will get sent back to you when redirecting back to your application.\n- `redirect_uri`–(optional) the default Redirect URL can be further customized here if needed, but needs to start with the Redirect URL registered with your Application.\n\nAfter a successful authorization, the user will be redirected back to the Redirect URL you specified when registering your OAuth2 application, or the`redirect_uri` you provided. These parameters will be attached:\n\n- `access_token`–the Access Token token that can be used to authenticate the requests on the user’s behalf.\n- `token_type`–will always be`bearer`.\n- `expires_in`–time in seconds until the token expires.\n- `state`–(optional) contains the original value for the`state` parameter that was passed at the beginning of the authorization.\n- `scope`–contains a list of space-separated strings describing the granted access scope. See the Scopes section for further explanation.\n\n## Scopes and account access\n\nPersonal Access Tokens have the`all` scope by default, so you have full access to all of your accounts. For OAuth2 Applications, it can vary depending on the options you selected and the authorization the user might give you.\n\nThe`scope` can contain one or more of these values:\n\n- `harvest:{ACCOUNT_ID}`–a Harvest account ID that the user granted access to.\n- `forecast:{ACCOUNT_ID}`–a Forecast account ID that the user granted access to.\n- `harvest:all`–the user granted access to all of their Harvest accounts.\n- `forecast:all`–the user granted access to all of their Forecast accounts.\n- `all`–the user granted access to all of their accounts.\n\nIf you registered your app as needing access to just one account, the user will choose which account to authorize, and you’ll only get one scope back, either`harvest:{ACCOUNT_ID}` or`forecast:{ACCOUNT_ID}`, depending on which products you chose to work with.\n\nIf your app can work with multiple accounts, you can get any combination of those scopes depending on what the user chose to authorize. Use that list or consume Harvest ID’s`accounts` endpoint to figure out which accounts you can access:\n\n```\nGET https://id.getharvest.com/api/v2/accounts\n\n```\n\nExample Request (note that the account ID is not necessary):\n\n```\ncurl \"https://id.getharvest.com/api/v2/accounts\" \\\n  -H \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  -H \"User-Agent: MyApp ([email protected])\"\n```\n\nExample Response:\n\n```\n{\n  \"user\": {\n    \"id\": 1,\n    \"first_name\": \"Albert\",\n    \"last_name\": \"Llop\",\n    \"email\": \"[email protected]\"\n  },\n  \"accounts\": [\n    {\n      \"id\": 10254,\n      \"name\": \"Sterling Cooper Advertising Agency\",\n      \"product\": \"harvest\"\n    },\n    {\n      \"id\": 88888,\n      \"name\": \"Iridesco\",\n      \"product\": \"forecast\"\n    },\n    {\n      \"id\": 88903,\n      \"name\": \"Sterling Cooper Advertising Agency\",\n      \"product\": \"forecast\"\n    }\n  ]\n}\n```\n\n#### Still have questions? We’re happy to help!\n\nHelp Topics",
+            "title": "Authentication – Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Overview – Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/introduction/overview/general/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "d6100f4bf677e5485a830cf560f95798",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.getharvest.com/images/favicon.ico",
+            "id": "https://help.getharvest.com/api-v2/introduction/overview/general/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Overview – Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\nHelp Topics\n\n# Overview\n\nThe Harvest V2 API is a REST API that allows you to interact with your Harvest account programmatically. You can track time, log expenses, create projects, and more.\n\n## API requests\n\nHarvest requires applications to authenticate all requests with OAuth2 or Personal Access Tokens. The following HTTP methods are supported:\n\n- GET\n- POST\n- PATCH\n- DELETE\n\nWhen issuing a GET request, parameters should be included in the URL query string:\n\n```\ncurl https://api.harvestapp.com/v2/tasks?page=2&per_page=10 \\\n  -H \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  -H \"Harvest-Account-Id: $ACCOUNT_ID\" \\\n  -H \"User-Agent: MyApp ([email protected])\"\n\n```\n\nWhen issuing a POST or PATCH request, parameters should be included in the request body. Request parameters can either be formatted in JSON or submitted as form data. When submitting request parameters as JSON, you must pass`application/json` in the`Content-Type` header.\n\nWe also require that each request include a`User-Agent` header with both:\n\n- The name of your application\n- A link to your application or email address\n\nWe use this information to get in touch if you’re doing something wrong (so we can warn you before you’re blocked) or something awesome (so we can congratulate you). Here are examples of acceptable`User-Agent` headers:\n\n- `User-Agent: Trello (http://trello.com/contact)`\n- [email protected]`User-Agent: John's Harvest Integration ()`\n\n### Notes about user agents\n\n- If you don’t include a`User-Agent` header, you’ll get a`400 Bad Request` response.\n- If you use a non-standard User Agent or deviate from the pattern suggested above, you may encounter connectivity issues with Harvest’s API.\n\n#### JSON\n\n```\ncurl -X POST https://api.harvestapp.com/v2/tasks \\\n  -H \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  -H \"Harvest-Account-Id: $ACCOUNT_ID\" \\\n  -H \"User-Agent: MyApp ([email protected])\" \\\n  -H \"Content-Type: application/json\" \\\n  -d \"{\\\"name\\\":\\\"My New Task\\\"}\"\n\n```\n\n#### Form data\n\n```\ncurl -X POST https://api.harvestapp.com/v2/tasks \\\n  -H \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  -H \"Harvest-Account-Id: $ACCOUNT_ID\" \\\n  -H \"User-Agent: MyApp ([email protected])\" \\\n  -d name=\"My New Task\"\n\n```\n\n## API responses\n\nHarvest formats response bodies in JSON and uses HTTP response codes to indicate the success or failure of an API request. The following are the HTTP status codes that you may encounter when using the API along with a brief explanation of when they occur.\n\n| Code | Explanation |\n| --- | --- |\n| 200 | Your request was successful. |\n| 201 | A new object has been created. Its representation will be returned in the response body. |\n| 403 | The object you requested was found but you don’t have authorization to perform your request. |\n| 404 | The object you requested can’t be found. |\n| 422 | There were errors processing your request. Check the response body for additional information. |\n| 429 | Your request has been throttled. Refer to the Rate Limiting section for details. |\n| 500 | There was a server error. Contact [email protected] for help. |\n\n## Rate limiting\n\nWe have an API throttle that blocks accounts that exceed our API rate limits. We reserve the right to tune the limitations, but they are always set high enough to allow a well-behaving interactive program to do its job.\n\n- The rate limit for general API requests is 100 requests per 15 seconds.\n- The rate limit for Reports API requests is 100 requests per 15 minutes.\n\nFor batch processes and API developers who still need to perfect their code, this throttle may be an inadvertent blocker. Just wait a bit, and try again. Since the throttle is reset with each call, the throttle will lift itself in a few minutes and API calls may resume.\n\nWhen the rate limit is exceeded Harvest will send an HTTP 429 status code. The number of seconds until the throttle is lifted is sent via the Retry-After HTTP header, as specified in RFC 2616.\n\nPlease remember to write your application carefully, caching when possible. In case of abuse you may be blocked, disallowing further API access.\n\n## Conventions\n\nWhen you encounter a value surrounded by curly braces, you should replace it with a value appropriate to your context. For example, if your Harvest project’s ID is`1234` and the documentation provides the following URL:\n\n```\nhttps://api.harvestapp.com/v2/projects/{PROJECT_ID}\n\n```\n\nyou would replace the`{PROJECT_ID}` with the actual project ID, like so:\n\n```\nhttps://api.harvestapp.com/v2/projects/1234\n\n```\n\nWe also make use of shell variables in our example requests (e.g.`$ACCESS_TOKEN`). If your operating system supports shell variables, you can set shell variables like this:\n\n```\nACCESS_TOKEN=\"my-access-token\"\nACCOUNT_ID=\"my-account-id\"\nUSER_AGENT=\"MyApp ([email protected])\"\n\n```\n\nThen, you can reference them by prefixing them with a`$`:\n\n```\ncurl -X POST https://api.harvestapp.com/v2/company \\\n  -H \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  -H \"Harvest-Account-Id: $ACCOUNT_ID\" \\\n  -H \"User-Agent: $USER_AGENT\"\n\n```\n\nThis should allow you to copy/paste most of the example requests without needing to change anything aside from IDs.\n\n## Data types\n\n| Type | Example | Description |\n| --- | --- | --- |\n| boolean | `true` | Either`true` or`false`. |\n| string | `\"foo\"` | A double-quoted sequence of characters. |\n| integer | `42` | A non-negative integer value. |\n| decimal | `6.8` | A decimal value. The supported precision is field-dependent. |\n| date | `\"2017-12-31\"` | An ISO 8601 formatted string containing just the date portion. |\n| datetime | `\"2017-12-31T14:59:22Z\"` | An ISO 8601 formatted string containing a UTC date and time. |\n| time | `\"14:59\"``\"2:59pm\"` | A string containing a 12-hour or 24-hour time depending on the Time Format configured for your account. You can check this on the Settings page in your Harvest account or the`clock` attribute the Company API. |\n| array | `[ 1, 2, 3 `] | A JSON array. |\n| object | `{ name: \"value\" }` | A JSON object. |\n\n#### Still have questions? We’re happy to help!\n\nHelp Topics",
+            "title": "Overview – Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/introduction/overview/general/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/introduction/overview/general/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication – Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/authentication-api/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "9802cc57370b8e71d91fd8ec59f5bd6f",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.getharvest.com/images/favicon.ico",
+            "id": "https://help.getharvest.com/api-v2/authentication-api/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Authentication – Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\n#### Authentication\n\nAuthentication – Harvest API V2 Documentation\n[\n![Harvest](https://help.getharvest.com/images/harvest-logo.svg)\nAPI V2 Documentation\n](https://help.getharvest.com/api-v2)\n[\n![email](https://help.getharvest.com/images/icon-email-rebrand.svg)\nContact Us\n](https://www.getharvest.com/contact?from=helpcenter)\n# Welcome to the Harvest API v2 Help Center\n1. [Harvest API V2 Documentation](https://help.getharvest.com/api-v2/)\n2. [Authentication](https://help.getharvest.com/api-v2/authentication-api/index)\nThis is the [current](https://www.getharvest.com/blog/2017/09/introducing-harvest-api-v2/) API V2 documentation. You can still view the [legacy API V1 documentation](https://help.getharvest.com/api-v1/).\n#### Authentication",
+            "title": "Authentication – Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/authentication-api/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/authentication-api/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code Samples – Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/introduction/overview/code-samples/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "a62186435efca78ae732ca332baf55d6",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.getharvest.com/images/favicon.ico",
+            "id": "https://help.getharvest.com/api-v2/introduction/overview/code-samples/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Code Samples – Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\nHelp Topics\n\n# Code Samples\n\n## Accessing the API via code\n\nHere are several examples of using the v2 API using some popular languages:\n\n## OAuth sample\n\nThere is a live demo of the OAuth implicit grant flow from a client-side application. The source code is also available.\n\n#### Still have questions? We’re happy to help!\n\nHelp Topics",
+            "title": "Code Samples – Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/introduction/overview/code-samples/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/introduction/overview/code-samples/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "86f286306b316694c2d45e5eb4dff83a",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.getharvest.com/images/favicon.ico",
+            "id": "https://help.getharvest.com/api-v2/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\n### API Introduction\n\n### Authentication\n\n### Clients API\n\n### Company Settings\n\n### Invoices API\n\n### Estimates API\n\n### Expenses API\n\n### Tasks API\n\n### Timesheets API\n\n### Projects API\n\n- Project User Assignments\n- Project Task Assignments\n- Projects\n\n### Roles API\n\n### Users API\n\n### Reports API\n\n- Expense Reports\n- Uninvoiced Report\n- Time Reports\n- Project Budget Report",
+            "title": "Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "OAuth 2.0 Authentication – Harvest API V1 Documentation",
+      "url": "https://help.getharvest.com/api-v1/authentication/authentication/oauth/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "77deea1906634ab386afafeea8e15650",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.getharvest.com/images/favicon.ico",
+            "id": "https://help.getharvest.com/api-v1/authentication/authentication/oauth/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "OAuth 2.0 Authentication – Harvest API V1 Documentation\n\n# Welcome to the Harvest API v1 Help Center\n\nThe V1 API has been deprecated, but will continue to function for legacy applications. As of January 1st, 2019, we will only offer technical support for the V2 API.\n\nHelp Topics\n\n# OAuth 2.0 Authentication\n\nThe OAuth 2.0 standard provides your users with a secure way to access Harvest data without providing sensitive information like usernames and passwords.\n\n### Registering your application\n\nYou’ll need to register your application with Harvest (you must be logged in as an Administrator on your account to access this page) before using OAuth 2.0 for authorization. After you register, we’ll provide you with credentials that your application can use to communicate with Harvest.\n\nTo register your application, please visit: https://YOURACCOUNT.harvestapp.com/oauth2/clients\n\nNote: The OAuth 2.0 Sample App is a great starting point if you’d like to experiment with Harvest’s OAuth 2.0 using your own registered client ID and secret.\n\n### Access token\n\nAccess tokens allow your application to communicate with Harvest on behalf of your users. Each user is granted a token which expires in 18 hours.\n\n#### Still have questions? We’re happy to help!\n\nContact Us\n\nHelp Topics",
+            "title": "OAuth 2.0 Authentication – Harvest API V1 Documentation",
+            "url": "https://help.getharvest.com/api-v1/authentication/authentication/oauth/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v1/authentication/authentication/oauth/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Authentication – Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/authentication-api/index",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "9b6266a53bffc3d04c0737d930a50c8e",
+        "results": [
+          {
+            "author": null,
+            "id": "https://help.getharvest.com/api-v2/authentication-api/index",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Authentication – Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\n#### Authentication\n\nAuthentication – Harvest API V2 Documentation\n[\n![Harvest](/images/harvest-logo.svg)\nAPI V2 Documentation\n](/api-v2)\n[\n![email](/images/icon-email-rebrand.svg)\nContact Us\n](https://www.getharvest.com/contact?from=helpcenter)\n# Welcome to the Harvest API v2 Help Center\n1. [Harvest API V2 Documentation](/api-v2/)\n2. [Authentication](/api-v2/authentication-api/index)\nThis is the [current](https://www.getharvest.com/blog/2017/09/introducing-harvest-api-v2/) API V2 documentation. You can still view the [legacy API V1 documentation](/api-v1/).\n#### Authentication",
+            "title": "Authentication – Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/authentication-api/index"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/authentication-api/index",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Clients API – Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/clients-api/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "e466133e8378fb4e5b99e2794c16cd29",
+        "results": [
+          {
+            "author": null,
+            "id": "https://help.getharvest.com/api-v2/clients-api/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Clients API – Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\n#### Clients API\n\nClients API – Harvest API V2 Documentation\n[\n![Harvest](/images/harvest-logo.svg)\nAPI V2 Documentation\n](/api-v2)\n[\n![email](/images/icon-email-rebrand.svg)\nContact Us\n](https://www.getharvest.com/contact?from=helpcenter)\n# Welcome to the Harvest API v2 Help Center\n1. [Harvest API V2 Documentation](/api-v2/)\n2. [Clients API](/api-v2/clients-api/index)\nThis is the [current](https://www.getharvest.com/blog/2017/09/introducing-harvest-api-v2/) API V2 documentation. You can still view the [legacy API V1 documentation](/api-v1/).\n#### Clients API",
+            "title": "Clients API – Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/clients-api/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/clients-api/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Postman Collection – Harvest API V2 Documentation",
+      "url": "https://help.getharvest.com/api-v2/introduction/overview/postman-collection/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "5bd236ec2bbdd8b79a3375d44e73adff",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://help.getharvest.com/images/favicon.ico",
+            "id": "https://help.getharvest.com/api-v2/introduction/overview/postman-collection/",
+            "image": "https://help.getharvest.com/images/harvest-logo.svg",
+            "text": "Postman Collection – Harvest API V2 Documentation\n\n# Welcome to the Harvest API v2 Help Center\n\nThis is the current API V2 documentation. You can still view the legacy API V1 documentation.\n\nHelp Topics\n\n# Postman Collection\n\n## Introduction\n\nWe’ve created a collection in Postman that allows you to easily try out and experiment with various API requests. To get started, all you have to do is import the collection into your Postman workspace and set up the authorization variables.\n\n## Importing the collection\n\nImporting the collection is easy; simply click the Run in Postman button below and the collection will be imported into your active workspace.\n\nNote: You only need to import the collection once.\n\nIf Postman isn’t already open, it’ll ask you how you want to open the collection. On that page, select your Postman app and it will open.\n\n## Authorization\n\nThe Postman collection uses environment variables for authorization. That allows you to enter your account ID and access token in one location, rather than having to do it for each request. This makes it easier to set up, and easier to change if you want to use the collection as a different user. To acquire an access token and see your account ID, click here and select Create New Personal Access Token.\n\nTo set up your authorization variables:\n\n1. Click the ellipsis (…) next to the collection’s name.\n2. Select Edit from the dropdown.\n3. From the Variables tab, replace the values for HARVEST_ACCOUNT_ID and`Bearer` ACCESS_TOKEN in the Current Value column as necessary.\n4. Click Update at the bottom.\n\n## Running a request\n\nSome requests may require you to fill in additional parameters before they’ll work. Parameters that display a checked box are required. Parameters that are grayed out are optional. Once all necessary parameters have been specified, you can run the request by clicking Send.\n\n### Example response\n\n#### Still have questions? We’re happy to help!\n\nHelp Topics",
+            "title": "Postman Collection – Harvest API V2 Documentation",
+            "url": "https://help.getharvest.com/api-v2/introduction/overview/postman-collection/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://help.getharvest.com/api-v2/introduction/overview/postman-collection/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

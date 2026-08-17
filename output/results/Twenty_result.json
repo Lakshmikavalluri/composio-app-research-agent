@@ -1,0 +1,76 @@
+{
+  "name": "Twenty",
+  "category": "CRM and Sales",
+  "description": "",
+  "auth_methods": [
+    "OAuth 2.0 Authorization Code with PKCE",
+    "OAuth 2.0 Client Credentials",
+    "API Key"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create API keys in Settings → API & Webhooks → + Create key (shown once) and can register OAuth clients dynamically via the /oauth/register endpoint without manual dashboard setup. The CLI also supports adding a remote via OAuth login, allowing credential acquisition without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL"
+    ],
+    "breadth": "Provides Core CRUD API and Metadata API for schema management, supports batch upserts (up to 60 records per call), and enforces rate limits of 100 requests per minute.",
+    "evidence_url": "https://docs.twenty.com/developers/extend/api"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "OAuth 2.0 Authorization Code with PKCE is supported",
+      "url": "https://docs.twenty.com/developers/extend/oauth"
+    },
+    {
+      "claim": "OAuth 2.0 Client Credentials flow is supported",
+      "url": "https://docs.twenty.com/developers/extend/oauth"
+    },
+    {
+      "claim": "API Key authentication is supported",
+      "url": "https://docs.twenty.com/developers/extend/api"
+    },
+    {
+      "claim": "API keys can be created in Settings → API & Webhooks → + Create key",
+      "url": "https://docs.twenty.com/developers/extend/api"
+    },
+    {
+      "claim": "Dynamic client registration via POST /oauth/register with no manual setup",
+      "url": "https://docs.twenty.com/developers/extend/oauth"
+    },
+    {
+      "claim": "REST and GraphQL APIs are available",
+      "url": "https://docs.twenty.com/developers/extend/api"
+    },
+    {
+      "claim": "Core API provides CRUD operations and Metadata API provides schema management",
+      "url": "https://docs.twenty.com/developers/extend/api"
+    },
+    {
+      "claim": "Batch operations up to 60 records per request are supported",
+      "url": "https://docs.twenty.com/developers/extend/api"
+    },
+    {
+      "claim": "Rate limits are 100 requests per minute",
+      "url": "https://docs.twenty.com/developers/extend/api"
+    },
+    {
+      "claim": "Logic functions can be exposed as AI tools via toolTriggerSettings",
+      "url": "https://docs.twenty.com/developers/extend/apps/logic-functions"
+    },
+    {
+      "claim": "Developers can add a remote via CLI which uses OAuth login for self‑service access",
+      "url": "https://docs.twenty.com/developers/extend/apps/operations/cli"
+    }
+  ]
+}

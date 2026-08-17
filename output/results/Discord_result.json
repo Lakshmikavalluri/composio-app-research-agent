@@ -1,0 +1,62 @@
+{
+  "name": "Discord",
+  "category": "Communications and Messaging",
+  "description": "Discord provides a platform for building bots, activities, and social integrations via a REST HTTP API, a WebSocket Gateway API, and OAuth2 authentication flows. Applications can be created in the Developer Portal to obtain credentials and interact with Discord resources such as users, guilds, messages, and more.",
+  "auth_methods": [
+    "OAuth2 Authorization Code Grant",
+    "OAuth2 Implicit Grant",
+    "OAuth2 Client Credentials Grant",
+    "Bot Token (Bearer) authentication"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can register a new application in the Discord Developer Portal (https://discord.com/developers/applications), retrieve a client ID and client secret, generate a bot token on the Bot page, and configure OAuth2 redirect URLs without contacting Discord sales or support.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "WebSocket",
+      "OAuth2"
+    ],
+    "breadth": "Extensive",
+    "evidence_url": "https://docs.discord.com/developers/reference"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No Model Context Protocol (MCP) information is present in the official Discord developer documentation.",
+    "evidence_url": "https://docs.discord.com/developers/overview-of-apps"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "OAuth2 flows and registration of developer applications",
+      "url": "https://docs.discord.com/developers/topics/oauth2"
+    },
+    {
+      "claim": "Bot token authentication and usage of Bot users",
+      "url": "https://docs.discord.com/developers/discord-social-sdk/how-with-discord-apis"
+    },
+    {
+      "claim": "REST HTTP API description and base URL",
+      "url": "https://docs.discord.com/developers/reference"
+    },
+    {
+      "claim": "Gateway (WebSocket) API for real‑time events",
+      "url": "https://docs.discord.com/developers/events/gateway"
+    },
+    {
+      "claim": "No MCP information found in official docs",
+      "url": "https://docs.discord.com/developers/overview-of-apps"
+    },
+    {
+      "claim": "Self‑serve credential creation via Developer Portal",
+      "url": "https://docs.discord.com/developers/topics/oauth2"
+    },
+    {
+      "claim": "Extensive API capabilities (multiple versions, rate limits, resources)",
+      "url": "https://docs.discord.com/developers/reference"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Consensus",
+  "category": "AI, Research and Media-native",
+  "description": "Consensus provides a searchable database of over 200 million peer‑reviewed academic papers via a REST API and an MCP server that AI assistants can connect to for research queries.",
+  "auth_methods": [
+    "OAuth",
+    "Bearer token (API key)",
+    "API key header (x-api-key)"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can create a free account and start using the API/MCP without payment; a no‑account plan also allows limited searches. Enterprise access with unlimited rate limits requires contacting Consensus for an API key.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Supports a searchable endpoint with many filter parameters, pagination, and returns detailed paper metadata (title, authors, abstract, journal, year, citation count, DOI, etc.).",
+    "evidence_url": "https://docs.consensus.app/reference/v1_quick_search"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Consensus MCP server is reachable at https://mcp.consensus.app/mcp and can be connected by MCP‑compatible clients (Claude, ChatGPT, Codex, etc.) using OAuth or bearer token authentication.",
+    "evidence_url": "https://docs.consensus.app/docs/mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Consensus MCP server URL and OAuth support",
+      "url": "https://docs.consensus.app/docs/mcp"
+    },
+    {
+      "claim": "REST quick_search endpoint with OpenAPI definition and parameters",
+      "url": "https://docs.consensus.app/reference/v1_quick_search"
+    },
+    {
+      "claim": "API key authentication via Bearer token for enterprise access",
+      "url": "https://docs.consensus.app/docs/mcp"
+    },
+    {
+      "claim": "Free and no‑account plans allow immediate use without payment",
+      "url": "https://docs.consensus.app/docs/mcp"
+    },
+    {
+      "claim": "Enterprise API access requires contacting Consensus",
+      "url": "https://docs.consensus.app/docs/mcp"
+    }
+  ]
+}

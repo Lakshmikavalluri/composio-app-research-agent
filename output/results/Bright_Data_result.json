@@ -1,0 +1,77 @@
+{
+  "name": "Bright Data",
+  "category": "Data, SEO and Scraping",
+  "description": "Bright Data offers a comprehensive web data platform with REST APIs (Web Unlocker, SERP, Proxy, Scraper async, Discover), SDKs for Python and JavaScript, a full‑featured CLI, and a Model Context Protocol (MCP) server that enables AI agents to perform real‑time search, scraping, structured data extraction and browser automation.",
+  "auth_methods": [
+    "API key (Bearer token)",
+    "Proxy username and password (native access)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create and manage API keys directly in the Bright Data control panel (Account settings). A default key is generated automatically on account creation, and additional keys can be added via the UI. The API key is used in the Authorization header or as an environment variable, requiring no sales or support interaction.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDK (Python)",
+      "SDK (JavaScript)",
+      "CLI"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.brightdata.com/api-reference/SDK"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Bright Data provides an MCP (Model Context Protocol) server that gives AI agents real‑time access to web search, scraping, structured data extraction (e.g., Amazon, LinkedIn, Instagram) and browser automation. It is offered as a fully managed remote service or a self‑hosted instance, with a free tier of 5,000 requests per month.",
+    "evidence_url": "https://docs.brightdata.com/ai/mcp-server/overview"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Authentication supports API key (Bearer token) and native proxy username/password",
+      "url": "https://docs.brightdata.com/api-reference/authentication"
+    },
+    {
+      "claim": "API keys can be generated in Account Settings; a default key is created automatically",
+      "url": "https://docs.brightdata.com/api-reference/authentication"
+    },
+    {
+      "claim": "REST API for SERP requests (POST /request) with Bearer token authentication",
+      "url": "https://docs.brightdata.com/api-reference/rest-api/serp/serp-api"
+    },
+    {
+      "claim": "Proxy REST API playground (POST /request) with Bearer token authentication",
+      "url": "https://docs.brightdata.com/api-reference/proxy/proxy_api_post_playground"
+    },
+    {
+      "claim": "Asynchronous Scraper API (POST /datasets/v3/trigger) with Bearer token authentication",
+      "url": "https://docs.brightdata.com/api-reference/rest-api/scraper/asynchronous-requests"
+    },
+    {
+      "claim": "Python SDK provides programmatic access to scraping, search, discover, and browser APIs",
+      "url": "https://docs.brightdata.com/api-reference/SDK"
+    },
+    {
+      "claim": "JavaScript SDK provides similar capabilities for Node.js",
+      "url": "https://docs.brightdata.com/api-reference/SDK-JS"
+    },
+    {
+      "claim": "Bright Data CLI offers command‑line access to scraping, search, pipelines, discovery, and MCP installation",
+      "url": "https://docs.brightdata.com/cli/overview"
+    },
+    {
+      "claim": "MCP server overview describing features, free tier, and remote/self‑hosted options",
+      "url": "https://docs.brightdata.com/ai/mcp-server/overview"
+    },
+    {
+      "claim": "Remote MCP quickstart showing endpoint and token‑only authentication",
+      "url": "https://docs.brightdata.com/ai/mcp-server/remote/quickstart"
+    },
+    {
+      "claim": "MCP free tier provides 5,000 requests per month",
+      "url": "https://docs.brightdata.com/ai/mcp-server/overview"
+    }
+  ]
+}

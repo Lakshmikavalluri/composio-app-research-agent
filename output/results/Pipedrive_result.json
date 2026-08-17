@@ -1,0 +1,63 @@
+{
+  "name": "Pipedrive",
+  "category": "CRM and Sales",
+  "description": "Pipedrive offers a RESTful API with JSON responses, API token and OAuth 2.0 authentication, SDKs for multiple languages, and an official native Model Context Protocol (MCP) server that connects AI assistants to CRM data.",
+  "auth_methods": [
+    "API token",
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can obtain an API token directly from their Pipedrive account, register OAuth apps via the developer portal, and create a sandbox account for testing without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDKs"
+    ],
+    "breadth": "Extensive (hundreds of endpoints)",
+    "evidence_url": "https://www.pipedrive.com/en/features/crm-api"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Pipedrive provides a native MCP server that enables AI assistants (e.g., ChatGPT, Claude) to access and act on CRM data via a secure OAuth login, with no coding required.",
+    "evidence_url": "https://www.pipedrive.com/en/features/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Pipedrive API is RESTful, returns JSON, and uses an API token for authentication.",
+      "url": "https://developers.pipedrive.com/docs/api/v1"
+    },
+    {
+      "claim": "OAuth 2.0 is required for Marketplace apps and is supported for API access.",
+      "url": "https://developers.pipedrive.com/docs/api/v1/Oauth"
+    },
+    {
+      "claim": "Free API access with every plan; API token can be grabbed from the Pipedrive app.",
+      "url": "https://www.pipedrive.com/en/features/crm-api"
+    },
+    {
+      "claim": "Developers can sign up for a sandbox account to test integrations.",
+      "url": "https://developers.pipedrive.com/"
+    },
+    {
+      "claim": "Pipedrive offers official client libraries/SDKs for Node.js, PHP, Python, .NET, Ruby.",
+      "url": "https://www.pipedrive.com/en/features/crm-api"
+    },
+    {
+      "claim": "The API reference includes hundreds of endpoints covering core CRM functionality.",
+      "url": "https://www.pipedrive.com/en/features/crm-api"
+    },
+    {
+      "claim": "Pipedrive provides a native MCP server that connects AI assistants via secure OAuth login, with no coding required.",
+      "url": "https://www.pipedrive.com/en/features/mcp-server"
+    },
+    {
+      "claim": "Announcement of the native MCP server confirms its availability and official status.",
+      "url": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants"
+    }
+  ]
+}

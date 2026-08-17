@@ -1,0 +1,14 @@
+{
+  "name": "Gumroad",
+  "category": "Ecommerce",
+  "website": "https://gumroad.com/api",
+  "search_queries": [
+    "Gumroad official developer documentation API authentication OAuth",
+    "Gumroad official API documentation REST GraphQL SOAP",
+    "Gumroad official MCP server Model Context Protocol",
+    "Gumroad official API access developer credentials"
+  ],
+  "sources_found": 21,
+  "official_sources_fetched": 0,
+  "sources": []
+}

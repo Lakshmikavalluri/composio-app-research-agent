@@ -1,0 +1,58 @@
+{
+  "name": "Meta Ads",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "Meta Ads (Marketing API) enables programmatic creation, management, and analysis of advertising campaigns across Meta platforms (Facebook, Instagram, Messenger, WhatsApp) via Graph API endpoints and official SDKs.",
+  "auth_methods": [
+    "OAuth 2.0 (Authorization Code flow)",
+    "System User Access Token",
+    "App Access Token",
+    "Page Access Token",
+    "Client Token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can register as a Meta developer, create an app in the App Dashboard, obtain an App ID and App Secret, and generate access tokens themselves via the Graph API Explorer, OAuth authorization flow, or the Access Token Tool. System user tokens can be created in Business Settings, and client tokens are listed in the app’s Advanced settings.",
+  "api_surface": {
+    "type": [
+      "REST (Graph API)",
+      "SDKs (Java, JavaScript, PHP, Python, Ruby)"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.facebook.com/docs/marketing-api/reference/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Authentication requires access tokens (OAuth, system user, app, page, client).",
+      "url": "https://developers.facebook.com/docs/marketing-api/get-started/authentication/"
+    },
+    {
+      "claim": "Developers can register as a Meta developer to obtain credentials.",
+      "url": "https://developers.facebook.com/docs/development/register"
+    },
+    {
+      "claim": "Developers can create an app to get App ID and App Secret.",
+      "url": "https://developers.facebook.com/docs/development/create-an-app"
+    },
+    {
+      "claim": "Access token types (app, client, page, system user, user) are documented.",
+      "url": "https://developers.facebook.com/docs/facebook-login/access-tokens"
+    },
+    {
+      "claim": "Official SDKs for Java, JavaScript, PHP, Python, and Ruby are provided.",
+      "url": "https://developers.facebook.com/docs/business-sdk/getting-started/"
+    },
+    {
+      "claim": "Marketing API reference lists many root nodes and edges, showing extensive REST coverage.",
+      "url": "https://developers.facebook.com/docs/marketing-api/reference/"
+    }
+  ]
+}

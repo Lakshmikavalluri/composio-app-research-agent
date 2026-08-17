@@ -1,0 +1,63 @@
+{
+  "name": "Plain",
+  "category": "Support and Helpdesk",
+  "description": "Plain's API gives your team access to the same powerful tools the product is built on, allowing you to pull and upsert customer data, fetch conversation details, and automate workflows via a GraphQL endpoint.",
+  "auth_methods": [
+    "API Key (Bearer token)",
+    "OAuth"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate API keys themselves from Settings → API Keys or via Machine Users in the Plain workspace UI, without needing to contact sales or undergo a paid approval process.",
+  "api_surface": {
+    "type": [
+      "GraphQL",
+      "SDK"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://help.plain.com/article/api-quickstart"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Plain offers an MCP server at https://mcp.plain.com/mcp that connects AI tools to Plain data using OAuth authentication; no API keys are required for MCP access.",
+    "evidence_url": "https://help.plain.com/article/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Plain provides a GraphQL API at https://core-api.uk.plain.com/graphql/v1",
+      "url": "https://help.plain.com/article/api-quickstart"
+    },
+    {
+      "claim": "API calls require a Bearer token API key in the Authorization header",
+      "url": "https://help.plain.com/article/api-quickstart"
+    },
+    {
+      "claim": "API keys can be created by users via Settings → API Keys or Machine Users",
+      "url": "https://help.plain.com/article/creating-api-keys"
+    },
+    {
+      "claim": "Plain offers a typed SDK (@team-plain/graphql) for the GraphQL API",
+      "url": "https://www.plain.com/docs/graphql/sdk"
+    },
+    {
+      "claim": "Plain provides an MCP server at https://mcp.plain.com/mcp",
+      "url": "https://help.plain.com/article/mcp-server"
+    },
+    {
+      "claim": "The MCP server uses OAuth authentication and does not require separate API keys",
+      "url": "https://help.plain.com/article/mcp-server"
+    },
+    {
+      "claim": "The MCP server documentation is hosted on Plain's official Help Center, indicating it is an official implementation",
+      "url": "https://help.plain.com/article/mcp-server"
+    },
+    {
+      "claim": "The GraphQL API supports a wide range of queries and mutations as reflected in the downloadable schema",
+      "url": "https://core-api.uk.plain.com/graphql/v1/schema.graphql"
+    }
+  ]
+}

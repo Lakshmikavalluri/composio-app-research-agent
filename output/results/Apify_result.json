@@ -1,0 +1,62 @@
+{
+  "name": "Apify",
+  "category": "Data, SEO and Scraping",
+  "description": "Apify is a platform offering a marketplace of ready‑made Actors for web scraping, AI agents and automation. It provides programmatic access via a REST API, official client libraries, and an MCP server that lets AI agents discover and run Actors.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "API token (Bearer)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create and manage their own API tokens in the Account Settings → API & Integrations page without contacting sales. The same token can be used for the REST API or for OAuth flows with the MCP server, which redirects to the Apify login page for user‑approved access.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Extensive – covers actors, actor runs, tasks, datasets, key‑value stores, request queues, logs, user data, schedules, and more.",
+    "evidence_url": "https://docs.apify.com/api/v2.md"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "The Apify MCP server (https://mcp.apify.com) provides a Model Context Protocol interface that lets external AI clients discover and run Actors, access storages and documentation. It supports Streamable HTTP with OAuth or bearer‑token authentication and offers a catalog of tools (search‑actors, call‑actor, get‑dataset‑items, etc.).",
+    "evidence_url": "https://docs.apify.com/integrations/mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Apify provides a REST API for programmatic access to the platform.",
+      "url": "https://docs.apify.com/api/v2.md"
+    },
+    {
+      "claim": "Authentication methods include OAuth 2.0 and API token (Bearer).",
+      "url": "https://docs.apify.com/integrations/integrate"
+    },
+    {
+      "claim": "Developers can obtain API tokens themselves via Account Settings without contacting sales.",
+      "url": "https://docs.apify.com/account/settings"
+    },
+    {
+      "claim": "Apify offers official JavaScript and Python client libraries for the API.",
+      "url": "https://docs.apify.com/api"
+    },
+    {
+      "claim": "The API surface includes actors, datasets, key‑value stores, request queues, logs, and many other resources.",
+      "url": "https://docs.apify.com/api/v2.md"
+    },
+    {
+      "claim": "Apify MCP server is officially provided and available.",
+      "url": "https://docs.apify.com/integrations/mcp"
+    },
+    {
+      "claim": "MCP server supports OAuth and bearer‑token authentication via Streamable HTTP.",
+      "url": "https://docs.apify.com/integrations/mcp"
+    },
+    {
+      "claim": "MCP server rate limit is up to 30 requests per second per user.",
+      "url": "https://docs.apify.com/integrations/mcp"
+    }
+  ]
+}

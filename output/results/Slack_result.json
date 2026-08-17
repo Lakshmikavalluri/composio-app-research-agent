@@ -1,0 +1,43 @@
+{
+  "name": "Slack",
+  "category": "Communications and Messaging",
+  "description": "Slack offers a Model Context Protocol (MCP) server that lets AI assistants securely access workspace data and provides APIs for searching messages, retrieving/sending messages, managing canvases, and accessing member information.",
+  "auth_methods": [],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can sign in to their Slack account to create an application and obtain credentials via the Slack API Apps page. Partner apps can be installed to connect to the Slack MCP server without additional approval.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Supports specific actions such as searching messages/files/members/channels, retrieving and sending messages, managing canvases, and accessing member profile information.",
+    "evidence_url": "https://slack.com/help/articles/48855576908307-Guide-to-Model-Context-Protocol-in-Slack"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Slack provides an official MCP server that enables third‑party AI assistants to securely access Slack workspace data and perform actions like search, message read/write, canvas management, and member info retrieval.",
+    "evidence_url": "https://slack.com/help/articles/48855576908307-Guide-to-Model-Context-Protocol-in-Slack"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Slack offers a Model Context Protocol (MCP) server for AI assistants.",
+      "url": "https://slack.com/help/articles/48855576908307-Guide-to-Model-Context-Protocol-in-Slack"
+    },
+    {
+      "claim": "Developers can create Slack apps and obtain credentials by signing in.",
+      "url": "https://api.slack.com/apps/"
+    },
+    {
+      "claim": "The MCP server provides actions: search, retrieve/send messages, manage canvases, access member info.",
+      "url": "https://slack.com/help/articles/48855576908307-Guide-to-Model-Context-Protocol-in-Slack"
+    },
+    {
+      "claim": "Slack MCP server is an official offering from Slack.",
+      "url": "https://slack.com/help/articles/48855576908307-Guide-to-Model-Context-Protocol-in-Slack"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Smartsheet",
+  "category": "Productivity and Project Management",
+  "description": "Smartsheet provides a RESTful API for programmatic access to sheets, rows, columns, reports, dashboards, and other work management objects, with SDKs for multiple languages and an official Model Context Protocol (MCP) server for AI integration.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "API Access Token (Bearer)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate an API access token directly in the Smartsheet UI (Personal Settings → API Access) and register their own application via the Developer Tools Registration page using a licensed Business or Enterprise account email.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Extensive",
+    "evidence_url": "https://developers.smartsheet.com/api/smartsheet/openapi"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "The Smartsheet MCP server implements the Model Context Protocol, exposing Smartsheet data and actions as tools that MCP‑compliant AI clients (e.g., Claude, ChatGPT, Gemini) can invoke.",
+    "evidence_url": "https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "OAuth 2.0 authentication flow and scopes",
+      "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth"
+    },
+    {
+      "claim": "API access token generation via UI",
+      "url": "https://developers.smartsheet.com/api/smartsheet/guides/getting-started"
+    },
+    {
+      "claim": "Developer Tools registration page for app creation",
+      "url": "https://developers.smartsheet.com/register"
+    },
+    {
+      "claim": "Comprehensive REST API reference with many endpoints",
+      "url": "https://developers.smartsheet.com/api/smartsheet/openapi"
+    },
+    {
+      "claim": "Official Smartsheet MCP server documentation",
+      "url": "https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server"
+    },
+    {
+      "claim": "MCP server tools list showing extensive AI‑driven capabilities",
+      "url": "https://developers.smartsheet.com/ai-mcp/smartsheet/mcp-server-tools"
+    }
+  ]
+}

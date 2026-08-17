@@ -1,0 +1,116 @@
+{
+  "name": "Salesforce",
+  "category": "CRM and Sales",
+  "description": "Salesforce is a cloud‑based CRM platform that offers a wide range of programmatic interfaces—including REST, SOAP, GraphQL, Bulk, Pub/Sub, Connect REST, Metadata, Tooling, User Interface, and Analytics REST APIs—to access and manipulate data, metadata, and services. Authentication is handled via OAuth 2.0 (authorization code, JWT bearer, web server, user‑agent flows), OAuth client‑credentials flow, and username/password (session ID) mechanisms. Salesforce also provides hosted Model Context Protocol (MCP) servers that let AI agents securely interact with Salesforce data and automation.",
+  "auth_methods": [
+    "OAuth 2.0 (Authorization Code, Web Server, JWT Bearer, User-Agent)",
+    "OAuth Client Credentials",
+    "Username/Password (session ID)"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can create external client apps themselves in Setup to obtain OAuth credentials (self‑service). Creating new connected apps is restricted as of Spring ’26 and requires contacting Salesforce Support (gated).",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SOAP",
+      "GraphQL",
+      "Bulk",
+      "Pub/Sub",
+      "Connect REST",
+      "Metadata",
+      "Tooling",
+      "User Interface",
+      "Analytics REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.salesforce.com/docs/apis"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Salesforce provides hosted Model Context Protocol (MCP) servers that give AI agents a secure, governed way to interact with Salesforce data, flows, Apex actions, and analytics via standard OAuth authentication.",
+    "evidence_url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/overview"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Authorization through external client apps or connected apps uses OAuth 2.0.",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_oauth_and_connected_apps.htm"
+    },
+    {
+      "claim": "Creating connected apps is restricted as of Spring ’26 and requires contacting Salesforce Support.",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_oauth_and_connected_apps.htm"
+    },
+    {
+      "claim": "External client apps can be created by developers in their org.",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_oauth_and_connected_apps.htm"
+    },
+    {
+      "claim": "Pub/Sub API supports OAuth or username/password (session ID) authentication.",
+      "url": "https://developer.salesforce.com/docs/platform/pub-sub-api/guide/supported-auth.html"
+    },
+    {
+      "claim": "OAuth client credentials flow is supported for server‑to‑server integrations.",
+      "url": "https://developer.salesforce.com/blogs/2023/03/using-the-client-credentials-flow-for-easier-api-authentication"
+    },
+    {
+      "claim": "OAuth client credentials flow can be used with a connected app configured with the mcp_api scope.",
+      "url": "https://developer.salesforce.com/blogs/2023/03/using-the-client-credentials-flow-for-easier-api-authentication"
+    },
+    {
+      "claim": "Salesforce DX supports JWT flow for org authorization.",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth.htm"
+    },
+    {
+      "claim": "REST API is documented and provides programmatic access to Salesforce data.",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/sforce_rest_api.htm"
+    },
+    {
+      "claim": "SOAP API is documented and provides programmatic access to Salesforce data.",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_quickstart_intro.htm"
+    },
+    {
+      "claim": "GraphQL API is documented and provides field‑selection and aggregation capabilities.",
+      "url": "https://developer.salesforce.com/docs/platform/graphql/overview"
+    },
+    {
+      "claim": "Bulk API 2.0 is documented for loading large data sets.",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "Pub/Sub API is documented as a gRPC‑based event streaming API.",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "Connect REST API is documented for accessing B2B Commerce, Experience Cloud, Chatter, etc.",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "Metadata API is documented for deploying customizations.",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "Tooling API is documented for building custom development tools.",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "User Interface API is documented for building mobile and custom web UIs.",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "Analytics REST API (CRM Analytics) is documented for working with datasets, dashboards, and lenses.",
+      "url": "https://developer.salesforce.com/docs/apis"
+    },
+    {
+      "claim": "Salesforce Hosted MCP Servers are generally available and provide AI‑agent access to Salesforce data.",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/overview"
+    },
+    {
+      "claim": "Blog post announces general availability of hosted MCP servers.",
+      "url": "https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available"
+    }
+  ]
+}

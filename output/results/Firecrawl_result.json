@@ -1,0 +1,87 @@
+{
+  "name": "Firecrawl",
+  "category": "Data, SEO and Scraping",
+  "description": "Firecrawl provides a programmatic API to search, scrape, interact with, crawl, map, and parse web content, delivering clean, LLM‑ready data such as markdown, HTML, JSON, screenshots, and more.",
+  "auth_methods": [
+    "API Key (Bearer token)",
+    "OAuth (browser sign‑in)",
+    "WorkOS ID‑JAG (keyless)"
+  ],
+  "self_serve": "Self‑serve",
+  "self_serve_details": "Developers can obtain an API key instantly from the Firecrawl dashboard (no sales contact required) and also use a keyless mode that allows limited Search, Scrape, and Parse without any account. Both paths are documented for direct developer onboarding.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Full web‑data toolset covering Search, Scrape (multiple formats), Interact, Crawl, Map, Batch Scrape, Parse, Monitoring, and Agentic jobs, all accessible via HTTP endpoints and official SDKs.",
+    "evidence_url": "https://docs.firecrawl.dev/api-reference/v2-introduction"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Firecrawl offers an open‑source Model Context Protocol (MCP) server that exposes its full tool surface (search, scrape, crawl, interact, etc.) to MCP‑compatible clients.",
+    "evidence_url": "https://docs.firecrawl.dev/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Firecrawl API gives programmatic access to web data.",
+      "url": "https://docs.firecrawl.dev/api-reference/v2-introduction"
+    },
+    {
+      "claim": "Authentication uses Bearer API key in Authorization header.",
+      "url": "https://docs.firecrawl.dev/api-reference/v2-introduction"
+    },
+    {
+      "claim": "OAuth browser sign‑in flow is supported.",
+      "url": "https://docs.firecrawl.dev/mcp-server/oauth"
+    },
+    {
+      "claim": "WorkOS ID‑JAG keyless onboarding is available for agents.",
+      "url": "https://docs.firecrawl.dev/ai-onboarding"
+    },
+    {
+      "claim": "Keyless access (no account) allows Search, Scrape, and Parse within daily limits.",
+      "url": "https://docs.firecrawl.dev/introduction"
+    },
+    {
+      "claim": "API key can be created in the dashboard without sales interaction.",
+      "url": "https://docs.firecrawl.dev/mcp-server"
+    },
+    {
+      "claim": "REST endpoints cover Search, Scrape, Interact, Crawl, Map, Batch, Parse, etc.",
+      "url": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+    },
+    {
+      "claim": "Scrape endpoint supports multiple output formats (markdown, html, json, screenshot, branding, product, audio, video, question, highlights, etc.).",
+      "url": "https://docs.firecrawl.dev/features/scrape"
+    },
+    {
+      "claim": "Crawl endpoint provides recursive site crawling with pagination and webhook support.",
+      "url": "https://docs.firecrawl.dev/features/crawl"
+    },
+    {
+      "claim": "Map endpoint discovers all URLs on a domain.",
+      "url": "https://docs.firecrawl.dev/api-reference/endpoint/search"
+    },
+    {
+      "claim": "Batch Scrape endpoint allows scraping multiple URLs in one job.",
+      "url": "https://docs.firecrawl.dev/features/scrape"
+    },
+    {
+      "claim": "MCP server documentation shows the service is available.",
+      "url": "https://docs.firecrawl.dev/mcp-server"
+    },
+    {
+      "claim": "Official SDKs (Node, Python, Go, Rust, etc.) enable easy integration.",
+      "url": "https://docs.firecrawl.dev/sdks/node"
+    },
+    {
+      "claim": "Agents can connect via MCP using the provided server URLs.",
+      "url": "https://docs.firecrawl.dev/mcp-server/connect"
+    }
+  ]
+}

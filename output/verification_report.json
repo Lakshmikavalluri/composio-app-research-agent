@@ -1,0 +1,470 @@
+{
+  "verification_method": {
+    "sample_size": 10,
+    "random_seed": 42,
+    "method": "Random sample of classification results was cross-checked against the supplied evidence URLs. Each fetched claim was then evaluated against the fetched document content."
+  },
+  "summary": {
+    "total_classified": 100,
+    "sample_verified": 10,
+    "correct": 4,
+    "incorrect": 0,
+    "partially_verified": 4,
+    "unknown": 2,
+    "claims_correct": 36,
+    "claims_incorrect": 0,
+    "average_accuracy": 1.0
+  },
+  "results": [
+    {
+      "app": "Snowflake",
+      "overall_verdict": "Partially verified",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 4,
+        "incorrect": 0,
+        "unknown": 1
+      },
+      "issues": [
+        {
+          "field": "evidence",
+          "classification": "Developers can create OAuth integrations and generate credentials themselves.",
+          "verification": "Unknown",
+          "reason": "The provided webpage describes how to use OAuth for authentication and references setting up OAuth and obtaining an OAuth token, but it does not state that developers can create OAuth integrations or generate credentials themselves.",
+          "url": "https://docs.snowflake.com/en/en/developer-guide/snowflake-rest-api/authentication"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Supported authentication methods include key pair, OAuth, programmatic access token, and workload identity federation.",
+          "url": "https://docs.snowflake.com/en/en/developer-guide/snowflake-rest-api/authentication",
+          "verdict": "Correct",
+          "reason": "The documentation explicitly lists the supported authentication methods as key pair authentication, OAuth, programmatic access token (PAT), and workload identity federation.",
+          "supporting_evidence": "When you send a request, the request must include authentication information using either of the following:\n- Using key pair authentication\n- Using OAuth\n- Using a programmatic access token (PAT)\n- Using workload identity federation"
+        },
+        {
+          "claim": "Developers can create OAuth integrations and generate credentials themselves.",
+          "url": "https://docs.snowflake.com/en/en/developer-guide/snowflake-rest-api/authentication",
+          "verdict": "Unknown",
+          "reason": "The provided webpage describes how to use OAuth for authentication and references setting up OAuth and obtaining an OAuth token, but it does not state that developers can create OAuth integrations or generate credentials themselves.",
+          "supporting_evidence": "The page includes a section titled 'Using OAuth' that says: 'To use OAuth, follow these steps: Set up OAuth for authentication. See Introduction to OAuth for details on how to set up OAuth and get an OAuth token.' No mention is made of developers creating OAuth integrations or generating credentials."
+        },
+        {
+          "claim": "Programmatic access tokens can be generated via ALTER USER ADD PROGRAMMATIC ACCESS TOKEN.",
+          "url": "https://docs.snowflake.com/en/en/sql-reference/sql/alter-user-add-programmatic-access-token",
+          "verdict": "Correct",
+          "reason": "The documentation states that the ALTER USER … ADD PROGRAMMATIC ACCESS TOKEN command creates a programmatic access token for a user.",
+          "supporting_evidence": "Creates a programmatic access token for a user."
+        },
+        {
+          "claim": "Snowflake offers a REST‑based SQL API for data access and manipulation.",
+          "url": "https://docs.snowflake.com/en/developer-guide/sql-api",
+          "verdict": "Correct",
+          "reason": "The documentation states that the Snowflake SQL API is a REST API used to access and update data, allowing execution of queries and DDL/DML statements, confirming that Snowflake offers a REST‑based SQL API for data access and manipulation.",
+          "supporting_evidence": "The Snowflake SQL API is a REST API that you can use to access and update data in a Snowflake database... You can use this API to execute standard queries and most DDL and DML statements."
+        },
+        {
+          "claim": "Snowflake provides a managed MCP server supporting Model Context Protocol revision 2025-11-25.",
+          "url": "https://docs.snowflake.com/en/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+          "verdict": "Correct",
+          "reason": "The page describes a Snowflake-managed MCP server and explicitly states that Snowflake supports Model Context Protocol revision 2025-11-25.",
+          "supporting_evidence": "Snowflake-managed MCP server | Snowflake Documentation ... Note Snowflake supports Model Context Protocol revision`2025-11-25`."
+        }
+      ],
+      "accuracy_score": 1.0
+    },
+    {
+      "app": "Cloudflare",
+      "overall_verdict": "Partially verified",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 4,
+        "incorrect": 0,
+        "unknown": 1
+      },
+      "issues": [
+        {
+          "field": "evidence",
+          "classification": "Cloudflare provides a REST API with over 2,500 endpoints covering all products.",
+          "verification": "Unknown",
+          "reason": "The page states that the Cloudflare API provides access to over 2,500 endpoints across all products, but it does not specify that this API is a REST API.",
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Cloudflare provides a REST API with over 2,500 endpoints covering all products.",
+          "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+          "verdict": "Unknown",
+          "reason": "The page states that the Cloudflare API provides access to over 2,500 endpoints across all products, but it does not specify that this API is a REST API.",
+          "supporting_evidence": "The Cloudflare API MCP server provides access to the entire Cloudflare API — over 2,500 endpoints across DNS, Workers, R2, Zero Trust, and every other product — through just two tools: `search()` and `execute()`."
+        },
+        {
+          "claim": "Cloudflare offers a GraphQL API for analytics and other data.",
+          "url": "https://developers.cloudflare.com/analytics/graphql-api/features/discovery/introspection/",
+          "verdict": "Correct",
+          "reason": "The page describes the Cloudflare GraphQL API, stating it has a dynamic schema and exposes many datasets for analytics, confirming that Cloudflare offers a GraphQL API for analytics and other data.",
+          "supporting_evidence": "Cloudflare GraphQL API has a dynamic schema and exposes more than 70 datasets across zone and account scopes."
+        },
+        {
+          "claim": "OAuth 2.0 is supported for third‑party applications.",
+          "url": "https://developers.cloudflare.com/fundamentals/oauth/",
+          "verdict": "Correct",
+          "reason": "The page states that OAuth allows third‑party applications to securely access Cloudflare resources and describes OAuth 2.0 as the protocol enabling limited access, confirming support for third‑party applications.",
+          "supporting_evidence": "OAuth allows third-party applications to securely access Cloudflare resources ... OAuth 2.0 enables applications to obtain limited access to user accounts on an HTTP service."
+        },
+        {
+          "claim": "API Tokens can be created and used for authentication.",
+          "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/",
+          "verdict": "Correct",
+          "reason": "The page explains how to create an API token and includes an example of using the token for authentication via the Authorization: Bearer header.",
+          "supporting_evidence": "Select Create Token to generate the token's secret... The token secret page also includes an example command to test the token. Use the `/user/tokens/verify` endpoint to fetch the current status of the given token.\n\n```bash\ncurl \"https://api.cloudflare.com/client/v4/user/tokens/verify\" \\\n--header \"Authorization: Bearer <API_TOKEN>\"\n```"
+        },
+        {
+          "claim": "Global API Key (legacy) can be retrieved for authentication.",
+          "url": "https://developers.cloudflare.com/fundamentals/api/get-started/keys/",
+          "verdict": "Correct",
+          "reason": "The page explains that the Global API key (legacy) is a previous authentication scheme and provides steps to retrieve it via the dashboard, confirming it can be retrieved for authentication.",
+          "supporting_evidence": "To retrieve your Global API key:\n1. In the Cloudflare dashboard and select User Profile > API Tokens.\n2. In the API Keys section, click `View` button of Global API Key."
+        }
+      ],
+      "accuracy_score": 1.0
+    },
+    {
+      "app": "Amazon Selling Partner",
+      "overall_verdict": "Partially verified",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 4,
+        "incorrect": 0,
+        "unknown": 1
+      },
+      "issues": [
+        {
+          "field": "evidence",
+          "classification": "Developers can register and manage applications themselves via the SP‑API registration overview.",
+          "verification": "Unknown",
+          "reason": "The page lists an \"SP-API Registration Overview\" under the Registration section, indicating that such an overview exists, but it does not provide explicit information confirming that developers can register and manage applications themselves through that overview.",
+          "url": "https://developer-docs.amazon.com/sp-api"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "Authorization for public applications uses OAuth 2.0 (Login with Amazon).",
+          "url": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications",
+          "verdict": "Correct",
+          "reason": "The page states that public applications use an authorization flow based on Login with Amazon (LWA), which is Amazon's implementation of OAuth 2.0, and that both workflows use OAuth 2.0.",
+          "supporting_evidence": "selling partners follow an authorization flow based on Login with Amazon(LWA), which is Amazon's implementation of OAuth 2.0... Both workflows use OAuth 2.0 to ensure secure authorization"
+        },
+        {
+          "claim": "Public applications can be authorized via the Selling Partner Appstore or a website authorization workflow.",
+          "url": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications",
+          "verdict": "Correct",
+          "reason": "The page states that public applications can be authorized either through the Selling Partner Appstore or via an Authorize button on the developer's website, describing both the Selling Partner Appstore authorization workflow and the Website authorization workflow.",
+          "supporting_evidence": "The selling partner grants your application permission by starting from either the Selling Partner Appstore or through an Authorize button on your website... Depending on your implementation, selling partners can authorize your public application in two ways... Selling Partner Appstore authorization workflow... Website authorization workflow."
+        },
+        {
+          "claim": "Private applications use self‑authorization performed through Seller Central, Vendor Central, or the Solution Provider Portal.",
+          "url": "https://developer-docs.amazon.com/sp-api/docs/authorizing-selling-partner-api-applications",
+          "verdict": "Correct",
+          "reason": "The page states that private applications use self‑authorization and that the initial authorization flow is performed through Seller Central, Vendor Central, or the Solution Provider Portal.",
+          "supporting_evidence": "Private applications ... * **Authorization method:** Self-authorization.\n* **Initial authorization flow:** You perform a self-authorization process through Seller Central, Vendor Central, or the Solution Provider Portal."
+        },
+        {
+          "claim": "Developers can register and manage applications themselves via the SP‑API registration overview.",
+          "url": "https://developer-docs.amazon.com/sp-api",
+          "verdict": "Unknown",
+          "reason": "The page lists an \"SP-API Registration Overview\" under the Registration section, indicating that such an overview exists, but it does not provide explicit information confirming that developers can register and manage applications themselves through that overview.",
+          "supporting_evidence": "Registration\n\n- SP-API Registration Overview\n- Developer Registration Request Status\n- Third-Party Provider Registration"
+        },
+        {
+          "claim": "The SP‑API is a REST‑based API offering extensive endpoints across orders, catalog, feeds, reports, and many other services.",
+          "url": "https://developer-docs.amazon.com/sp-api",
+          "verdict": "Correct",
+          "reason": "The page describes the Selling Partner API as a REST‑based API and lists many service sections including Orders API, Catalog Items API, Feeds API, and Reports API, confirming extensive endpoints across those areas.",
+          "supporting_evidence": "\"...build applications with Amazon's REST-based SP-API...\" and the listed sections \"Orders API\", \"Catalog Items API\", \"Feeds API\", \"Reports API\" among many others."
+        }
+      ],
+      "accuracy_score": 1.0
+    },
+    {
+      "app": "WooCommerce",
+      "overall_verdict": "Partially verified",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 4,
+        "incorrect": 0,
+        "unknown": 1
+      },
+      "issues": [
+        {
+          "field": "evidence",
+          "classification": "WooCommerce supports two authentication methods: REST API keys and any WP REST API authentication plugin or method.",
+          "verification": "Unknown",
+          "reason": "Groq returned empty content.",
+          "url": "https://developer.woocommerce.com/docs/apis/rest-api/authentication/"
+        }
+      ],
+      "verified_claims": [
+        {
+          "claim": "WooCommerce provides a number of programmatic APIs to interact with store data.",
+          "url": "https://developer.woocommerce.com/docs/apis/",
+          "verdict": "Correct",
+          "reason": "The page explicitly states that \"WooCommerce provides a number of programmatic APIs to interact with WooCommerce store data,\" directly supporting the claim.",
+          "supporting_evidence": "WooCommerce provides a number of programmatic APIs to interact with WooCommerce store data."
+        },
+        {
+          "claim": "WooCommerce supports two authentication methods: REST API keys and any WP REST API authentication plugin or method.",
+          "url": "https://developer.woocommerce.com/docs/apis/rest-api/authentication/",
+          "verdict": "Unknown",
+          "reason": "Groq returned empty content.",
+          "supporting_evidence": ""
+        },
+        {
+          "claim": "REST API keys can be generated in the WordPress admin interface under WooCommerce > Settings > Advanced > REST API.",
+          "url": "https://developer.woocommerce.com/docs/apis/rest-api/authentication/",
+          "verdict": "Correct",
+          "reason": "The documentation states that to create or manage REST API keys in the WordPress admin, you should navigate to WooCommerce > Settings > Advanced > REST API.",
+          "supporting_evidence": "To create or manage keys for a specific WordPress user, go to WooCommerce > Settings > Advanced > REST API."
+        },
+        {
+          "claim": "API keys can be auto‑generated via the authentication endpoint (/wc-auth/v1/authorize) allowing apps to request keys for users.",
+          "url": "https://developer.woocommerce.com/2015/08/07/api-settings-and-the-api-authentication-endpoint-in-2-4/",
+          "verdict": "Correct",
+          "reason": "The page states that the authentication endpoint (/wc-auth/v1/authorize) creates API keys with a single click and that the callback URL receives the generated API key, indicating that apps can request keys for users via this endpoint.",
+          "supporting_evidence": "Our authentication endpoint allows easy integration between WooCommerce and Apps, since the API keys are created with just one click from the store manager... You must use our new `/wc-auth/v1/authorize` endpoint... `callback_url` – URL that will receive the generated API key."
+        },
+        {
+          "claim": "The REST API v3 offers extensive endpoints for orders, products, coupons, customers, reports, taxes, webhooks, and more.",
+          "url": "https://developer.woocommerce.com/docs/apis/rest-api/v3/",
+          "verdict": "Correct",
+          "reason": "The page lists endpoints for coupons, customers, orders, products, reports, taxes, webhooks, and many additional resources, confirming that REST API v3 provides extensive endpoints for those items and more.",
+          "supporting_evidence": "## 📄️Coupons ... ## 📄️Customers ... ## 📄️Orders ... ## 📄️Products ... ## 📄️Reports ... ## 📄️Taxes ... ## 📄️Webhooks ..."
+        }
+      ],
+      "accuracy_score": 1.0
+    },
+    {
+      "app": "Gumroad",
+      "overall_verdict": "Unknown",
+      "verified_fields": {
+        "evidence_claims_checked": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "unknown": 0
+      },
+      "issues": [],
+      "verified_claims": [],
+      "accuracy_score": 0
+    },
+    {
+      "app": "GoHighLevel",
+      "overall_verdict": "Unknown",
+      "verified_fields": {
+        "evidence_claims_checked": 0,
+        "correct": 0,
+        "incorrect": 0,
+        "unknown": 0
+      },
+      "issues": [],
+      "verified_claims": [],
+      "accuracy_score": 0
+    },
+    {
+      "app": "Front",
+      "overall_verdict": "Correct",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 5,
+        "incorrect": 0,
+        "unknown": 0
+      },
+      "issues": [],
+      "verified_claims": [
+        {
+          "claim": "Front’s platform includes Core API, Plugin SDK, and Channel API.",
+          "url": "https://help.front.com/en/articles/2482",
+          "verdict": "Correct",
+          "reason": "The webpage states that Front’s platform is made up of three primary APIs: Core API, Plugin SDK, and Channel API, which directly confirms the claim.",
+          "supporting_evidence": "Front’s platform is made up of three primary APIs: Core API, Plugin SDK, and Channel API"
+        },
+        {
+          "claim": "Developers can create a free developer account and access documentation via the Developer Portal.",
+          "url": "https://help.front.com/en/articles/2309",
+          "verdict": "Correct",
+          "reason": "The page states that the Developer Portal contains documentation for the Front Platform APIs and SDKs, and explicitly instructs users to \"create a free developer account\" via the Developer Portal.",
+          "supporting_evidence": "The Developer Portal contains documentation for the Front Platform APIs and SDKs... Follow the instructions on the Developer Portal to create a free developer account to begin building integrations on the Front Platform."
+        },
+        {
+          "claim": "OAuth client credentials and API tokens can be obtained directly in Front’s Developers page without support assistance.",
+          "url": "https://community.front.com/product-updates/create-and-manage-apps-directly-in-front-209",
+          "verdict": "Correct",
+          "reason": "The page states that OAuth credentials (client ID and secret) and API tokens can be obtained directly from the new Developers page without contacting Front Support.",
+          "supporting_evidence": "You no longer have to contact Front Support to obtain OAuth credentials for your apps. You can now obtain your client ID, secret, and specify redirect URLs directly in Front for new apps... The new Developers page also lets you manage API tokens... without requiring assistance from Front Support."
+        },
+        {
+          "claim": "Front’s MCP server is available in open beta and is officially documented by Front.",
+          "url": "https://help.front.com/en/articles/4883136",
+          "verdict": "Correct",
+          "reason": "The article states that the MCP server feature is in open beta and the page is an official Front help article documenting the MCP server.",
+          "supporting_evidence": "\"⚠️ This feature is in open beta. Everyone has access...\" and the page is titled \"Get started with Front's MCP server [beta]\" on the official Front help site."
+        },
+        {
+          "claim": "The MCP server enables actions such as searching conversations, drafting replies, posting internal comments, tagging, and assigning.",
+          "url": "https://help.front.com/en/articles/4883136",
+          "verdict": "Correct",
+          "reason": "The article lists the capabilities of the MCP server, including searching and reading conversations, drafting and sending replies, reading and posting internal comments, and tagging and assigning conversations.",
+          "supporting_evidence": "The MCP server currently lets you:\n- Search and read conversations across every channel (email, SMS, chat, custom)\n- Draft and send replies on the conversation's native channel\n- Read and post internal comments\n- Tag, assign, and change conversation status"
+        }
+      ],
+      "accuracy_score": 1.0
+    },
+    {
+      "app": "Copper",
+      "overall_verdict": "Correct",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 5,
+        "incorrect": 0,
+        "unknown": 0
+      },
+      "issues": [],
+      "verified_claims": [
+        {
+          "claim": "Copper Developer API supports OAuth2.0 authentication.",
+          "url": "https://developer.copper.com/introduction/oauth/index.html",
+          "verdict": "Correct",
+          "reason": "The page states that the Copper Developer API can be accessed via OAuth2.0, indicating support for this authentication method.",
+          "supporting_evidence": "You can now access the Copper Developer API via OAuth2.0."
+        },
+        {
+          "claim": "Copper Developer API supports API Key authentication.",
+          "url": "https://developer.copper.com/introduction/authentication.html",
+          "verdict": "Correct",
+          "reason": "The documentation states that the Copper Developer API can be accessed using API keys, describing how to generate and use them for authentication.",
+          "supporting_evidence": "There are two ways to access the Copper Developer API: API keys and OAuth2.0... ## API Keys ... The Dev API uses token based authentication. You have to include the token in the header of every request..."
+        },
+        {
+          "claim": "Developers can generate API Keys themselves via the Copper web app (admin users only).",
+          "url": "https://support.copper.com/en/articles/8823347-generating-an-api-key",
+          "verdict": "Correct",
+          "reason": "The page states that only Admin users can generate API Keys and describes how to generate them via the Copper web app (Settings > Integrations > API Keys). This directly supports the claim that developers can generate API Keys themselves via the web app, admin users only.",
+          "supporting_evidence": "API Keys can be used to create, read, update, and delete data in Copper. Only Admin users are able to generate API Keys.\n\nTo generate an API Key...\nNavigate to Settings > Integrations > API Keys.\nClick the 'Generate API Key' button."
+        },
+        {
+          "claim": "Registering an OAuth application requires contacting Copper.",
+          "url": "https://developer.copper.com/introduction/oauth/index.html",
+          "verdict": "Correct",
+          "reason": "The page states that to register an OAuth application you must contact Copper.",
+          "supporting_evidence": "To register your application, contact us. You will need to provide the name and purpose of your application as well as a URL to an HTTPS endpoint that will handle the secure callback."
+        },
+        {
+          "claim": "Copper Developer API provides a RESTful interface with JSON responses to access most resources.",
+          "url": "https://developer.copper.com/",
+          "verdict": "Correct",
+          "reason": "The webpage states that the Copper Developer API provides a RESTful interface with JSON-formatted responses to access most Copper resources, which directly supports the claim.",
+          "supporting_evidence": "The Copper Developer API (\"Dev API\") provides a RESTful interface with JSON-formatted responses to access most Copper resources."
+        }
+      ],
+      "accuracy_score": 1.0
+    },
+    {
+      "app": "Close",
+      "overall_verdict": "Correct",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 5,
+        "incorrect": 0,
+        "unknown": 0
+      },
+      "issues": [],
+      "verified_claims": [
+        {
+          "claim": "Close API uses REST conventions with a base URL https://api.close.com/api/v1",
+          "url": "https://developer.close.com/api/overview",
+          "verdict": "Correct",
+          "reason": "The page states that the Base URL is https://api.close.com/api/v1 and that Close uses industry-standard REST conventions.",
+          "supporting_evidence": "\"Base URL:`https://api.close.com/api/v1`\" and \"Close uses industry-standard REST conventions with predictable URL structures...\""
+        },
+        {
+          "claim": "Authentication supports API Keys (HTTP Basic) and OAuth 2.0",
+          "url": "https://developer.close.com/api/overview",
+          "verdict": "Correct",
+          "reason": "The webpage states that authentication supports two methods: API Keys using HTTP Basic Auth, and OAuth 2.0.",
+          "supporting_evidence": "All API requests require authentication. Two methods are supported:\n- **API Keys** — Use HTTP Basic Auth with your API key as the username and an empty password.\n- **OAuth 2.0** — Best for user-facing integrations."
+        },
+        {
+          "claim": "API keys can be created in Settings → Developer → API Keys",
+          "url": "https://help.close.com/docs/api-keys-oauth",
+          "verdict": "Correct",
+          "reason": "The documentation explicitly says to create a new API key, go to Settings > Developer > API Keys.",
+          "supporting_evidence": "To create a new API key, go to **Settings > Developer > API Keys** and click **+ New API Key**."
+        },
+        {
+          "claim": "OAuth apps can be created via the Create OAuth Apps documentation",
+          "url": "https://help.close.com/docs/create-oauth-apps",
+          "verdict": "Correct",
+          "reason": "The page titled 'Create OAuth Apps' provides a link to documentation for creating OAuth apps, indicating that OAuth apps can be created via this documentation.",
+          "supporting_evidence": "# Create OAuth Apps ... See here - https://developer.close.com/integrations/create-an-oauth-app"
+        },
+        {
+          "claim": "Close publishes an OpenAPI spec at https://api.close.com/api/openapi.json",
+          "url": "https://developer.close.com/api/overview",
+          "verdict": "Correct",
+          "reason": "The webpage states that Close publishes an OpenAPI spec at https://api.close.com/api/openapi.json.",
+          "supporting_evidence": "## OpenAPI Spec\n\nWe publish an OpenAPI spec at:\nhttps://api.close.com/api/openapi.json"
+        }
+      ],
+      "accuracy_score": 1.0
+    },
+    {
+      "app": "Telegram",
+      "overall_verdict": "Correct",
+      "verified_fields": {
+        "evidence_claims_checked": 5,
+        "correct": 5,
+        "incorrect": 0,
+        "unknown": 0
+      },
+      "issues": [],
+      "verified_claims": [
+        {
+          "claim": "Telegram provides a Bot API that is an HTTP‑based interface for developers.",
+          "url": "https://core.telegram.org/bots/api/",
+          "verdict": "Correct",
+          "reason": "The page states that the Bot API is an HTTP‑based interface created for developers to build bots for Telegram, directly confirming the claim.",
+          "supporting_evidence": "The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram."
+        },
+        {
+          "claim": "Telegram Login supports the standard OpenID Connect (OAuth) flow.",
+          "url": "https://core.telegram.org/bots/telegram-login",
+          "verdict": "Correct",
+          "reason": "The documentation explicitly says that Telegram supports the standard OpenID Connect protocol and follows the standard Authorization Code Flow with PKCE, confirming support for the standard OpenID Connect (OAuth) flow.",
+          "supporting_evidence": "Alternatively, Telegram supports the standard OpenID Connect protocol... Our implementation follows the standard Authorization Code Flow with PKCE support."
+        },
+        {
+          "claim": "Developers set up a bot via @BotFather, register Allowed URLs, and obtain a Client ID and Secret.",
+          "url": "https://core.telegram.org/bots/telegram-login",
+          "verdict": "Correct",
+          "reason": "The page explicitly states that developers must set up a bot via @BotFather, register Allowed URLs, and that @BotFather will display the Client ID and Client Secret.",
+          "supporting_evidence": "\"- Set up a bot to represent your application.\\n- Register your Allowed URLs via @BotFather and obtain your Client ID and Secret.\" and \"In this section, @BotFather will also display your Client ID and Client Secret.\""
+        },
+        {
+          "claim": "QR code login methods (auth.exportLoginToken, auth.acceptLoginToken, auth.importLoginToken) are documented.",
+          "url": "https://core.telegram.org/methods",
+          "verdict": "Correct",
+          "reason": "The provided webpage includes a \"Login via QR code\" section that lists the methods auth.exportLoginToken, auth.acceptLoginToken, and auth.importLoginToken with descriptions, confirming they are documented.",
+          "supporting_evidence": "### Login via QR code\n\n| Name | Description |\n| --- | --- |\n| auth.exportLoginToken | Generate a login token, for login via QR code. ... |\n| auth.acceptLoginToken | Accept QR code login token, logging in the app that generated it. ... |\n| auth.importLoginToken | Login using a redirected login token, generated in case of DC mismatch during QR code login. ..."
+        },
+        {
+          "claim": "Telegram offers Bot API, Telegram API/TDLib, and Gateway API for developers, all free of charge.",
+          "url": "https://core.telegram.org/api/",
+          "verdict": "Correct",
+          "reason": "The page states that Telegram offers three APIs—Bot API, Telegram API/TDLib, and Gateway API—and explicitly says both APIs are free of charge and the Gateway API is completely free to test.",
+          "supporting_evidence": "We offer three kinds of APIs for developers. The Bot API ... The Telegram API and TDLib ... You are welcome to use both APIs free of charge. ... the Gateway API ... Telegram's Gateway API is completely free to test."
+        }
+      ],
+      "accuracy_score": 1.0
+    }
+  ]
+}

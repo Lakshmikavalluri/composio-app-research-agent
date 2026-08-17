@@ -1,0 +1,66 @@
+{
+  "name": "systeme.io",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "systeme.io provides a public RESTful API that enables programmatic management of contacts, tags, newsletters, funnels, price plans, coupons, automation rules, subscriptions, and webhooks. Authentication is performed with an API key supplied in the X-API-Key header.",
+  "auth_methods": [
+    "API Key (X-API-Key header)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate Public API keys and MCP keys directly in their Systeme.io account settings (Profile → Settings → MCP & API keys) without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "Webhook"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.systeme.io/reference/api_contacts_get_collection-1"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Systeme.io offers an official MCP (Model Context Protocol) server that lets AI tools perform contact, newsletter, funnel, price‑plan, coupon, and automation‑rule operations via natural‑language commands. MCP keys are created in the account settings and are valid for up to 90 days.",
+    "evidence_url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Systeme.io provides a public RESTful API with documentation.",
+      "url": "https://developer.systeme.io/reference/api"
+    },
+    {
+      "claim": "Authentication is performed by attaching an API key to the X-API-Key header.",
+      "url": "https://developer.systeme.io/reference/api"
+    },
+    {
+      "claim": "Developers can generate public API keys in the dashboard settings.",
+      "url": "https://help.systeme.io/article/2323-how-to-create-a-public-api-key-on-systeme-io"
+    },
+    {
+      "claim": "The API includes endpoints for contacts, tags, newsletters, funnels, price plans, coupons, automation rules, subscriptions, and webhooks.",
+      "url": "https://help.systeme.io/article/2323-how-to-use-systeme-io-public-api"
+    },
+    {
+      "claim": "OpenAPI definition shows REST endpoints such as /api/contacts.",
+      "url": "https://developer.systeme.io/reference/api_contacts_get_collection-1"
+    },
+    {
+      "claim": "Webhooks are supported for real‑time event notifications.",
+      "url": "https://developer.systeme.io/docs/webhooks"
+    },
+    {
+      "claim": "Systeme.io offers an official MCP server (Model Context Protocol).",
+      "url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp"
+    },
+    {
+      "claim": "MCP keys can be generated in the account settings (MCP & API keys).",
+      "url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp"
+    },
+    {
+      "claim": "MCP server enables AI tools to manage contacts, tags, newsletters, funnels, price plans, coupons, and automation rules.",
+      "url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp"
+    }
+  ]
+}

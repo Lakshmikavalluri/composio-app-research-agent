@@ -1,0 +1,58 @@
+{
+  "name": "Gorgias",
+  "category": "Support and Helpdesk",
+  "description": "Gorgias provides a REST‑based helpdesk API that lets developers read and write data such as tickets, customers, users, macros, tags, and more. The API follows standard HTTP verbs, JSON payloads and returns JSON responses.",
+  "auth_methods": [
+    "API Key (HTTP Basic Authentication)",
+    "OAuth2"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Private app API keys can be generated directly in the Gorgias UI (Settings → REST API → Create API key) without any approval. Public apps require creating a draft app in the Developer Portal, obtaining a client_id and client_secret, and passing a review before the app can be listed, which introduces a gated step.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Comprehensive REST API covering tickets, customers, users, macros, tags, widgets and other helpdesk resources.",
+    "evidence_url": "https://developers.gorgias.com/reference/introduction"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "The Gorgias Model Context Protocol (MCP) app provides an HTTP MCP server (https://mcp.gorgias.com/mcp) that lets third‑party AI assistants (e.g., Claude, ChatGPT, Cursor) read and write Gorgias data such as tickets, settings, and analytics. The MCP is currently in beta and is documented in Gorgias official help articles.",
+    "evidence_url": "https://docs.gorgias.com/en-US/connect-your-ai-assistant-to-the-gorgias-mcp-6310546"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Gorgias API supports two authentication methods: API key (private app) and OAuth2 (public app).",
+      "url": "https://developers.gorgias.com/reference/authentication"
+    },
+    {
+      "claim": "API keys are generated in Settings → REST API → Create API key and can be used with HTTP Basic Authentication.",
+      "url": "https://developers.gorgias.com/docs/access-tokens-api-keys"
+    },
+    {
+      "claim": "OAuth2 credentials (client ID and client secret) are obtained after creating a draft app in the Developer Portal; OAuth2 is mandatory for public apps.",
+      "url": "https://developers.gorgias.com/docs/set-up-oauth2-app-store"
+    },
+    {
+      "claim": "Public apps must be submitted for review before being listed in the App Store, introducing a gated step.",
+      "url": "https://developers.gorgias.com/docs/overview"
+    },
+    {
+      "claim": "Gorgias provides a full REST API with resource‑oriented URLs, JSON request/response bodies, and standard HTTP verbs.",
+      "url": "https://developers.gorgias.com/reference/introduction"
+    },
+    {
+      "claim": "The Gorgias Model Context Protocol (MCP) app allows AI assistants to connect via an HTTP MCP server (https://mcp.gorgias.com/mcp) to access and modify Gorgias data.",
+      "url": "https://docs.gorgias.com/en-US/connect-your-ai-assistant-to-the-gorgias-mcp-6310546"
+    },
+    {
+      "claim": "Developers can test API calls directly from the API Reference using their API keys, indicating an accessible tool surface for building integrations.",
+      "url": "https://developers.gorgias.com/reference/authentication"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Salesforce",
+  "category": "CRM and Sales",
+  "description": "Salesforce is a cloud CRM platform that provides a wide range of programmatic interfaces—including REST, SOAP, GraphQL, Bulk, Pub/Sub, Metadata, and others—secured via OAuth 2.0, client‑credentials, and session‑ID authentication, and offers hosted Model Context Protocol (MCP) servers for AI‑driven integrations.",
+  "auth_methods": [
+    "OAuth 2.0 Authorization Code",
+    "OAuth 2.0 Client Credentials",
+    "Username-Password (session ID)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create External Client Apps or Connected Apps directly in their Salesforce org to obtain a consumer key and secret, configure OAuth scopes (including the mcp_api scope), and use tools such as Postman to obtain access tokens without needing sales or support intervention.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SOAP",
+      "GraphQL",
+      "Bulk",
+      "Pub/Sub (gRPC)",
+      "Metadata",
+      "Tooling",
+      "UI",
+      "Connect REST",
+      "Streaming"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.salesforce.com/docs/apis"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Salesforce provides hosted MCP servers that expose SObject operations, Data 360 queries, Tableau Next analytics and custom Apex/Flow tools via the Model Context Protocol. Servers are enabled in Setup, use standard OAuth authentication, and enforce all Salesforce security (field‑level, sharing, CRUD).",
+    "evidence_url": "https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Authorization through external client apps or connected apps uses OAuth 2.0",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_oauth_and_connected_apps.htm"
+    },
+    {
+      "claim": "OAuth 2.0 client credentials flow is supported for API authentication",
+      "url": "https://developer.salesforce.com/blogs/2024/02/invoke-rest-apis-with-the-salesforce-integration-user-and-oauth-client-credentials"
+    },
+    {
+      "claim": "OAuth 2.0 client credentials flow described in a 2023 blog post",
+      "url": "https://developer.salesforce.com/blogs/2023/03/using-the-client-credentials-flow-for-easier-api-authentication"
+    },
+    {
+      "claim": "Pub/Sub API supports OAuth access token or username/password (session ID) authentication",
+      "url": "https://developer.salesforce.com/docs/platform/pub-sub-api/guide/supported-auth.html"
+    },
+    {
+      "claim": "REST API is available for programmatic access",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/sforce_rest_api.htm"
+    },
+    {
+      "claim": "SOAP API is available for programmatic access",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_quickstart_intro.htm"
+    },
+    {
+      "claim": "GraphQL API is available",
+      "url": "https://developer.salesforce.com/docs/platform/graphql/references/graphql"
+    },
+    {
+      "claim": "Bulk API 2.0 is available for large data loads",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.api_bulk_v2.meta/api_bulk_v2/introduction_bulk_api_2.htm"
+    },
+    {
+      "claim": "Hosted MCP servers are generally available",
+      "url": "https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available"
+    },
+    {
+      "claim": "Overview of Salesforce Hosted MCP Servers",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/overview"
+    },
+    {
+      "claim": "Standard MCP servers (SObject, Data 360, Tableau Next) are documented",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/servers-reference.html"
+    },
+    {
+      "claim": "Custom MCP servers can be built to expose Apex, Flows, etc.",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/custom-servers.html"
+    },
+    {
+      "claim": "Developers can test MCP clients with Postman",
+      "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/client-connection-overview.html"
+    },
+    {
+      "claim": "API Library lists all Salesforce APIs (REST, SOAP, GraphQL, Bulk, etc.)",
+      "url": "https://developer.salesforce.com/docs/apis"
+    }
+  ]
+}

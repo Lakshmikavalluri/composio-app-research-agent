@@ -1,0 +1,59 @@
+{
+  "name": "Front",
+  "category": "Support and Helpdesk",
+  "description": "Front offers a platform with three primary APIs – Core API (REST), Plugin SDK, and Channel API – enabling developers to access messages, contacts, channels, inboxes, teammates, analytics and more, as well as embed custom web apps and integrate external communication streams.",
+  "auth_methods": [
+    "OAuth",
+    "API Token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a free developer account via the Developer Portal, obtain OAuth client ID/secret and API tokens directly in Front's Developers page without contacting Front Support.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDK"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://help.front.com/en/articles/2482"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Front provides an open‑beta MCP (Model Context Protocol) server that lets AI assistants connect to Front data and perform actions such as searching conversations, drafting replies, posting comments, tagging, and assigning. The server is documented in Front's help center.",
+    "evidence_url": "https://help.front.com/en/articles/4883136"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Front’s platform includes Core API, Plugin SDK, and Channel API.",
+      "url": "https://help.front.com/en/articles/2482"
+    },
+    {
+      "claim": "Developers can create a free developer account and access documentation via the Developer Portal.",
+      "url": "https://help.front.com/en/articles/2309"
+    },
+    {
+      "claim": "OAuth client credentials and API tokens can be obtained directly in Front’s Developers page without support assistance.",
+      "url": "https://community.front.com/product-updates/create-and-manage-apps-directly-in-front-209"
+    },
+    {
+      "claim": "Front’s MCP server is available in open beta and is officially documented by Front.",
+      "url": "https://help.front.com/en/articles/4883136"
+    },
+    {
+      "claim": "The MCP server enables actions such as searching conversations, drafting replies, posting internal comments, tagging, and assigning.",
+      "url": "https://help.front.com/en/articles/4883136"
+    },
+    {
+      "claim": "Core API provides RESTful access to messages, contacts, channels, inboxes, teammates, analytics, and supports webhooks.",
+      "url": "https://help.front.com/en/articles/2482"
+    },
+    {
+      "claim": "Plugin SDK allows embedding custom web apps that interact with Front’s UI.",
+      "url": "https://help.front.com/en/articles/2482"
+    }
+  ]
+}

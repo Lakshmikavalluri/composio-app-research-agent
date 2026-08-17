@@ -1,0 +1,58 @@
+{
+  "name": "MrScraper",
+  "category": "Data, SEO and Scraping",
+  "description": "MrScraper is a web‑scraping platform that provides AI‑powered and manual scrapers accessible via a RESTful API, CLI, and SDKs for Python and Node.js.",
+  "auth_methods": [
+    "API token via x-api-token header",
+    "API token via query parameter for analytics endpoints"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can generate API tokens themselves from the dashboard (Profile → API Tokens → New Token) and follow the API Token Generation guide; no payment or admin approval is required to obtain a token.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.mrscraper.com/docs/api/overview"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "MrScraper offers a cloud‑hosted Model Context Protocol (MCP) server at https://mcp.mrscraper.com/mcp using HTTP transport; authentication is performed with an Authorization: Bearer <API_TOKEN> header.",
+    "evidence_url": "https://docs.mrscraper.com/docs/getting-started/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "MrScraper API uses API token authentication via the x-api-token header for all endpoints.",
+      "url": "https://docs.mrscraper.com/docs/api/authentication"
+    },
+    {
+      "claim": "Analytics endpoints accept the API token as a query parameter.",
+      "url": "https://docs.mrscraper.com/docs/api/authentication"
+    },
+    {
+      "claim": "Developers can generate API tokens themselves through the dashboard (Profile → API Tokens → New Token).",
+      "url": "https://docs.mrscraper.com/docs/getting-started/api-token"
+    },
+    {
+      "claim": "The API is REST‑based with endpoints such as /scrapers-ai, /scrapers-ai-rerun, /scrapers-ai-rerun/bulk, /results, and /subscription-accounts.",
+      "url": "https://docs.mrscraper.com/docs/api/overview"
+    },
+    {
+      "claim": "MrScraper provides a cloud‑hosted MCP server at https://mcp.mrscraper.com/mcp using HTTP transport and Bearer token authentication.",
+      "url": "https://docs.mrscraper.com/docs/getting-started/mcp-server"
+    },
+    {
+      "claim": "The MCP server is documented in official MrScraper documentation, indicating it is an official offering.",
+      "url": "https://docs.mrscraper.com/docs/getting-started/mcp-server"
+    },
+    {
+      "claim": "Official SDKs for Python and Node.js are listed in the Overview documentation.",
+      "url": "https://docs.mrscraper.com/docs/getting-started/overview"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Telegram",
+  "category": "Communications and Messaging",
+  "description": "Telegram offers three kinds of APIs for developers: the Bot API (an HTTP interface for bots), the Telegram API/TDLib for custom clients, and the Gateway API for sending verification codes. All are free to use.",
+  "auth_methods": [
+    "OpenID Connect (OAuth)",
+    "QR code login (auth.exportLoginToken, auth.acceptLoginToken, auth.importLoginToken)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers create a bot via @BotFather, register Allowed URLs, and obtain a Client ID and Secret directly from the BotFather interface. They can then integrate the Telegram Login library, native iOS/Android SDKs, or any OIDC‑compatible library without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "MTProto"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://core.telegram.org/bots/api/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Telegram provides a Bot API that is an HTTP‑based interface for developers.",
+      "url": "https://core.telegram.org/bots/api/"
+    },
+    {
+      "claim": "Telegram Login supports the standard OpenID Connect (OAuth) flow.",
+      "url": "https://core.telegram.org/bots/telegram-login"
+    },
+    {
+      "claim": "Developers set up a bot via @BotFather, register Allowed URLs, and obtain a Client ID and Secret.",
+      "url": "https://core.telegram.org/bots/telegram-login"
+    },
+    {
+      "claim": "QR code login methods (auth.exportLoginToken, auth.acceptLoginToken, auth.importLoginToken) are documented.",
+      "url": "https://core.telegram.org/methods"
+    },
+    {
+      "claim": "Telegram offers Bot API, Telegram API/TDLib, and Gateway API for developers, all free of charge.",
+      "url": "https://core.telegram.org/api/"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Harvest",
+  "category": "Productivity and Project Management",
+  "description": "Harvest provides a REST API for time tracking, invoicing, project management and related functionalities.",
+  "auth_methods": [
+    "Personal Access Token",
+    "OAuth2"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create Personal Access Tokens from the Developers section of Harvest ID and can register OAuth2 applications (client ID/secret) from the same section without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://help.getharvest.com/api-v2/introduction/overview/general/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No evidence of Model Context Protocol (MCP) support is present in the official documentation.",
+    "evidence_url": "https://help.getharvest.com/api-v2/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Harvest API supports Personal Access Tokens and OAuth2 authentication flows.",
+      "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+    },
+    {
+      "claim": "Developers can generate Personal Access Tokens and register OAuth2 applications themselves via the Developers section.",
+      "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+    },
+    {
+      "claim": "Harvest API is a REST API with multiple HTTP methods and many resource endpoints (clients, projects, tasks, invoices, reports, etc.).",
+      "url": "https://help.getharvest.com/api-v2/introduction/overview/general/"
+    },
+    {
+      "claim": "The documentation lists numerous API sections (Clients API, Company Settings, Invoices API, Estimates API, Expenses API, Tasks API, Timesheets API, Projects API, Roles API, Users API, Reports API).",
+      "url": "https://help.getharvest.com/api-v2/"
+    },
+    {
+      "claim": "No mention of Model Context Protocol (MCP) support in Harvest documentation.",
+      "url": "https://help.getharvest.com/api-v2/"
+    },
+    {
+      "claim": "The REST API surface and authentication mechanisms enable building an agent toolkit without major blockers.",
+      "url": "https://help.getharvest.com/api-v2/introduction/overview/general/"
+    }
+  ]
+}

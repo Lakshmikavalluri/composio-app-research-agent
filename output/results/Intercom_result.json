@@ -1,0 +1,62 @@
+{
+  "name": "Intercom",
+  "category": "Support and Helpdesk",
+  "description": "Intercom provides a developer platform with SDKs and REST APIs for building private and public apps that integrate with Intercom workspaces.",
+  "auth_methods": [
+    "Access Token",
+    "OAuth"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a free developer workspace, create an app, and obtain an Access Token instantly in the Developer Hub. Public apps can be set up with OAuth via the same hub without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.intercom.com/docs/references/rest-api/api.intercom.io"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Intercom supports Access Token authentication for private apps.",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+    },
+    {
+      "claim": "Intercom supports OAuth authentication for public apps.",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+    },
+    {
+      "claim": "Access Tokens are provided automatically when an app is created in the Developer Hub.",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+    },
+    {
+      "claim": "Developers can create a free developer workspace to build apps.",
+      "url": "https://www.intercom.com/help/en/articles/9071694-intercom-developer-faqs"
+    },
+    {
+      "claim": "Intercom offers a REST API that can be called with a Bearer token (cURL example provided).",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/rest-apis/make-an-api-call"
+    },
+    {
+      "claim": "OAuth setup requires configuring redirect URLs and permissions in the Developer Hub.",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+    },
+    {
+      "claim": "Intercom provides extensive OAuth scopes covering users, conversations, events, etc.",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/oauth-scopes"
+    },
+    {
+      "claim": "Intercom API reference page exists for REST endpoints.",
+      "url": "https://developers.intercom.com/docs/references/rest-api/api.intercom.io"
+    }
+  ]
+}

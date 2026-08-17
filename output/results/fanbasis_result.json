@@ -1,0 +1,29 @@
+{
+  "name": "fanbasis",
+  "category": "Ecommerce",
+  "description": "FanBasis (operating under the Commas brand) is a platform that enables creators and sellers to build, market, and monetize digital or physical offerings, providing tools such as checkouts, funnels, paid communities, courses, webinars, affiliate programs, and integrated payments.",
+  "auth_methods": [],
+  "self_serve": "Unknown",
+  "self_serve_details": "",
+  "api_surface": {
+    "type": [],
+    "breadth": "Unknown",
+    "evidence_url": ""
+  },
+  "mcp": {
+    "status": "Unknown",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Unknown",
+    "main_blocker": "No evidence of publicly documented APIs, authentication methods, or MCP support."
+  },
+  "evidence": [
+    {
+      "claim": "FanBasis provides a platform for creators to sell and get paid, offering features like checkouts, funnels, communities, courses, webinars, and affiliate programs.",
+      "url": "https://www.fanbasis.com/"
+    }
+  ]
+}

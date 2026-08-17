@@ -1,0 +1,49 @@
+{
+  "name": "Zoho Cliq",
+  "category": "Communications and Messaging",
+  "description": "Zoho Cliq provides a RESTful API for programmatic access to channels, chats, messages, bots, and other collaboration features, with OAuth 2.0 authentication and multi‑data‑center support.",
+  "auth_methods": [
+    "OAuth 2.0"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can register an application in the Zoho API Console, obtain a Client ID and Client Secret, and use the OAuth 2.0 flow to generate access and refresh tokens without contacting sales or support.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp-tools.html"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Zoho Cliq offers an official Model Context Protocol (MCP) server that exposes tools for messages, chats, channels, bots, reminders, and many other modules, enabling AI agents to interact with Cliq data and actions.",
+    "evidence_url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp.html"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Zoho Cliq API uses OAuth 2.0 for authentication.",
+      "url": "https://www.zoho.com/cliq/help/restapi/v3/oauth/"
+    },
+    {
+      "claim": "Developers can register an application in the Zoho API Console to obtain Client ID and Client Secret.",
+      "url": "https://www.zoho.com/cliq/help/restapi/v3/registerclient/"
+    },
+    {
+      "claim": "Zoho Cliq provides a comprehensive REST API covering channels, chats, messages, bots, reminders, users, and many other modules.",
+      "url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp-tools.html"
+    },
+    {
+      "claim": "Zoho Cliq offers an official MCP server implementing the Model Context Protocol.",
+      "url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp.html"
+    },
+    {
+      "claim": "Postman collections and OpenAPI specifications are available for Zoho Cliq REST API.",
+      "url": "https://www.zoho.com/cliq/help/restapi/v3/postman/"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Datadog",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Datadog, the leading service for cloud‑scale monitoring.",
+  "auth_methods": [
+    "API key",
+    "Application key",
+    "OAuth 2.0",
+    "Personal Access Token",
+    "Service Access Token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create API keys and application keys in the Datadog UI (Account Settings > API and Application Keys). OAuth 2.0 client credentials can be generated via the OAuth client creation page. Personal Access Tokens and Service Access Tokens can be created through the respective UI pages without contacting Datadog support.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad – covers metrics, logs, traces, dashboards, monitors, incidents, hosts, services, events, notebooks, and many other product APIs.",
+    "evidence_url": "https://docs.datadoghq.com/api/latest.md"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Datadog provides a Model Context Protocol (MCP) server that exposes a large catalog of tool calls (e.g., search logs, get metrics, manage dashboards, run APM queries, etc.) for AI agents to interact with Datadog data.",
+    "evidence_url": "https://docs.datadoghq.com/mcp_server/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "None"
+  },
+  "evidence": [
+    {
+      "claim": "Datadog description as a leading cloud‑scale monitoring service",
+      "url": "https://docs.datadoghq.com/api/latest.md"
+    },
+    {
+      "claim": "Authentication requires API key and Application key for API requests",
+      "url": "https://docs.datadoghq.com/api/latest/authentication/"
+    },
+    {
+      "claim": "OAuth 2.0 flow and client credentials are documented",
+      "url": "https://docs.datadoghq.com/extend/authorization/oauth2_endpoints.md"
+    },
+    {
+      "claim": "Personal Access Tokens can be created via UI and used as bearer tokens",
+      "url": "https://docs.datadoghq.com/account_management/personal-access-tokens/"
+    },
+    {
+      "claim": "Service Access Tokens can be created via UI and used for authentication",
+      "url": "https://docs.datadoghq.com/account_management/service-access-tokens/"
+    },
+    {
+      "claim": "API keys, application keys, OAuth clients, PATs and SATs can be created by users without support tickets",
+      "url": "https://docs.datadoghq.com/api/latest/authentication/"
+    },
+    {
+      "claim": "API reference describes a comprehensive HTTP REST API covering many product areas",
+      "url": "https://docs.datadoghq.com/api/latest.md"
+    },
+    {
+      "claim": "Datadog MCP Server is documented as an official product offering",
+      "url": "https://docs.datadoghq.com/mcp_server/"
+    },
+    {
+      "claim": "MCP Server provides a large set of tool definitions for AI agents",
+      "url": "https://docs.datadoghq.com/bits_ai/mcp_server/tools.md"
+    }
+  ]
+}

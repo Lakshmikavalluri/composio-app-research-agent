@@ -1,0 +1,55 @@
+{
+  "name": "Amazon Selling Partner",
+  "category": "Ecommerce",
+  "description": "The Amazon Selling Partner API (SP-API) provides REST-based endpoints for a wide range of ecommerce functionalities such as orders, catalog, feeds, reports, and more.",
+  "auth_methods": [
+    "OAuth 2.0 (Login with Amazon) for public applications",
+    "Self‑authorization for private applications",
+    "Restricted Data Token for accessing restricted data"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can register their applications through the SP‑API registration portal and obtain credentials themselves. Public apps use an OAuth 2.0 flow (Login with Amazon) and private apps can self‑authorize via Seller Central, Vendor Central, or the Solution Provider Portal without additional approval.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer-docs.amazon.com/sp-api"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No evidence of Model Context Protocol (MCP) support is present in the supplied documentation.",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Authorization for public applications uses OAuth 2.0 (Login with Amazon).",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications"
+    },
+    {
+      "claim": "Public applications can be authorized via the Selling Partner Appstore or a website authorization workflow.",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/authorize-public-applications"
+    },
+    {
+      "claim": "Private applications use self‑authorization performed through Seller Central, Vendor Central, or the Solution Provider Portal.",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/authorizing-selling-partner-api-applications"
+    },
+    {
+      "claim": "Developers can register and manage applications themselves via the SP‑API registration overview.",
+      "url": "https://developer-docs.amazon.com/sp-api"
+    },
+    {
+      "claim": "The SP‑API is a REST‑based API offering extensive endpoints across orders, catalog, feeds, reports, and many other services.",
+      "url": "https://developer-docs.amazon.com/sp-api"
+    },
+    {
+      "claim": "Restricted Data Token (RDT) is required for operations accessing restricted data.",
+      "url": "https://developer-docs.amazon.com/sp-api/docs/authorization-with-the-restricted-data-token"
+    }
+  ]
+}

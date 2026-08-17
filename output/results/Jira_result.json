@@ -1,0 +1,65 @@
+{
+  "name": "Jira",
+  "category": "Productivity and Project Management",
+  "description": "Jira is a cloud‑based project and issue tracking platform that provides extensive REST APIs and a GraphQL API for programmatic access to issues, projects, users, and other resources.",
+  "auth_methods": [
+    "OAuth 2.0 authorization code grants (3LO)",
+    "Basic authentication with API token",
+    "JWT (JSON Web Tokens) for Atlassian Connect apps",
+    "OAuth 1.0a for Server/Data Center"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an app in the Atlassian developer console to obtain OAuth 2.0 client ID and secret for 3LO flows, and users can generate API tokens from their Atlassian account for basic authentication.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.atlassian.com/cloud/jira/platform/rest/v2/intro/"
+  },
+  "mcp": {
+    "status": "Unknown",
+    "official_or_community": "Unknown",
+    "details": "No evidence found indicating support for Model Context Protocol (MCP) for Jira.",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "OAuth 2.0 (3LO) and Basic authentication are supported for non‑Connect integrations",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/security-for-other-integrations/"
+    },
+    {
+      "claim": "JWT authentication is used for Atlassian Connect apps",
+      "url": "https://developer.atlassian.com/cloud/jira/software/security-overview/"
+    },
+    {
+      "claim": "OAuth 1.0a is available for Server/Data Center REST APIs",
+      "url": "https://developer.atlassian.com/developer-guide/auth/"
+    },
+    {
+      "claim": "Jira provides a comprehensive REST API (v2) covering issues, projects, users, etc.",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/rest/v2/intro/"
+    },
+    {
+      "claim": "Atlassian offers a GraphQL API that can query Jira projects and other Atlassian data",
+      "url": "https://developer.atlassian.com/platform/atlassian-graphql-api/graphql/"
+    },
+    {
+      "claim": "Developers can create OAuth 2.0 apps in the developer console to obtain credentials",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/security-for-other-integrations/"
+    },
+    {
+      "claim": "API tokens for basic authentication can be generated from a user's Atlassian account",
+      "url": "https://developer.atlassian.com/cloud/jira/software/basic-auth-for-rest-apis/"
+    },
+    {
+      "claim": "Jira Software Cloud API introduction describes the product and its extensibility",
+      "url": "https://developer.atlassian.com/cloud/jira/software/"
+    }
+  ]
+}

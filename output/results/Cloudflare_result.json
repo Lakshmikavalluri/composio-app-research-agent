@@ -1,0 +1,64 @@
+{
+  "name": "Cloudflare",
+  "category": "Developer, Infra and Data platforms",
+  "description": "Interact with Cloudflare services programmatically using the REST and GraphQL APIs.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "API Token",
+    "Global API Key (legacy)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create API tokens, OAuth clients, and retrieve the Global API Key directly from the Cloudflare dashboard without contacting sales. Tokens can also be generated via the API for automation.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL"
+    ],
+    "breadth": "Extensive; over 2,500 endpoints covering DNS, Workers, R2, Zero Trust, and many other products.",
+    "evidence_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Cloudflare runs official managed MCP servers that expose the full Cloudflare API (over 2,500 endpoints) and product‑specific servers for documentation, analytics, and other services.",
+    "evidence_url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Cloudflare provides a REST API with over 2,500 endpoints covering all products.",
+      "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+    },
+    {
+      "claim": "Cloudflare offers a GraphQL API for analytics and other data.",
+      "url": "https://developers.cloudflare.com/analytics/graphql-api/features/discovery/introspection/"
+    },
+    {
+      "claim": "OAuth 2.0 is supported for third‑party applications.",
+      "url": "https://developers.cloudflare.com/fundamentals/oauth/"
+    },
+    {
+      "claim": "API Tokens can be created and used for authentication.",
+      "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/"
+    },
+    {
+      "claim": "Global API Key (legacy) can be retrieved for authentication.",
+      "url": "https://developers.cloudflare.com/fundamentals/api/get-started/keys/"
+    },
+    {
+      "claim": "Developers can self‑serve token creation via the Cloudflare dashboard.",
+      "url": "https://developers.cloudflare.com/fundamentals/api/get-started/create-token/"
+    },
+    {
+      "claim": "Official Cloudflare‑hosted MCP servers are available for agents.",
+      "url": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/"
+    },
+    {
+      "claim": "A first‑party TypeScript SDK provides programmatic access to the API.",
+      "url": "https://developers.cloudflare.com/api/node/"
+    }
+  ]
+}

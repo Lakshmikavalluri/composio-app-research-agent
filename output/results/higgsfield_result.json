@@ -1,0 +1,63 @@
+{
+  "name": "higgsfield",
+  "category": "AI, Research and Media-native",
+  "description": "Generate images, video, audio, and 3D content through one asynchronous API.",
+  "auth_methods": [
+    "API Key (Key ID + Secret)",
+    "OAuth (via MCP)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers register at cloud.higgsfield.ai, create an account, and generate API credentials (Key ID and Secret) from the Higgsfield Cloud dashboard. MCP connections use OAuth login and do not require a separate API key.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "SDKs"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://docs.higgsfield.ai/docs"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "MCP server URL is https://mcp.higgsfield.ai/mcp. It connects via OAuth authorization, requires no API key, and is documented on Higgsfield's official site.",
+    "evidence_url": "https://higgsfield.ai/what-is-higgsfield-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Higgsfield provides an asynchronous REST API for media generation.",
+      "url": "https://docs.higgsfield.ai/docs"
+    },
+    {
+      "claim": "Authentication uses an Authorization header with Key ID and Secret.",
+      "url": "https://docs.higgsfield.ai/docs"
+    },
+    {
+      "claim": "Official Python and TypeScript SDKs are available.",
+      "url": "https://docs.higgsfield.ai/docs/help/faq"
+    },
+    {
+      "claim": "Developers can generate API credentials from the dashboard after registering at cloud.higgsfield.ai.",
+      "url": "https://docs.higgsfield.ai/docs/help/faq"
+    },
+    {
+      "claim": "MCP server URL is https://mcp.higgsfield.ai/mcp and uses OAuth; no API key is required.",
+      "url": "https://higgsfield.ai/what-is-higgsfield-mcp"
+    },
+    {
+      "claim": "MCP is an officially documented feature of Higgsfield.",
+      "url": "https://higgsfield.ai/what-is-higgsfield-mcp"
+    },
+    {
+      "claim": "MCP works with Claude, OpenClaw, Hermes Agent, and NemoClaw.",
+      "url": "https://higgsfield.ai/mcp"
+    },
+    {
+      "claim": "The API supports generation of images, video, audio, and 3D content.",
+      "url": "https://docs.higgsfield.ai/docs"
+    }
+  ]
+}

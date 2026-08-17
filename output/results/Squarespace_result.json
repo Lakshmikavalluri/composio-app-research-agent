@@ -1,0 +1,50 @@
+{
+  "name": "Squarespace",
+  "category": "Ecommerce",
+  "description": "Squarespace provides a Developer Platform with Commerce REST APIs for orders, products, inventory, contacts, discounts, webhooks, and more. Access is secured via OAuth 2.0 or generated API keys.",
+  "auth_methods": [
+    "OAuth 2.0",
+    "API Key"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create and manage OAuth client IDs and secrets instantly through a new \"Developer Apps\" tab in the Account Dashboard, rotate secrets on demand, and request production review without contacting support.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Extensive (covers orders, products, inventory, contacts, discounts, webhook subscriptions, and other commerce resources)",
+    "evidence_url": "https://developers.squarespace.com/commerce-apis/making-requests"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "No Model Context Protocol (MCP) server or support is mentioned in the supplied documentation.",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Squarespace uses OAuth 2.0 for API authorization",
+      "url": "https://developers.squarespace.com/commerce-apis/oauth"
+    },
+    {
+      "claim": "Developers can generate API keys for Commerce APIs",
+      "url": "https://developers.squarespace.com/commerce-apis/authentication-and-permissions"
+    },
+    {
+      "claim": "Self‑service OAuth credential management is available, allowing instant client ID/secret creation and secret rotation",
+      "url": "https://developers.squarespace.com/changes/self-service-oauth-credential-management"
+    },
+    {
+      "claim": "Squarespace Commerce APIs are REST endpoints covering orders, products, inventory, contacts, discounts, and webhook subscriptions",
+      "url": "https://developers.squarespace.com/commerce-apis/making-requests"
+    },
+    {
+      "claim": "Product API endpoints (list, create, update, delete) are documented, illustrating breadth of the API surface",
+      "url": "https://developers.squarespace.com/commerce-apis/products"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "Shopify",
+  "category": "Ecommerce",
+  "description": "Shopify provides a suite of APIs that require authentication and enable apps to read and write store data, manage commerce, and build AI‑driven experiences.",
+  "auth_methods": [
+    "OAuth 2.0 token exchange",
+    "OAuth 2.0 authorization code grant",
+    "Client credentials grant",
+    "Session tokens"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an app in the Dev Dashboard, retrieve the client ID and client secret directly from the app’s Settings page, and obtain access tokens via the client‑credentials grant or OAuth flows without contacting Shopify support.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "MCP"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://shopify.dev/docs/api/admin-rest/latest"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Storefront MCP servers expose catalog, cart, policy, and order capabilities via the Model Context Protocol, enabling AI agents to interact with a specific Shopify store’s commerce data.",
+    "evidence_url": "https://shopify.dev/docs/apps/build/storefront-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Shopify provides OAuth 2.0 token exchange for apps rendered in the Shopify admin.",
+      "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens"
+    },
+    {
+      "claim": "Shopify provides OAuth 2.0 authorization code grant for standalone apps.",
+      "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens"
+    },
+    {
+      "claim": "Shopify supports client credentials grant for Dev Dashboard apps.",
+      "url": "https://shopify.dev/docs/apps/build/dev-dashboard/get-api-access-tokens"
+    },
+    {
+      "claim": "Shopify uses session tokens to authenticate requests from apps rendered in the admin.",
+      "url": "https://shopify.dev/docs/apps/build/authentication-authorization"
+    },
+    {
+      "claim": "Developers can retrieve client credentials (client ID and secret) from the Dev Dashboard.",
+      "url": "https://shopify.dev/docs/apps/build/authentication-authorization/client-secrets"
+    },
+    {
+      "claim": "Shopify offers a REST Admin API.",
+      "url": "https://shopify.dev/docs/api/admin-rest/latest"
+    },
+    {
+      "claim": "Shopify offers a GraphQL Admin API.",
+      "url": "https://shopify.dev/docs/apps/build/graphql"
+    },
+    {
+      "claim": "Shopify provides Storefront MCP servers for AI agents.",
+      "url": "https://shopify.dev/docs/apps/build/storefront-mcp"
+    },
+    {
+      "claim": "Storefront MCP server implements the UCP catalog capability.",
+      "url": "https://shopify.dev/docs/apps/build/storefront-mcp/servers/storefront"
+    },
+    {
+      "claim": "All Shopify APIs require authentication.",
+      "url": "https://shopify.dev/docs/api/usage/authentication"
+    },
+    {
+      "claim": "MCP support is officially provided by Shopify.",
+      "url": "https://shopify.dev/docs/apps/build/storefront-mcp"
+    },
+    {
+      "claim": "Shopify provides official client libraries for REST and GraphQL APIs.",
+      "url": "https://shopify.dev/docs/api/admin-rest/latest"
+    },
+    {
+      "claim": "APIs and MCP endpoints are accessible for building agent toolkits.",
+      "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "Magento (Adobe Commerce)",
+  "category": "Ecommerce",
+  "description": "Adobe Commerce and Magento Open Source provide web APIs that support GraphQL, REST, and SOAP for integrating with the platform, enabling developers to perform a wide range of ecommerce operations.",
+  "auth_methods": [
+    "OAuth 2.0 (IMS) server‑to‑server",
+    "OAuth 1.0a (integration)",
+    "Bearer token (admin, customer, integration)",
+    "Session cookie"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create an integration in the Magento Admin to obtain a consumer key, consumer secret, access token and secret (OAuth 1.0a). For user authentication, IMS client credentials (client ID and secret) are obtained via the Adobe Developer Console, and the OAuth authorization flow is completed without contacting Adobe sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "GraphQL",
+      "SOAP",
+      "Bulk"
+    ],
+    "breadth": "Comprehensive",
+    "evidence_url": "https://developer.adobe.com/commerce/webapi/get-started/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Magento supports GraphQL, REST and SOAP APIs",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/"
+    },
+    {
+      "claim": "REST API reference provides comprehensive endpoint documentation",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/reference/"
+    },
+    {
+      "claim": "OAuth 2.0 (IMS) server‑to‑server authentication for Cloud Service",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/authentication/"
+    },
+    {
+      "claim": "OAuth 1.0a integration authentication (PaaS)",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-oauth"
+    },
+    {
+      "claim": "Bearer token authentication for admin, customer and integration tokens",
+      "url": "https://developer.adobe.com/commerce/webapi/get-started/authentication/gs-authentication-token"
+    },
+    {
+      "claim": "Session‑cookie authentication for GraphQL",
+      "url": "https://developer.adobe.com/commerce/webapi/graphql/usage/authorization-tokens"
+    },
+    {
+      "claim": "Developers can obtain IMS credentials via Adobe Developer Console and create integrations in Admin (self‑serve)",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/authentication/user"
+    },
+    {
+      "claim": "Bulk endpoints are part of the REST API suite",
+      "url": "https://developer.adobe.com/commerce/webapi/rest/use-rest/"
+    }
+  ]
+}

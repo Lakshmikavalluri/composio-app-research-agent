@@ -1,0 +1,74 @@
+{
+  "name": "Reducto",
+  "category": "AI, Research and Media-native",
+  "description": "Reducto is an agentic document platform that provides APIs and SDKs for parsing, extracting, splitting, classifying, and editing documents (PDFs, images, spreadsheets, etc.) at enterprise scale, returning structured, citation‑ready JSON with layout information.",
+  "auth_methods": [
+    "API Key (Bearer token)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can sign up at https://studio.reducto.ai, create an API key in the Studio UI (or via `reducto login` / `uvx mcp-server-reducto --login`), and set it as the REDUCTO_API_KEY environment variable for authentication.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "Python SDK",
+      "Node.js SDK",
+      "Go SDK",
+      "CLI",
+      "MCP Server"
+    ],
+    "breadth": "Full",
+    "evidence_url": "https://reducto.ai/developers"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Reducto provides an official Model Context Protocol (MCP) server that exposes its document processing tools (upload, parse, extract, split, classify, edit) to AI agents via a standard tool‑calling interface.",
+    "evidence_url": "https://docs.reducto.ai/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Reducto is an agentic document platform offering parsing, extraction, splitting, classification, and editing capabilities.",
+      "url": "https://reducto.ai/"
+    },
+    {
+      "claim": "Authentication is performed with an API key supplied as a Bearer token (Authorization: Bearer <key>).",
+      "url": "https://reducto.ai/developers"
+    },
+    {
+      "claim": "Developers can obtain an API key themselves via the Studio UI after signing up.",
+      "url": "https://reducto.ai/developers"
+    },
+    {
+      "claim": "API key creation and usage are described in the quickstart guide.",
+      "url": "https://docs.reducto.ai/quickstart"
+    },
+    {
+      "claim": "Reducto exposes a comprehensive REST API (e.g., /upload, /parse, /extract, /split, /pipeline) and provides OpenAPI specifications.",
+      "url": "https://docs.reducto.ai/api-reference/parse"
+    },
+    {
+      "claim": "Official Python, Node.js, and Go SDKs are available with installation instructions.",
+      "url": "https://docs.reducto.ai/sdk/python/overview"
+    },
+    {
+      "claim": "A command‑line interface (CLI) is provided for direct terminal usage.",
+      "url": "https://reducto.ai/developers"
+    },
+    {
+      "claim": "Reducto offers an official MCP server for AI agents to call its tools via the Model Context Protocol.",
+      "url": "https://docs.reducto.ai/mcp-server"
+    },
+    {
+      "claim": "The MCP server can be run locally (uvx mcp-server-reducto) or accessed as a hosted service, supporting upload, parse, extract, split, classify, and edit tools.",
+      "url": "https://docs.reducto.ai/mcp-server"
+    },
+    {
+      "claim": "The combination of REST API, SDKs, CLI, and MCP server provides a complete surface for building agent toolkits.",
+      "url": "https://reducto.ai/developers"
+    }
+  ]
+}

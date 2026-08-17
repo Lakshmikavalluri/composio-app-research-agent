@@ -1,0 +1,73 @@
+{
+  "name": "Vonage",
+  "category": "Communications and Messaging",
+  "description": "Vonage provides a suite of cloud communications APIs (Voice, Messaging, Video, Verify, Network Features, etc.) that can be accessed via REST/OpenAPI endpoints and webhooks. Authentication is supported through API Key & Secret (Basic Auth), JWTs, and OAuth 2.0 for Business Communications. Developers can sign up for a free account, obtain credentials from the dashboard, and use the Vonage MCP servers (Documentation and Tooling) to expose these capabilities to AI agents via the Model Context Protocol.",
+  "auth_methods": [
+    "API Key & Secret (Basic Auth)",
+    "JSON Web Token (JWT)",
+    "OAuth 2.0 (Authorization Code, Password Grant)"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a free Vonage account, view and copy their API key/secret from the Dashboard, generate JWTs via the Vonage CLI or online tool, and obtain OAuth access tokens through the Business Communications portal without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "OpenAPI (Swagger)",
+      "Webhooks"
+    ],
+    "breadth": "Broad – includes Voice, Messaging, Video, Verify, Network Features, and related webhook endpoints across multiple products.",
+    "evidence_url": "https://developer.vonage.com/en/getting-started/overview"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Vonage offers a Documentation MCP Server and a Server API Bindings (Tooling) MCP Server that expose Vonage documentation and API actions via the Model Context Protocol, enabling AI agents and IDEs to discover and invoke Vonage capabilities.",
+    "evidence_url": "https://developer.vonage.com/en/mcp-server/overview"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": "Requires valid API credentials (API key/secret, JWT, or OAuth token) and, for some products, a paid account or enabled capabilities."
+  },
+  "evidence": [
+    {
+      "claim": "Vonage APIs support API Key & Secret (Basic Auth) and JWT authentication",
+      "url": "https://developer.vonage.com/en/getting-started/concepts/authentication"
+    },
+    {
+      "claim": "Vonage Business Communications APIs use OAuth 2.0 (Authorization Code and Password Grant) for access tokens",
+      "url": "https://developer.vonage.com/en/vonage-business-cloud/getting-started/create-an-access-token"
+    },
+    {
+      "claim": "Developers can sign up for a free Vonage account and obtain API credentials from the Dashboard",
+      "url": "https://developer.vonage.com/en/getting-started/overview"
+    },
+    {
+      "claim": "API credentials (API key, secret, JWT) can be generated via the Dashboard, CLI, or online JWT generator",
+      "url": "https://developer.vonage.com/en/getting-started/concepts/authentication"
+    },
+    {
+      "claim": "Vonage provides REST APIs for Messaging, Voice, Video, Verify and other products",
+      "url": "https://developer.vonage.com/en/api/messages"
+    },
+    {
+      "claim": "Vonage Voice API is a REST‑based service with webhooks",
+      "url": "https://developer.vonage.com/en/voice/voice-api/overview"
+    },
+    {
+      "claim": "Vonage Video (OpenTok) API is accessed via a REST interface with OpenAPI specifications",
+      "url": "https://developer.vonage.com/en/opentok/rest"
+    },
+    {
+      "claim": "Vonage MCP Server (Documentation and Tooling) is publicly documented and available",
+      "url": "https://developer.vonage.com/en/mcp-server/overview"
+    },
+    {
+      "claim": "MCP servers expose Vonage capabilities via the Model Context Protocol for AI agents and IDEs",
+      "url": "https://developer.vonage.com/en/mcp-server/conceptual-guides/introduction-to-vonage-mcp"
+    },
+    {
+      "claim": "MCP servers can be installed locally and used from VS Code, Cursor, Claude Desktop, etc.",
+      "url": "https://developer.vonage.com/en/mcp-server/how-to-guides/install-tooling-mcp-server"
+    }
+  ]
+}

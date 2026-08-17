@@ -1,0 +1,72 @@
+{
+  "name": "Google Ads",
+  "category": "Marketing, Ads, Email and Social",
+  "description": "The Google Ads API lets developers programmatically manage Google Ads accounts, run reports, and perform campaign and budget operations.",
+  "auth_methods": [
+    "OAuth 2.0 (user authentication)",
+    "OAuth 2.0 (service account)",
+    "Developer Token"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can create a Google Cloud project, enable the Google Ads API, generate OAuth 2.0 client IDs or service‑account keys, and apply for a developer token through the API Center without contacting sales. The developer token application is reviewed and must be approved before production use, introducing an approval gate.",
+  "api_surface": {
+    "type": [
+      "REST",
+      "gRPC"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developers.google.com/google-ads/api/docs/concepts/call-structure"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Google provides an official Model Context Protocol (MCP) server that bridges LLM agents to the Google Ads API, exposing read‑only tools such as list_accessible_customers and search via a standardized MCP interface.",
+    "evidence_url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Google Ads API enables programmatic management of campaigns, reporting, etc.",
+      "url": "https://developers.google.com/google-ads/api"
+    },
+    {
+      "claim": "OAuth 2.0 and developer token are required for API calls.",
+      "url": "https://developers.google.com/google-ads/api/rest/auth"
+    },
+    {
+      "claim": "Both user‑auth flow and service‑account flow are supported for OAuth 2.0.",
+      "url": "https://developers.google.com/google-ads/api/docs/oauth/user-authentication"
+    },
+    {
+      "claim": "Service accounts can be used for server‑to‑server authentication.",
+      "url": "https://developers.google.com/google-ads/api/docs/oauth/service-accounts"
+    },
+    {
+      "claim": "Developers can set up a Google API Console project, enable the API, and create OAuth credentials themselves.",
+      "url": "https://developers.google.com/google-ads/api/docs/oauth/cloud-project"
+    },
+    {
+      "claim": "Developer token must be obtained via the API Center and is subject to review/approval.",
+      "url": "https://developers.google.com/google-ads/api/docs/get-started/dev-token"
+    },
+    {
+      "claim": "API calls can be made via gRPC (preferred) or REST.",
+      "url": "https://developers.google.com/google-ads/api/docs/concepts/call-structure"
+    },
+    {
+      "claim": "REST interface uses custom methods (search, mutate) and provides a discovery document for all methods.",
+      "url": "https://developers.google.com/google-ads/api/rest/design/overview"
+    },
+    {
+      "claim": "The API offers a wide set of resources and methods (campaigns, ads, budgets, etc.) as described in Service Methods page.",
+      "url": "https://developers.google.com/google-ads/api/rest/design/service-methods"
+    },
+    {
+      "claim": "Google Ads MCP server is documented in official developer docs and provides tools for LLM agents.",
+      "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server"
+    }
+  ]
+}

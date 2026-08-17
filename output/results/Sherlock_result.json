@@ -1,0 +1,51 @@
+{
+  "name": "Sherlock",
+  "category": "Data, SEO and Scraping",
+  "description": "Sherlock is a security organization offering lifecycle security services and provides a REST API for its platform. It also has an official Model Context Protocol (MCP) server that uses token authentication for AI tool integration.",
+  "auth_methods": [],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can obtain a Personal Access Token from Covertlabs (https://app.covertlabs.io/cli/token) and use it to authenticate to the Sherlock MCP server.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Unknown",
+    "evidence_url": "https://github.com/sherlock-project/api"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Official Sherlock MCP server implementing the Model Context Protocol, secured with Personal Access Token authentication.",
+    "evidence_url": "https://github.com/H4RR1SON/sherlock-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Sherlock is a security organization providing lifecycle security services.",
+      "url": "https://github.com/sherlock-protocol/sherlock-v2-docs"
+    },
+    {
+      "claim": "Sherlock API repository implements a REST API built on Django REST Framework.",
+      "url": "https://github.com/sherlock-project/api"
+    },
+    {
+      "claim": "The REST API documentation does not mention any authentication mechanism.",
+      "url": "https://github.com/sherlock-project/api"
+    },
+    {
+      "claim": "Sherlock MCP server uses Personal Access Token authentication; tokens are obtained from https://app.covertlabs.io/cli/token.",
+      "url": "https://github.com/H4RR1SON/sherlock-mcp"
+    },
+    {
+      "claim": "The H4RR1SON repository describes the server as the official MCP server for Sherlock.",
+      "url": "https://github.com/H4RR1SON/sherlock-mcp"
+    },
+    {
+      "claim": "A self‑hosted REST API and an official MCP server make the platform buildable for agent toolkits.",
+      "url": "https://github.com/sherlock-project/api"
+    }
+  ]
+}

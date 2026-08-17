@@ -1,0 +1,237 @@
+{
+  "name": "Pipedrive",
+  "category": "CRM and Sales",
+  "website": "https://pipedrive.com/",
+  "search_queries": [
+    "Pipedrive official developer documentation API authentication OAuth",
+    "Pipedrive official API documentation REST GraphQL SOAP",
+    "Pipedrive official MCP server Model Context Protocol",
+    "Pipedrive official API access developer credentials"
+  ],
+  "sources_found": 23,
+  "official_sources_fetched": 8,
+  "sources": [
+    {
+      "title": "Pipedrive API Reference and Documentation",
+      "url": "https://developers.pipedrive.com/docs/api/v1",
+      "author": "Pipedrive Inc / Pipedrive OÜ",
+      "publishedDate": "2019-01-22T00:00:00.000Z",
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "95c4695362ad77a7e0e7c42fde04e4b8",
+        "results": [
+          {
+            "author": "Pipedrive Inc / Pipedrive OÜ",
+            "favicon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAACAVBMVEUAAAArK1VJSUkrKzUnLCwoKy8nKS0nKSwnKywnKi4nKSwmKS0mKi0nKS0mKi0mKSwnKSwnKiwnKi0mKSwnKi0oKy4qLTArLjArLjEsLzItMDMuMTQvMjUwMzUxMzY2ODs3OTw3Oj04Oz45PD86PT87PUA8PkE/QkRBQ0ZER0lFSEpISk1IS01JTE5KTU9LTVBOUVNSVFdTVlhUV1lVV1pWWFtXWVtYWlxZW11ZXF5aXV9bXWBcXmBeYGJfYmRgYmVkZmhkZ2llZ2pmaGprbW9sbnBucHJvcXNwcnNwcnRxc3V0dnh1d3h1d3l2eHp3eXt4enx5e316fH17fX9+gIJ/gYKBgoSGh4mHiYuIiouKjI2MjY+MjpCOkJGQkZOSk5WSlJWTlZaVlpiWl5mXmJqam52bnJ6cnZ+dnp+dn6CeoKGkpqelpqimp6inqKmoqaqpqqurrK2sra6vsLKwsbKztLW0tba2t7i5uru6u7u8vb69vr++v8DAwMHExcXFxcbFxsfGx8jIycrJysrP0NDR0dLR0tPS09PU1dXV1dbX19jY2dna2tvd3t7g4OHi4uLj5OTl5ebm5ufn5+fq6uvr6+vs7Ozt7e3t7u7u7+/w8PDx8fHy8vLz8/Pz9PT09PX29vb39/f4+Pj5+fn5+fr6+vr7+/v8/Pz9/f3+/v7////H8GCBAAAAE3RSTlMABgcYLkeClZaXv8fI2ePx8vP096RU/gAAA3NJREFUeNrtm/dTE0EYhg9CEhITIllaVIrYAQuKXUHFStPYC4jYsaCIIFhARLEgFgRBRESKkv0rjUQwe7cbSLjvPsbZ90f2Gfa5u8zebjKvokwlymy1O+cT4MQ77VZzlKKNyeYihsUVa1JNH21xE0PjtkQzl+8ghmde0E2IiSMIiYuZun6U+f0Gf+9BtIMgxRH4HFgIWiwTD8CNJ+D+8xBsBDE2//rnwhRwRSlmghqzYsUVsCp2XAG74sQVcCrxuALxCkGOFJACOgksXIQmsKzsZnvPKKXjA28aKvISDRZILGoZp8H5WrtRb4H+keAM93Y+OJE2Oba/k2rzere+Aj+0UwwUB27+I8pPWxawAKVe/8CWz1SUoZPQAoMZ5MAoDZHrwAK0tHichkyNbgLD3P//9iedJvcTQQVmkFpsAbpXH4GRiAV6M5EF6ENsAVqqh8DoLATeGSHQV+/dkZOTf7hukDNYCC7w6XjSJOjx9mmGW3QQGAu52niC0fQGDbAGVqBcDd8Jf0WeViAhkG2c+W9p6ToV0q3fjqhfM//LFC2V1qWCVukm8EUjkMfD9qigI3ACbXyunaXuwQkItn7eMNeiiAWGkgQnBNWClAkl8FQENrPcJiiB8yKwiuUOQgkIl/ldLHcGSiBPBK5luUtQAsLDx3KWq4YSSBeBC1juNpSAR3hgDe91FLHAEhG4mOVuQAlki8Acgz6EBSJwK8udhRI4JwKPsVwRlECjCFTtyzZDCfSnCMBullsK9jrex+fWs9R7uP3AYz7XaNiGhP90s1VfXJQBCrTz9tCtKmgloACt1FIXVUgXgRTQ3t+jvumPDnoKjKl2G1fUgC8bVoDS5qCDR8ErzfATAi1Afc9KVqf698Lryl9wRvPhBQKr4iD/7x3EIAFRipAFmgiuQE8GskAhwRW4S3AFmpJxBWb6ZTmUQE0CgRaoDjG977KOP9mIBJIPDYnm/7CdGCDgISvqfbzpv1WE9SvqrM6GG1q1V1+RTohhAoRkXXj+69+j77i2M4EQQwX8Sc0tOV11tfJUcW4qiSD6H8+lgBSQAlJACkgBKSAFpMB/K/DxO5sUowWgIgWkgBTAF0AvOKBXPNBLLug1H/SiE3rVC7fsFjsX6n7ohUf8yid66RW/9otTfHaY5lL12/Dyu83E6d9P1P/B387q+v9vMzEoBN0mbagAAAAASUVORK5CYII=",
+            "id": "https://developers.pipedrive.com/docs/api/v1",
+            "text": "Pipedrive API Reference and Documentation\n\nAPI Reference\n\n###### API Reference\n\n###### Endpoints\n\n## API Reference\n\nThis reference helps you implement the RESTful Pipedrive API. This API uses a JSON format for output and is capable of handling CORS (Cross-Origin Resource Sharing) requests. The API is stateless – all requests are validated against an API token. The API token can be obtained manually from the Pipedrive app.\n\n#### OpenAPI 3\n\nYou can click on the \"Run in Postman\" button below to interact with our API. We have a tutorial for using Pipedrive API in Postman or Insomnia, but if you prefer to use a different tool, you can always import our OpenAPI 3 specification files (available for both v1 and v2 APIs) into your tool of choice. See this article to learn more about Pipedrive API v2. Keep in mind that we'll occasionally update our OpenAPI 3 specification files, so you might need to re-import them from time to time. For ready-to-use SDKs, read below under \"Client libraries\".\n\nRun in Postman\n\nNotice!\n\nPipedrive's API and extension points cover the majority of our core product's functionality. As our product is constantly growing, so is our API. To be up to date with new additions and updates, please check out and subscribe to our Changelog.\n\nTo test your applications, we recommend creating a new, separate Pipedrive account for sandboxing purposes. Go to the Developer Sandbox Account page to learn more and request your own sandbox account.\n\n#### Developer Documentation\n\nSee Pipedrive Developer Documentation for more information.\n\n#### Want to create an app using Pipedrive API?\n\nLearn about what types of apps you can create, check out our coding tutorials and start creating your own app.\n\n#### Client libraries\n\nWe offer two official Pipedrive API client libraries: Node.js and PHP.\n\n## Subscribe to Pipedrive’s Developer Newsletter\n\nYour email address\n\nSubscribe\n\nWe promise not to send you any marketing materials or spam, just developer news.",
+            "title": "Pipedrive API Reference and Documentation",
+            "url": "https://developers.pipedrive.com/docs/api/v1"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developers.pipedrive.com/docs/api/v1",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pipedrive Developers Corner | Pipedrive API sandbox",
+      "url": "https://developers.pipedrive.com/docs/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "f3ec0b2123f8e627e95f5272ed9a7e4e",
+        "results": [
+          {
+            "author": null,
+            "id": "https://developers.pipedrive.com/docs/",
+            "image": "https://cdn.was-1.pipedriveassets.com/developers-corner/assets/404-SRR_jgI3.svg",
+            "text": "Pipedrive Developers Corner | Pipedrive API sandbox\n\n# The page you are looking for doesn't exist.\n\nOur home page might have what you're looking for.\n\nPipedrive",
+            "title": "Pipedrive Developers Corner | Pipedrive API sandbox",
+            "url": "https://developers.pipedrive.com/docs/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developers.pipedrive.com/docs/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pipedrive Developers Corner | Pipedrive API sandbox",
+      "url": "https://developers.pipedrive.com/",
+      "author": null,
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "9c71c98ff451e14230e954b1ebfd2a5e",
+        "results": [
+          {
+            "author": null,
+            "favicon": "https://cdn.cmh-1.pipedriveassets.com/developers-corner/favicon.png",
+            "id": "https://developers.pipedrive.com/",
+            "image": "https://cdn.cmh-1.pipedriveassets.com/developers-corner/assets/outFunnelTestimonial-BJUx9MNB.png",
+            "text": "Pipedrive Developers Corner | Pipedrive API sandbox\n\n# Developers' Corner\n\nEasily build integrations with our API and developer platform to reach over 100,000 companies through the Pipedrive Marketplace\n\n##### Build apps & integrations\n\n##### Create a test environment\n\nSign up for a Sandbox Account today to begin experimenting and developing in a risk free environment\n\nE-mail\n\nFirst Name\n\nSign up for a Sandbox account\n\nBy signing up, you accept our Terms of Service, Developer Agreement and Privacy Notice\n\nWould you like to subscribe to our Changelog updates?\n\nWe love working with Pipedrive! The documentation is great, their communication is proactive and the Pipedrive Marketplace exposes us to an SMB audience who is actively looking for solutions.\n\nAndrus Purde,Co-founder/CEO of Outfunnel\n\nPipedrive is an amazing tool! Their developer API, well-documented API reference page and easy use of webhooks allow developers to easily build solutions in the Pipedrive Developer Platform.\n\nKelly Bernardino,Software Engineer at Gamifier\n\nDeveloping our Pipedrive integration was a breeze! Their documentation, along with the support we received, is excellent. Pipedrive is one of our best integrations, and we've made many.\n\nAles Kocjancic,VP of Engineering at Plecto\n\n## Pipedrive API clients\n\nKick-start your development by using one of the many API clients available on GitHub.Here are some of the most popular repositories.\n\n### client-nodejs\n\n### client-php\n\n### pipedrive\n\n### python-pipedrive\n\n### pipedrive-dotnet\n\n### pipedrive.rb\n\n## Example Apps\n\nHit the ground running by checking out some of our example apps and getting yourself inspired!\n\n### create-pipedrive-app\n\nCreate a Pipedrive app with a single command42\n\n### pipedrive-laravel\n\nA Pipedrive App boilerplate with Laravel122\n\n### example-apps\n\nExample apps for Pipedrive Marketplace1320\n\n## Want to stay in the loop?\n\nYour email\n\nSubscribe\n\nWe promise to only send you relevant Pipedrive developer news, updates and content.You may unsubscribe anytime using the unsubscribe link in our emails. For more information, please see our privacy notice.",
+            "title": "Pipedrive Developers Corner | Pipedrive API sandbox",
+            "url": "https://developers.pipedrive.com/"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developers.pipedrive.com/",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "CRM API | REST API integration | Pipedrive",
+      "url": "https://www.pipedrive.com/en/features/crm-api",
+      "author": "Pipedrive Inc / Pipedrive OÜ",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "eca221121da48a2c7155c500fad3a92c",
+        "results": [
+          {
+            "author": "Pipedrive Inc / Pipedrive OÜ",
+            "favicon": "https://cdn.was-1.pipedriveassets.com/www-main-renderer/_next/static/media/favicon-32x32.1fbe181a.png",
+            "id": "https://www.pipedrive.com/en/features/crm-api",
+            "image": "https://cdn.was-1.pipedriveassets.com/www-main-renderer/_next/static/media/PipedriveV2.bc8d01f9.png",
+            "text": "CRM API | REST API integration | Pipedrive\n\nSkip to main content\n\n# Integrate and optimize with Pipedrive’s CRM API\n\nConnect any software, system, or app in your technology stack with Pipedrive. Our open API (or Application Programming Interface) and Developer Platform give you the opportunity to integrate and optimize the tools you need, share data and automate your sales processes.\n\nFind out more Opens in new window\n\n4.5 of 5\n\n4.2 of 5\n\n4.3 of 5\n\n4.5 of 5\n\n4.5 of 5\n\n4.7 of 5\n\n##### Free API access with every plan\n\nGrab your API token and unlock a world of possibilities with our RESTful Pipedrive API v1. Access what you need via webhooks, API endpoints, Postman, Insomnia, client libraries, SDKs and more.\n\n##### Build and integrate what you need\n\nSeamlessly integrate your existing technology stack and optimize your revenue cycle with apps from Pipedrive’s Marketplace, or build your own app using interactive app extensions like app panels and app actions.\n\n##### Get started with developer resources and tools\n\nKick-start your development with our developer resources. Browse our API Reference and Developer Documentation to learn more and use our Developer Community and API clients on Github for help along the way.\n\n## Easily connect Pipedrive with other software\n\nNot a developer? No problem! With our flexible open platform, you can connect what you need with Pipedrive using the Zapier app or any of the hundreds of available apps in our Marketplace.\n\nSyncing and sharing your CRM data between Pipedrive and any software, system, or app, like Slack, Zoom, Microsoft Teams and Leadfeeder, is both easy and secure.\n\nWith our powerful and flexible CRM API, the way you use Pipedrive is only limited by your imagination.\n\n## Access the Pipedrive CRM API for free\n\nEvery Pipedrive plan comes with an API token that gives you access to our RESTful API for free. This means you can extend and customize your Pipedrive experience to streamline your business processes and improve your CRM software’s functionality and efficiency.\n\nPull call lists and customer information and make them appear in your call center software\n\nCreate new leads based on shared custom data in your data warehouse or any other tool in your tech stack\n\nAssign new tasks to your after-sales team via project management software once a deal is closed\n\nIntegrate marketing automation and communication tools so you can streamline workflows and never miss notifications\n\nThese are just a few of many possibilities. The opportunities are endless with our CRM API.\n\n## Integrate with your existing tech stack\n\nSOFTWARE FEATURE\n\n### All your tools in one platform\n\nA good CRM tool has an open API that enables you to connect all the tools you use in one platform.\n\nWith Pipedrive’s RESTful API and developer resources, you can connect and integrate any app, software, or system in your tech stack with Pipedrive.\n\nYou, or your IT team, can also build custom CRM integrations to share and import data to empower your business processes.\n\nSOFTWARE FEATURE\n\n### Extend and customize using the API\n\nNo more manual data entry or imports and exports between systems! Automate all your everyday tasks.\n\nConnect systems using the Zapier app, create webhooks to push information, or build your own integration using our developer resources.\n\nWithin our powerful and flexible API is our extensive API Reference with hundreds of endpoints. Along with our Developer Documentation, there are endless ways in which you can extend and customize Pipedrive to your business needs.\n\n## How Pipedrive’s CRM API helps companies to empower their sales processes\n\n##### SobTIC streamlined their business management with Pipedrive’s CRM API\n\nThanks to Pipedrive’s open API, SobTIC’s business management is more efficient and effective. By connecting Slack, Pipefy, Mailchimp and other everyday tools with Pipedrive, their team now has a singular hub to house all sales and administrative data.\n\nRead the case study\n\nOpens in new window\n\n##### Vindi leverages Pipedrive’s CRM API to manage their data lake by integrating sales data\n\nFor Vindi, the most important thing was deciding the API integration of pre- and post-sales data. By using Pipedrive’s API, they’ve built a unified system that incorporates their platform, Zendesk, RD Station and SenseData.\n\nRead the case study\n\n##### Leni, Leon & die Luchse connected their tech stack using Pipedrive’s CRM API\n\nOnce Leni, Leon & die Luchse started using integrations and the Pipedrive API, they discovered how powerful Pipedrive and Zapier could be when connected with tools they already use; further empowering their sales process.\n\nRead the case study\n\n## Build and test in a safe, secure environment\n\nOur stable API lets you make API calls in a safe and secure environment, while receiving outputs in a JSON format, enabling you to fully customize your CRM system and create integrations that work for you! There are three types of apps you can create depending on your purpose and intended users. Secure authentication is managed using OAuth 2.0 authentication.\n\n##### Create a public app\n\nPublic apps are available for all users in the Pipedrive Marketplace. The app has its own unique, public landing page, which can be promoted through the Pipedrive Marketplace.\n\n##### Create an unlisted app\n\nUnlisted apps cater to specific users in the Pipedrive Marketplace. The app has its own non-public app landing page and is only visible to users with its specific Marketplace URL.\n\n##### Create a private app\n\nPrivate apps are for users in the same company. As private apps aren’t published in our Marketplace, this allows you or your developers to develop exclusive integrations for your business only.\n\n## Let our API documentation, developer resources and tools help you along the way\n\nIn addition to our API Reference and Developer Documentation, we have a host of connector tools to help you with accessing and using our API:\n\nPipedrive API client libraries and SDKs on Github for PHP, JavaScript (Node JS), Python, .NET and Ruby\n\nReady-to-import Open API 3 specification file for Postman, Insomnia, or any API tool of your choice\n\nAn up-to-date changelog for all changes, especially breaking changes\n\n## Built with security in mind\n\nWe know that every developer is concerned about the security of REST APIs and CRM account, which is why we keep our API under lock and key.\n\nAccess to the Pipedrive API is only possible using the API key or an access token when using OAuth 2.0. Not only does Pipedrive encrypt disks and enforce HTTPS from outside the network, but certain data inside the database is also encrypted when necessary.\n\nWe’ve mirrored the rigorous security approach outlined in the OWASP Framework to ensure everything is safe. Plus, we take extra steps to keep our API secure by tracking issues like broken object level authorization and broken user authentications.\n\nRead more about our security\n\n## CRM API FAQs\n\n### What is CRM API?\n\n### How do I use web API in CRM?\n\n### Does CRM API benefit users?\n\n## Create your sales powerhouse today with our CRM API!\n\nTry Pipedrive for free\n\n14-day trial. Free code library. Zero cost. No credit card required.",
+            "title": "CRM API | REST API integration | Pipedrive",
+            "url": "https://www.pipedrive.com/en/features/crm-api"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.pipedrive.com/en/features/crm-api",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pipedrive API v1 Dev References (Oauth) - Learn - Test - Try Now",
+      "url": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "author": "Pipedrive Inc / Pipedrive OÜ",
+      "publishedDate": "2019-01-22T00:00:00.000Z",
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "b4d2e095361f4614c885dc94fc99f404",
+        "results": [
+          {
+            "author": "Pipedrive Inc / Pipedrive OÜ",
+            "favicon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAACAVBMVEUAAAArK1VJSUkrKzUnLCwoKy8nKS0nKSwnKywnKi4nKSwmKS0mKi0nKS0mKi0mKSwnKSwnKiwnKi0mKSwnKi0oKy4qLTArLjArLjEsLzItMDMuMTQvMjUwMzUxMzY2ODs3OTw3Oj04Oz45PD86PT87PUA8PkE/QkRBQ0ZER0lFSEpISk1IS01JTE5KTU9LTVBOUVNSVFdTVlhUV1lVV1pWWFtXWVtYWlxZW11ZXF5aXV9bXWBcXmBeYGJfYmRgYmVkZmhkZ2llZ2pmaGprbW9sbnBucHJvcXNwcnNwcnRxc3V0dnh1d3h1d3l2eHp3eXt4enx5e316fH17fX9+gIJ/gYKBgoSGh4mHiYuIiouKjI2MjY+MjpCOkJGQkZOSk5WSlJWTlZaVlpiWl5mXmJqam52bnJ6cnZ+dnp+dn6CeoKGkpqelpqimp6inqKmoqaqpqqurrK2sra6vsLKwsbKztLW0tba2t7i5uru6u7u8vb69vr++v8DAwMHExcXFxcbFxsfGx8jIycrJysrP0NDR0dLR0tPS09PU1dXV1dbX19jY2dna2tvd3t7g4OHi4uLj5OTl5ebm5ufn5+fq6uvr6+vs7Ozt7e3t7u7u7+/w8PDx8fHy8vLz8/Pz9PT09PX29vb39/f4+Pj5+fn5+fr6+vr7+/v8/Pz9/f3+/v7////H8GCBAAAAE3RSTlMABgcYLkeClZaXv8fI2ePx8vP096RU/gAAA3NJREFUeNrtm/dTE0EYhg9CEhITIllaVIrYAQuKXUHFStPYC4jYsaCIIFhARLEgFgRBRESKkv0rjUQwe7cbSLjvPsbZ90f2Gfa5u8zebjKvokwlymy1O+cT4MQ77VZzlKKNyeYihsUVa1JNH21xE0PjtkQzl+8ghmde0E2IiSMIiYuZun6U+f0Gf+9BtIMgxRH4HFgIWiwTD8CNJ+D+8xBsBDE2//rnwhRwRSlmghqzYsUVsCp2XAG74sQVcCrxuALxCkGOFJACOgksXIQmsKzsZnvPKKXjA28aKvISDRZILGoZp8H5WrtRb4H+keAM93Y+OJE2Oba/k2rzere+Aj+0UwwUB27+I8pPWxawAKVe/8CWz1SUoZPQAoMZ5MAoDZHrwAK0tHichkyNbgLD3P//9iedJvcTQQVmkFpsAbpXH4GRiAV6M5EF6ENsAVqqh8DoLATeGSHQV+/dkZOTf7hukDNYCC7w6XjSJOjx9mmGW3QQGAu52niC0fQGDbAGVqBcDd8Jf0WeViAhkG2c+W9p6ToV0q3fjqhfM//LFC2V1qWCVukm8EUjkMfD9qigI3ACbXyunaXuwQkItn7eMNeiiAWGkgQnBNWClAkl8FQENrPcJiiB8yKwiuUOQgkIl/ldLHcGSiBPBK5luUtQAsLDx3KWq4YSSBeBC1juNpSAR3hgDe91FLHAEhG4mOVuQAlki8Acgz6EBSJwK8udhRI4JwKPsVwRlECjCFTtyzZDCfSnCMBullsK9jrex+fWs9R7uP3AYz7XaNiGhP90s1VfXJQBCrTz9tCtKmgloACt1FIXVUgXgRTQ3t+jvumPDnoKjKl2G1fUgC8bVoDS5qCDR8ErzfATAi1Afc9KVqf698Lryl9wRvPhBQKr4iD/7x3EIAFRipAFmgiuQE8GskAhwRW4S3AFmpJxBWb6ZTmUQE0CgRaoDjG977KOP9mIBJIPDYnm/7CdGCDgISvqfbzpv1WE9SvqrM6GG1q1V1+RTohhAoRkXXj+69+j77i2M4EQQwX8Sc0tOV11tfJUcW4qiSD6H8+lgBSQAlJACkgBKSAFpMB/K/DxO5sUowWgIgWkgBTAF0AvOKBXPNBLLug1H/SiE3rVC7fsFjsX6n7ohUf8yid66RW/9otTfHaY5lL12/Dyu83E6d9P1P/B387q+v9vMzEoBN0mbagAAAAASUVORK5CYII=",
+            "id": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+            "text": "Pipedrive API v1 Dev References (Oauth) - Learn - Test - Try Now\n\nAPI Reference\n\n###### API Reference\n\n###### Endpoints\n\nRequesting authorization\n\nGET\n\n/oauth/authorize\n\nGetting the tokens\n\nPOST\n\n/oauth/token\n\nRefreshing the tokens\n\nPOST\n\n/oauth/token\n\n## OAuth 2.0\n\nRun in Postman\n\nUsing OAuth 2.0 is necessary for developing apps that are available in the Pipedrive Marketplace. Authorization via OAuth 2.0 is a well-known and stable way to get fine-grained access to an API. To retrieve OAuth2 tokens you should send requests to the`https://oauth.pipedrive.com` domain. After registering the app, you must add the necessary server-side logic to your app to establish the OAuth flow. Please read more about authorization step on the Pipedrive Developers page.\n\n#### Requesting authorization\n\nAuthorize a user by redirecting them to the Pipedrive OAuth authorization page and request their permissions to act on their behalf. This step is necessary to implement only when you allow app installation outside of the Marketplace.\n\nAPI v1\n\n###### Request\n\nGET\n\n/oauth/authorize\n\n###### Query parameters\n\nclient_id\n\nstring\n\nrequired\n\nThe client ID provided to you by the Pipedrive Marketplace when you register your app\n\nredirect_uri\n\nstring\n\nrequired\n\nThe callback URL you provided when you registered your app. Authorization code will be sent to that URL (if it matches with the value you entered in the registration form) if a user approves the app install. Or, if a customer declines, the corresponding error will also be sent to this URL.\n\nstate\n\nstring\n\nYou may pass any random string as the state parameter and the same string will be returned to your app after a user authorizes access. It may be used to store the user's session ID from your app or distinguish different responses. Using state may increase security; see RFC-6749.\n\n###### Response\n\n200\n\nOK\n\nAs a result of the request, the customer will see a page with the confirmation dialog, which will present your app details (title, company name, icon) and explain the permission scopes that you have set for the app. Customers should confirm their wish to install the app by clicking \"Allow and install\" or deny authorization by clicking \"Cancel\".\n\n#### Getting the tokens\n\nAfter the customer has confirmed the app installation, you will need to exchange the`authorization_code` to a pair of access and refresh tokens. Using an access token, you can access the user's data through the API.\n\nAPI v1\n\n###### Request\n\nPOST\n\n/oauth/token\n\n###### Header parameters\n\nAuthorization\n\nstring\n\nrequired\n\nBase 64 encoded string containing the`client_id` and`client_secret` values. The header value should be`Basic <base64(client_id:client_secret)>`.\n\n###### Body parameters\n\napplication/x-www-form-urlencoded\n\ngrant_type\n\nstring\n\nSince you are trying to exchange an authorization code for a pair of tokens, you must use the value \"authorization_code\"\n\nDefault\n\nauthorization_code\n\nValues\n\nauthorization_code\n\nrefresh_token\n\ncode\n\nstring\n\nThe authorization code that you received after the user confirmed app installation\n\nredirect_uri\n\nstring\n\nThe callback URL you provided when you registered your app\n\n###### Response\n\n200\n\nOK\n\nExpand all\n\nCopy code\n\n- - \"access_token\":\"v1u:AQIBAHj+LzTNK1yuuuaLqifzhWb9crUNKTpk4FlQ9rjnXqp/6AErhI98syaV25RmpLJLIgOkAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMbGNxa4UccVoXAmLNAgEQgDsiQ7cNdoRBJeFr1i3KW84RYyM1Qtwq1oSBJOl/NFQdVjDI2iQH0LBhS28DbL2KDvoVIihea9Ryt/9rIQ==:RIDnTOIXo8QirT3DMYw0Y0s8xBbxz59f5IMq7T7WhSz313e2MXRHB6g+8OTNCSqVO7QsUhluoAmOfBP1FNkPycy9txn7t2Uoz9y/JDVf4Givv4MMiK/Xq3I7hO4N6FeD+2GqDJDBn24OW6b0SRIr4FEROhGo3BpcPRGehv46NLn1n5LrqXrQwO9qrGD4gIZe40oO2IQgGL9QAPDfqvZ+JhUtcpAipRLp7cCDRfYU8+sdOFJ+hLffqC8isFcV6iPsNrmj\"\n- \"token_type\":\"Bearer\"\n- \"expires_in\":3599\n- \"refresh_token\":\"1:1:2a5496a8bdd0f829dcb09dc8ba82b188f0ea4481\"\n- \"scope\":\"base\"\n- \"api_domain\":\"https://user-company.pipedrive.com\"\n\n#### Refreshing the tokens\n\nThe`access_token` has a lifetime. After a period of time, which was returned to you in`expires_in` JSON property, the`access_token` will be invalid, and you can no longer use it to get data from our API. To refresh the`access_token`, you must use the`refresh_token`.\n\nAPI v1\n\n###### Request\n\nPOST\n\n/oauth/token\n\n###### Header parameters\n\nAuthorization\n\nstring\n\nrequired\n\nBase 64 encoded string containing the`client_id` and`client_secret` values. The header value should be`Basic <base64(client_id:client_secret)>`.\n\n###### Body parameters\n\napplication/x-www-form-urlencoded\n\ngrant_type\n\nstring\n\nSince you are to refresh your access_token, you must use the value \"refresh_token\"\n\nDefault\n\nrefresh_token\n\nValues\n\nauthorization_code\n\nrefresh_token\n\nrefresh_token\n\nstring\n\nThe refresh token that you received after you exchanged the authorization code\n\n###### Response\n\n200\n\nOK\n\nExpand all\n\nCopy code\n\n- - \"access_token\":\"v1u:AQIBAHj+LzTNK1yuuuaLqifzhWb9crUNKTpk4FlQ9rjnXqp/6AErhI98syaV25RmpLJLIgOkAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMbGNxa4UccVoXAmLNAgEQgDsiQ7cNdoRBJeFr1i3KW84RYyM1Qtwq1oSBJOl/NFQdVjDI2iQH0LBhS28DbL2KDvoVIihea9Ryt/9rIQ==:RIDnTOIXo8QirT3DMYw0Y0s8xBbxz59f5IMq7T7WhSz313e2MXRHB6g+8OTNCSqVO7QsUhluoAmOfBP1FNkPycy9txn7t2Uoz9y/JDVf4Givv4MMiK/Xq3I7hO4N6FeD+2GqDJDBn24OW6b0SRIr4FEROhGo3BpcPRGehv46NLn1n5LrqXrQwO9qrGD4gIZe40oO2IQgGL9QAPDfqvZ+JhUtcpAipRLp7cCDRfYU8+sdOFJ+hLffqC8isFcV6iPsNrmj\"\n- \"token_type\":\"Bearer\"\n- \"expires_in\":3599\n- \"refresh_token\":\"1:1:2a5496a8bdd0f829dcb09dc8ba82b188f0ea4481\"\n- \"scope\":\"base\"\n- \"api_domain\":\"https://user-company.pipedrive.com\"\n\n## Subscribe to Pipedrive’s Developer Newsletter\n\nYour email address\n\nSubscribe\n\nWe promise not to send you any marketing materials or spam, just developer news.",
+            "title": "Pipedrive API v1 Dev References (Oauth) - Learn - Test - Try Now",
+            "url": "https://developers.pipedrive.com/docs/api/v1/Oauth"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pipedrive MCP Server | Connect Claude & ChatGPT to Your CRM | Pipedrive",
+      "url": "https://www.pipedrive.com/en/features/mcp-server",
+      "author": "Pipedrive Inc / Pipedrive OÜ",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "4b15238fb918a7c76a477530f340ac40",
+        "results": [
+          {
+            "author": "Pipedrive Inc / Pipedrive OÜ",
+            "favicon": "https://cdn.cmh-1.pipedriveassets.com/www-main-renderer/_next/static/media/favicon-32x32.1fbe181a.png",
+            "id": "https://www.pipedrive.com/en/features/mcp-server",
+            "image": "https://cdn.cmh-1.pipedriveassets.com/www-main-renderer/_next/static/media/PipedriveV2.bc8d01f9.png",
+            "text": "Pipedrive MCP Server | Connect Claude & ChatGPT to Your CRM | Pipedrive\n\nSkip to main content\n\n# Connect your AI assistant to Pipedrive with MCP\n\nEmpower AI assistants like ChatGPT and Claude to securely and reliably work with your Pipedrive data. Find deals, update records, get insights, move opportunities through your pipeline and automate workflows, all from your AI assistant.\n\nConnect with ChatGPT Opens in new window\n\nConnect with Claude Opens in new window\n\nTrusted by 100,000+ companies in 179 countries\n\n## How the Pipedrive MCP server works\n\nThe Model Context Protocol (MCP) is an open standard that lets AI assistants securely connect to external tools and data sources. With Pipedrive MCP, your AI assistant can securely access and act on your CRM data using natural language.\n\nStep 1: Connect securely\n\nConnect your AI assistant to Pipedrive in minutes via a secure OAuth login. No coding, APIs, middleware or developer support required.\n\nStep 2: Ask your AI to act\n\nSimply tell ChatGPT or Claude what you want to do, using plain language directly from its input box.\n\nStep 3: Get instant results\n\nYour AI assistant can find information, update records, create activities and automate workflows using live Pipedrive data.\n\n## Bring Pipedrive into your AI assistant\n\nSales work is increasingly happening inside AI assistants. Pipedrive MCP brings your CRM into that workflow, giving your AI assistant secure access to your live CRM data so it can help you move deals forward, automate busywork and surface insights instantly.\n\n##### Query your CRM\n\nSearch deals, contacts, organizations and leads. Retrieve pipeline details, analyze sales activity and access customer information in seconds.\n\n##### Take action\n\nCreate and update deals, contacts and activities. Convert leads, schedule follow-ups and keep your CRM up to date without manual data entry.\n\n##### Automate workflows\n\nTurn meeting notes into CRM records, generate follow-up tasks and automate repetitive sales workflows through natural conversation.\n\n## Your AI assistant gets access. You stay in control.\n\nAn official, reliable and fully supported connection built and maintained by Pipedrive.\n\n##### Secure by design\n\nYour AI assistant can only work with information Pipedrive users already have permission to see/edit.\n\n##### Fast and easy setup\n\nConnect in minutes through secure OAuth. No coding, no API development, no developer required.\n\n##### Live CRM data\n\nYour AI assistant works with real-time CRM data, not delayed syncs or outdated information.\n\n## See what your AI assistant can do\n\n##### Ask instead of click\n\n“Show me all open deals over $10K that haven’t been updated in two weeks.”\n\nOpens in new window\n\n##### Build from meeting notes\n\n“Here are my notes from today’s call. Create a deal, contact and follow-up activity.”\n\nOpens in new window\n\n##### Move deals through the pipeline\n\n“Move the Acme Corp deal to Proposal Sent and schedule a follow-up for Friday.”\n\nOpens in new window\n\n##### Create new leads instantly\n\n\"Create a new lead for TechCorp. Contact is Sarah Lee, Head of Sales.\"\n\nOpens in new window\n\n##### Get instant pipeline insights\n\n“Which deals are most likely to close this month and what are the next steps?”\n\nOpens in new window\n\n##### Find anything in seconds\n\n“Search deals, contacts and leads by name, email, or phone and pull up the full record.”\n\nOpens in new window\n\n## Frequently asked questions\n\n### What is the Pipedrive MCP server?\n\n### What can I do with it?\n\n### Who can use the Pipedrive MCP?\n\n### How do I get started with the Pipedrive MCP server?\n\n### Which AI assistants are supported?\n\n### Does it adhere to my existing Pipedrive permissions?\n\n### Is my data safe?\n\n### Is there an extra cost?\n\n## Join over 100,000 companies\n\nTry it free\n\nOr sign up with Google\n\nFull access. No credit card needed. By signing up, you accept our Terms of Service and Privacy Policy.",
+            "title": "Pipedrive MCP Server | Connect Claude & ChatGPT to Your CRM | Pipedrive",
+            "url": "https://www.pipedrive.com/en/features/mcp-server"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.pipedrive.com/en/features/mcp-server",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Native Model Context Protocol (MCP) from Pipedrive - Knowledge Base | Pipedrive",
+      "url": "https://support.pipedrive.com/en/article/mcp",
+      "author": "Pipedrive Inc / Pipedrive OÜ",
+      "publishedDate": null,
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "143c180e9902235ecda4ce81f06fb349",
+        "results": [
+          {
+            "author": "Pipedrive Inc / Pipedrive OÜ",
+            "favicon": "https://cdn.cmh-1.pipedriveassets.com/kb-renderer/_next/static/media/favicon.808d076c.ico",
+            "id": "https://support.pipedrive.com/en/article/mcp",
+            "image": "https://cdn.cmh-1.pipedriveassets.com/kb-renderer/_next/static/media/Pipedrive_dark.656322f4.png",
+            "text": "Native Model Context Protocol (MCP) from Pipedrive - Knowledge Base | Pipedrive\n\n# Knowledge Base\n\nAll categoriesMarketplace appsBlogKnowledge BaseAcademy\n\nKnowledge Base results: 0\n\nNo results found.\n\nKnowledge Base/ Pipedrive AI/ Pipedrive MCP/Native Model Context ...\n\n###### Topics\n\n## Native Model Context Protocol (MCP) from Pipedrive\n\nYS\n\nYssel Salas\n\nLast updated: July 29, 2026\n\nA model context protocol, or MCP, is an open standard that allows large language models (LLMs) and AI assistants to securely interact with structured data and external services.\n\nMCPs provide a standardized way for AI assistants to securely access business data, tools and APIs. This allows AI applications to retrieve information, update records and automate workflows across connected systems.So, rather than building separate integrations for every AI tool, businesses can use MCP to make their data and functionality available to any MCP-compatible AI application through a single and consistent interface.\n\n---\n\n## How does MCP work?\n\nMCP acts as a bridge between an AI application and a business tool such as Pipedrive.\n\nWhen a user asks an AI assistant a question or requests an action, the AI can use MCP to retrieve information from connected systems, perform approved actions on behalf of a user, combine data from multiple sources to complete a task or automate workflows across business applications.\n\nFor example, an AI assistant connected to Pipedrive through MCP can:\n\n- Find details about a deal, contact or organization\n- Create or update records\n- Retrieve sales pipeline information\n- Generate summaries of customer interactions\n- Answer questions using data stored in Pipedrive\n\n---\n\n## Why use Pipedrive’s native MCP?\n\nPipedrive’s native MCP makes it easier for AI assistants to securely and reliably connect with Pipedrive and interact with your CRM data directly from AI assistants.By using a standardized protocol, MCP reduces the need for custom integrations and allows compatible AI tools to access information and perform actions in Pipedrive more efficiently.\n\nThis helps businesses adopt AI-powered workflows faster while maintaining a consistent and reliable connection between their tools and CRM data.\n\n### MCP access\n\nMCP does not automatically grant access to your Pipedrive data.\n\nAccess is managed through authentication, permissions and authorization settings. AI applications can access information and perform actions only when explicitly permitted by the user or administrator.\n\nThis ensures that you remain in control of your Pipedrive data while benefiting from AI-powered capabilities.\n\n---\n\n## Key use cases\n\nOnce connected, your AI assistant can access data, perform actions and help automate workflows in Pipedrive, based on the permissions granted to your account.\n\n| Use case | Example prompt |\n| --- | --- |\n| Ask instead of click | Show me all open deals that haven’t been updated in two weeks |\n| Let AI update your CRM | Create a follow-up call for next Monday and add today’s meeting notes to the deal |\n| Get instant pipeline insights | Which deals are most likely to close this month, and what are the next steps? |\n| Build from meeting notes | Here are my notes from today’s call. Create a deal, contact, and follow-up activity |\n| Cross-tool automation | Summarize all overdue deals and draft follow-up emails for each one |\n| Move deals through the pipeline | Move the [company name] deal to the [specific stage name] stage and schedule a follow-up for [date] |\n| Add contacts from a photo | Attach a photo of a business card and tell the assistant to add the person as a contact and link them to a specific deal |\n| Find anything in seconds | Search deals, contacts, organizations, and leads by name, email, phone, and pull up complete records, history, and pipeline position on demand |\n\n---\n\n## Set up guide\n\nThe setup process depends on the AI assistant your company uses.\n\nRefer to the appropriate guide below for step-by-step instructions on connecting Pipedrive through MCP.\n\n- Pipedrive MCP for ChatGPT\n- Pipedrive MCP for Claude\n\nIf you need the list of MCP tools, you can find it in the following entry:\n\n##### Was this article helpful?\n\nYes\n\nNo\n\n### Related articles\n\n## Got any questions?",
+            "title": "Native Model Context Protocol (MCP) from Pipedrive - Knowledge Base | Pipedrive",
+            "url": "https://support.pipedrive.com/en/article/mcp"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://support.pipedrive.com/en/article/mcp",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pipedrive launches native MCP server, bringing CRM workflows directly into AI assistants | Pipedrive",
+      "url": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants",
+      "author": "Pipedrive Inc / Pipedrive OÜ",
+      "publishedDate": "2026-06-30T15:02:00.000Z",
+      "content": {
+        "composio_execution_message": null,
+        "requestId": "21eecee8c0a7cbcddde33a79050a1c30",
+        "results": [
+          {
+            "author": "Pipedrive Inc / Pipedrive OÜ",
+            "favicon": "https://cdn.cmh-1.pipedriveassets.com/www-main-renderer/_next/static/media/favicon-32x32.1fbe181a.png",
+            "id": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants",
+            "image": "https://www-cms.pipedriveassets.com/Pipedrive-MCP%402x_2026-06-30-114432_vqkf.png",
+            "publishedDate": "2026-06-30T15:02:00.000Z",
+            "text": "Pipedrive launches native MCP server, bringing CRM workflows directly into AI assistants | Pipedrive\n\nSkip to main content\n\n# Pipedrive launches native MCP server, bringing CRM workflows directly into AI assistants\n\nNew York, June 30, 2026 – Pipedrive, the easy and intelligent CRM for small and medium-sized businesses, today announced the launch of its native Model Context Protocol (MCP) server, enabling customers to securely connect Pipedrive with AI assistants such as ChatGPT, Claude and other MCP-compatible tools.\n\nMCP is an open standard that enables AI assistants to securely connect to external tools and data sources. Through Pipedrive’s native MCP server, AI assistants can interact with live CRM data in real time while respecting existing user permissions and maintaining a full audit trail of actions performed.\n\nUsing the Pipedrive MCP server, customers can:\n\nSearch deals, contacts, organizations and leads using natural language\n\nCreate and update CRM records without manual data entry\n\nConvert leads into deals and manage activities\n\nGenerate pipeline insights and sales analysis\n\nTurn meeting notes into structured CRM records\n\nAutomate follow-up actions and multi-step sales workflows\n\nExecute other intelligent automations and continuously evolving AI capabilities\n\nThe launch allows sales professionals to access, update and act on CRM data directly from their AI assistant using natural language. Instead of switching between applications, users can search deals, create records, update contacts, schedule activities, analyze pipelines and automate sales workflows from within their preferred AI interface.\n\n“Salespeople increasingly start their day with AI assistants. The question is no longer whether CRM data should be available in those environments, but how to make that access secure, reliable and genuinely useful,” said Joe Futty, Chief Product & Technology Officer at Pipedrive. “With Pipedrive MCP, we’re giving customers direct, secure access to their sales data and workflows wherever work happens. This is an important step toward a future where Pipedrive's intelligence isn’t confined to a single interface, it’s embedded in every tool, every conversation and every decision a sales team makes.\"\n\n“We used Pipedrive MCP to bring AI directly into the CRM, handling the manual work that used to slow salespeople down: data enrichment, lead discovery, analysis, reminders, automations and connecting third-party tools. All without leaving Pipedrive. This allows salespeople to focus on what AI still can’t replace: the human side of sales, like reading between the lines, building trust and closing deals through genuine relationships,” said Bernd Auer, Pipedrive consultant at PD Experts.\n\n“MCP will fundamentally shift the relationship between AI and CRM. Instead of AI summarizing data after the fact, it becomes an active participant in the sales process. Pipedrive becomes a trusted data backbone that makes AI actually useful in practice.”\n\nUnlike custom API integrations or unofficial third-party connectors, Pipedrive MCP is built and maintained by Pipedrive, requires no coding, and works with real-time CRM data. Every action performed through an AI assistant follows the user’s existing permissions and is recorded in Pipedrive’s change logs for full transparency and accountability.\n\nThe launch reflects a broader shift in how professionals interact with software. As AI assistants become increasingly central to daily work, businesses are looking for ways to bring trusted business context into those environments without sacrificing security, reliability or control.\n\nPipedrive MCP is available to customers on all Pipedrive plans. The server works with any AI assistant that supports custom MCP connections, including ChatGPT and Claude, with setup completed through a secure OAuth connection and no developer resources required.\n\nRead more about Pipedrive MCP here.\n\nAbout PipedriveFounded in 2010, Pipedrive is the easy, intelligent CRM loved by growing sales teams at small and medium-sized businesses. Intuitive by design, the platform gives businesses complete visibility into their sales pipeline and acts as a single, trusted source for customer and deal data. Pipedrive operates like a virtual team behind every salesperson by automating manual workflows, recommending next-best actions and keeping deals moving. Today, more than 105,000 companies across 180+ countries use Pipedrive to accelerate growth. Headquartered in New York, the company is backed by majority shareholder Vista Equity Partners alongside other leading global technology investors. Learn more at www.pipedrive.com.\n\nPress contact: [email protected]\n\nPrevious articlePipedrive report: Clarity, not automation, is becoming sales teams' biggest productivity advantage\n\nNext articlePipedrive named Best Sales CRM in the 2026 CRMmys Awards",
+            "title": "Pipedrive launches native MCP server, bringing CRM workflows directly into AI assistants | Pipedrive",
+            "url": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants"
+          }
+        ],
+        "statuses": [
+          {
+            "id": "https://www.pipedrive.com/en/newsroom/pipedrive-launches-native-mcp-server-bringing-crm-workflows-directly-into-ai-assistants",
+            "source": "cached",
+            "status": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

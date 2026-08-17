@@ -1,0 +1,50 @@
+{
+  "name": "Copper",
+  "category": "CRM and Sales",
+  "description": "Copper provides a RESTful Developer API that allows building applications to interact with most Copper resources via JSON-formatted responses.",
+  "auth_methods": [
+    "OAuth2.0",
+    "API Key"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can generate API Keys themselves through the Copper web app (admin users only), but registering an OAuth application requires contacting Copper to obtain client_id and client_secret.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.copper.com/"
+  },
+  "mcp": {
+    "status": "Not found",
+    "official_or_community": "Unknown",
+    "details": "",
+    "evidence_url": ""
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Copper Developer API supports OAuth2.0 authentication.",
+      "url": "https://developer.copper.com/introduction/oauth/index.html"
+    },
+    {
+      "claim": "Copper Developer API supports API Key authentication.",
+      "url": "https://developer.copper.com/introduction/authentication.html"
+    },
+    {
+      "claim": "Developers can generate API Keys themselves via the Copper web app (admin users only).",
+      "url": "https://support.copper.com/en/articles/8823347-generating-an-api-key"
+    },
+    {
+      "claim": "Registering an OAuth application requires contacting Copper.",
+      "url": "https://developer.copper.com/introduction/oauth/index.html"
+    },
+    {
+      "claim": "Copper Developer API provides a RESTful interface with JSON responses to access most resources.",
+      "url": "https://developer.copper.com/"
+    }
+  ]
+}

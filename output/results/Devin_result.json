@@ -1,0 +1,54 @@
+{
+  "name": "Devin",
+  "category": "AI, Research and Media-native",
+  "description": "Devin API enables developers to integrate Devin’s AI capabilities, automate workflows, and manage resources such as sessions, knowledge, playbooks, schedules, organization and enterprise data via REST endpoints.",
+  "auth_methods": [
+    "Service User API Key",
+    "Personal Access Token"
+  ],
+  "self_serve": "Self-serve",
+  "self_serve_details": "Developers can create a service user in Settings > Service users (or Enterprise settings > Service users) and generate a `cog_`‑prefixed API key directly in the UI, without contacting sales.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad (sessions, knowledge, playbooks, schedules, organization and enterprise management, secrets, analytics)",
+    "evidence_url": "https://docs.devin.ai/api-reference/overview"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "Devin provides an official MCP server at https://mcp.devin.ai/ (Streamable HTTP) and a marketplace of MCP integrations.",
+    "evidence_url": "https://docs.devin.ai/work-with-devin/devin-mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Devin API enables programmatic interaction for integration, automation, and tool building.",
+      "url": "https://docs.devin.ai/api-reference/overview"
+    },
+    {
+      "claim": "Authentication uses a principal + token model with Service User API Keys and Personal Access Tokens (both `cog_` prefixed).",
+      "url": "https://docs.devin.ai/api-reference/authentication"
+    },
+    {
+      "claim": "Developers can self‑serve credentials by creating a service user and generating an API key in the Settings UI.",
+      "url": "https://docs.devin.ai/api-reference/getting-started/teams-quickstart"
+    },
+    {
+      "claim": "The API is a REST API covering sessions, knowledge, playbooks, schedules, organization and enterprise resources, secrets, and analytics.",
+      "url": "https://docs.devin.ai/api-reference/overview"
+    },
+    {
+      "claim": "Devin offers an official MCP server (https://mcp.devin.ai/) supporting Streamable HTTP, plus a marketplace of MCP integrations.",
+      "url": "https://docs.devin.ai/work-with-devin/devin-mcp"
+    },
+    {
+      "claim": "Extensive code examples and usage patterns demonstrate that the API is readily usable for building agent toolkits.",
+      "url": "https://docs.devin.ai/api-reference/v3/usage-examples"
+    }
+  ]
+}

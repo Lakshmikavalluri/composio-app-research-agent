@@ -1,0 +1,55 @@
+{
+  "name": "Brex",
+  "category": "Finance and Fintech",
+  "description": "Brex is the first fully unified spend platform — with global corporate cards, expense management, reimbursements, travel, and bill pay. Using the Brex API, you can power your internal tools and create custom workflows.",
+  "auth_methods": [
+    "Bearer token (user token)",
+    "OAuth2 Authorization Code Grant",
+    "OAuth2 Client Credentials Grant"
+  ],
+  "self_serve": "Mixed",
+  "self_serve_details": "Developers can generate a user token themselves via the Brex dashboard (Settings → Developer) after accepting the developer API agreement. Partner authentication requires contacting Brex developer support to be issued a client ID and client secret.",
+  "api_surface": {
+    "type": [
+      "REST"
+    ],
+    "breadth": "Broad",
+    "evidence_url": "https://developer.brex.com/"
+  },
+  "mcp": {
+    "status": "Available",
+    "official_or_community": "Official",
+    "details": "The Brex MCP server is hosted at https://api.brex.com/mcp and supports OAuth2 (dynamic client registration) and API‑key (Bearer token) authentication. It provides a large set of tools for users, expenses, cards, accounts, vendors, travel, etc.",
+    "evidence_url": "https://developer.brex.com/docs/mcp"
+  },
+  "buildability": {
+    "verdict": "Yes",
+    "main_blocker": ""
+  },
+  "evidence": [
+    {
+      "claim": "Brex overview and description of platform and APIs",
+      "url": "https://developer.brex.com/"
+    },
+    {
+      "claim": "User token generation steps and Bearer token authentication",
+      "url": "https://developer.brex.com/guides/authentication"
+    },
+    {
+      "claim": "Partner authentication methods: OAuth2 Authorization Code Grant and Client Credentials Grant, and requirement to contact support for client credentials",
+      "url": "https://developer.brex.com/guides/partner_authentication"
+    },
+    {
+      "claim": "API architecture is REST, defined via OpenAPI, with multiple API groups (Team, Transactions, Payments, Webhooks, etc.)",
+      "url": "https://developer.brex.com/"
+    },
+    {
+      "claim": "MCP server existence, URL, and authentication methods (OAuth and API key)",
+      "url": "https://developer.brex.com/docs/mcp"
+    },
+    {
+      "claim": "List of MCP tools indicating extensive functionality for building AI assistants",
+      "url": "https://developer.brex.com/docs/mcp"
+    }
+  ]
+}
